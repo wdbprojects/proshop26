@@ -21,7 +21,7 @@ import { accountLinks } from "@/config/data";
 import { routes } from "@/config/routes";
 import { useUser } from "@/hooks/use-session";
 import { useSignOut } from "@/hooks/use-sign-out";
-import { LogOut, StoreIcon } from "lucide-react";
+import { LogOut, ShoppingBagIcon, StoreIcon } from "lucide-react";
 import Link from "next/link";
 
 const initials = (name?: string | null) => {
@@ -105,6 +105,13 @@ const NavUser = () => {
                   </DropdownMenuItem>
                 );
               })}
+              <DropdownMenuItem
+                className="cursor-pointer"
+                render={<Link href={routes.catalog} />}
+              >
+                <ShoppingBagIcon />
+                Products
+              </DropdownMenuItem>
               <DropdownMenuItem
                 className="cursor-pointer"
                 render={<Link href={routes.home} />}

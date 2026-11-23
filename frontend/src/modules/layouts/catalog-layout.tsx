@@ -12,7 +12,7 @@ const CatalogLayout = async ({ children }: LayoutPropsMain) => {
       <SiteHeader sidebar="catalog" />
       <div className="flex w-full overflow-y-auto">
         <CatalogSidebar />
-        <main className="h-full w-full pt-14">
+        <main className="container mx-auto h-full w-full pt-14">
           <div className="h-full p-4">{children}</div>
         </main>
       </div>

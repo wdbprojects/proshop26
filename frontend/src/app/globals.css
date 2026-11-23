@@ -46,6 +46,8 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --font-heading: var(--font-sans);
+  --color-brand-navy: #0a1b2a;
+  --color-brand-orange: #ff6a00;
 }
 
 /*
@@ -56,6 +58,9 @@
  */
 
 :root {
+  --background: oklch(0.955 0.004 240);
+  --foreground: oklch(0.148 0.004 228.8);
+
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.148 0.004 228.8);
 
@@ -63,8 +68,8 @@
   --popover-foreground: oklch(0.148 0.004 228.8);
 
   /* ProShop Orange */
-  --primary: oklch(0.553 0.195 38.402);
-  --primary-foreground: oklch(0.98 0.016 73.684);
+  --primary: oklch(0.646 0.222 41.116);
+  --primary-foreground: oklch(0.99 0.01 75);
 
   /* Navy-tinted secondary */
   --secondary: oklch(0.967 0.001 286.375);
@@ -74,7 +79,7 @@
   --muted-foreground: oklch(0.56 0.021 213.5);
 
   /* Brand accent: brighter orange for hover/highlight states */
-  --accent: oklch(0.553 0.195 38.402);
+  --accent: oklch(0.95 0.01 240);
   --accent-foreground: oklch(0.98 0.016 73.684);
 
   --destructive: oklch(0.577 0.245 27.325);
@@ -100,8 +105,6 @@
   --sidebar-accent-foreground: oklch(0.218 0.008 223.9);
   --sidebar-border: oklch(0.925 0.005 214.3);
   --sidebar-ring: oklch(0.723 0.014 214.4);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.148 0.004 228.8);
 }
 
 .dark {
@@ -115,8 +118,8 @@
   --popover-foreground: oklch(0.987 0.002 197.1);
 
   /* Keep the ProShop Orange highly visible in dark mode */
-  --primary: oklch(0.47 0.157 37.304);
-  --primary-foreground: oklch(0.98 0.016 73.684);
+  --primary: oklch(0.705 0.213 47.604);
+  --primary-foreground: oklch(0.2 0.03 250);
 
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
@@ -124,7 +127,7 @@
   --muted: oklch(0.275 0.011 216.9);
   --muted-foreground: oklch(0.723 0.014 214.4);
 
-  --accent: oklch(0.47 0.157 37.304);
+  --accent: oklch(0.275 0.011 216.9);
   --accent-foreground: oklch(0.98 0.016 73.684);
 
   --destructive: oklch(0.704 0.191 22.216);

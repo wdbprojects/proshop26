@@ -2,7 +2,7 @@ import { homeTrustStrip } from "@/config/data";
 
 const TrustStrip = () => {
   return (
-    <section className="border-muted bg-background/10 grid gap-4 rounded-md border p-6 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="dark:border-muted bg-card dark:bg-background/90 grid gap-4 rounded-md border border-white p-6 sm:grid-cols-2 lg:grid-cols-4">
       {homeTrustStrip.map((item) => {
         const { icon, title, desc } = item;
         const IconCmp = icon;

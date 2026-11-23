@@ -34,7 +34,7 @@ const ProductGallery = ({
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Enlarge image"
-        className="group bg-background relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-md border"
+        className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-md border bg-white"
       >
         <Image
           src={imageKitOptimizedUrl(current.url, IK_PRESETS.productHero) ?? ""}
@@ -62,7 +62,7 @@ const ProductGallery = ({
                 onClick={() => setActive(index)}
                 onMouseEnter={() => setActive(index)}
                 className={cn(
-                  "bg-background relative size-16 shrink-0 overflow-hidden rounded-md border-2 transition",
+                  "relative size-16 shrink-0 overflow-hidden rounded-md border-2 bg-white transition",
                   index === active
                     ? "border-primary"
                     : "hover:border-primary/50 border-transparent",

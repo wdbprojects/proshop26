@@ -15,7 +15,7 @@ const Providers = ({ children }: LayoutPropsMain) => {
       disableTransitionOnChange
     >
       <div>
-        <NextTopLoader showSpinner={false} color="#fcac00x`" />
+        <NextTopLoader showSpinner={false} color="#FF6A00" />
         <TanstackProvider>{children}</TanstackProvider>
         {/* <Toaster
           richColors

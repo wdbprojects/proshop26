@@ -21,6 +21,7 @@ export const categorySchema = z.object({
 export type CategorySchemaType = z.infer<typeof categorySchema> & {
   id: string;
   createdAt: Date;
+  coverImage?: string | null;
 };
 export type CategoriesResponse = { categories: CategorySchemaType[] };
 

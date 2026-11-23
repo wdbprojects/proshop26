@@ -189,4 +189,6 @@ export const IK_PRESETS = {
   formPreview: { w: 640, h: 320, q: 80, f: "auto" },
   // Lightbox: full image, no crop
   lightbox: { w: 1600, h: 1600, q: 85, f: "auto" },
+  // Home category tiles
+  categoryTile: { w: 400, h: 400, q: 80, f: "auto" },
 };

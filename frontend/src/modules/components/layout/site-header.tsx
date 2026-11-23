@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import SearchBar from "../search/search-bar";
 import { SearchIcon, XIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import SidebarTriggerCustom from "@/modules/components/misc/sidebar-trigger-custom";
 import AppLogo from "@/components/shared/app-logo";
@@ -12,6 +12,8 @@ import CartLink from "@/modules/components/layout/cart-link";
 import AccountMenu from "./account-menu";
 import DarkMode from "@/components/shared/dark-mode";
 import MobileMenu from "@/modules/components/layout/mobile-menu";
+import Link from "next/link";
+import { routes } from "@/config/routes";
 
 const SiteHeader = ({ sidebar }: { sidebar?: "dashboard" | "catalog" }) => {
   const pathname = usePathname();
@@ -20,7 +22,7 @@ const SiteHeader = ({ sidebar }: { sidebar?: "dashboard" | "catalog" }) => {
   const searchOpen = searchPath === pathname;
 
   return (
-    <header className="bg-background fixed inset-x-0 top-0 z-50 h-14 border-b">
+    <header className="bg-card dark:bg-background fixed inset-x-0 top-0 z-50 h-14 border-b">
       <div className="container mx-auto flex h-full items-center gap-2 px-3">
         {/* mobile search mode */}
         {searchOpen && (
@@ -55,6 +57,19 @@ const SiteHeader = ({ sidebar }: { sidebar?: "dashboard" | "catalog" }) => {
           </div>
 
           <div className="ml-auto flex items-center gap-1">
+            <nav className="hidden md:block">
+              <Link
+                href={routes.catalog}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  (pathname.startsWith(routes.catalog) ||
+                    pathname.startsWith(routes.products)) &&
+                    "bg-muted",
+                )}
+              >
+                Product catalog
+              </Link>
+            </nav>
             <Button
               variant="ghost"
               size="icon-lg"

@@ -15,7 +15,9 @@ import {
   TagsIcon,
   UsersIcon,
   HeartIcon,
+  BadgePercentIcon,
 } from "lucide-react";
+import { ONLINE_DISCOUNT_PERCENT } from "./store";
 
 export type DashboardNavItem = {
   id: string;
@@ -121,24 +123,24 @@ export const getNavForRole = (role: UserRole) => {
 
 export const homeTrustStrip = [
   {
-    icon: TruckIcon,
-    title: "Fulfillment",
-    desc: "Structured catalog & inventory-ready model",
+    icon: BadgePercentIcon,
+    title: `${ONLINE_DISCOUNT_PERCENT}% off line`,
+    desc: "Pay by QR or card and the discount applies automatically",
   },
   {
-    icon: ShieldCheckIcon,
-    title: "Secure pay",
-    desc: "Encrypted payments and order confirmation",
+    icon: TruckIcon,
+    title: "Door-to-door delivery",
+    desc: "Pin your location and a courier brings it to you",
   },
   {
     icon: CreditCardIcon,
-    title: "Transparent",
-    desc: "Prices in BOB, tax where applicable",
+    title: "Pay your way",
+    desc: "Bank QR or card, with a confirmation by email",
   },
   {
     icon: HeadphonesIcon,
-    title: "Human support",
-    desc: "Order-scoped chat + optional video",
+    title: "Order support",
+    desc: "Chat with us from your order page",
   },
 ];
 

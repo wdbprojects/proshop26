@@ -374,10 +374,24 @@ export const getCategories = async (
   next: NextFunction,
 ) => {
   try {
-    const rows = await db.query.categories.findMany({
-      where: eq(categories.active, true),
-      orderBy: asc(categories.displayOrder),
-    });
+    const rows = await db
+      .select({
+        id: categories.id,
+        name: categories.name,
+        slug: categories.slug,
+        description: categories.description,
+        imageUrl: categories.imageUrl,
+        displayOrder: categories.displayOrder,
+        active: categories.active,
+        createdAt: categories.createdAt,
+        updatedAt: categories.updatedAt,
+        coverImage: sql<
+          string | null
+        >`coalesce("categories"."image_url", (select pi.url from product_images pi inner join products p on p.id = pi.product_id where p.category_id = "categories"."id" and p.active = true order by p.is_featured desc, pi.is_primary desc, pi."order" asc limit 1))`,
+      })
+      .from(categories)
+      .where(eq(categories.active, true))
+      .orderBy(asc(categories.displayOrder));
     res.json({ categories: rows });
   } catch (event) {
     next(event);

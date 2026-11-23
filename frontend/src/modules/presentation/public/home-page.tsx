@@ -1,25 +1,48 @@
 "use client";
 
+import { routes } from "@/config/routes";
 import { useHomeCatalog } from "@/hooks/use-home-catalog";
-import FeaturedProducts from "@/modules/components/home/featured-products";
+import CategoryTiles from "@/modules/components/home/category-tiles";
 import HomeHero from "@/modules/components/home/home-hero";
+import ProductRow from "@/modules/components/home/product-row";
 import TrustStrip from "@/modules/components/home/trust-strip";
 
 const HomePage = () => {
-  const { products, categories, loadingCategories, loadingProducts, error } =
-    useHomeCatalog();
+  const {
+    categories,
+    featured,
+    newest,
+    loadingCategories,
+    loadingFeatured,
+    loadingNewest,
+    featuredError,
+    newestError,
+  } = useHomeCatalog();
 
   return (
     <div className="space-y-12 p-4">
       {/* HERO */}
-      <HomeHero categories={categories} loadingCategories={loadingCategories} />
+      <HomeHero />
       {/* TRUST STRIP */}
       <TrustStrip />
+      {/* CATEGORY TILES */}
+      <CategoryTiles categories={categories} loading={loadingCategories} />
       {/* CATALOG */}
-      <FeaturedProducts
-        products={products}
-        loadingProducts={loadingProducts}
-        error={error}
+      <ProductRow
+        id="featured"
+        title="Featured products"
+        href={routes.catalog}
+        products={featured}
+        loading={loadingFeatured}
+        error={featuredError}
+      />
+      <ProductRow
+        title="New arrivals"
+        subtitle="Just added to the store"
+        href={routes.catalog}
+        products={newest}
+        loading={loadingNewest}
+        error={newestError}
       />
     </div>
   );

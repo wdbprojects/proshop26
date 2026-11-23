@@ -4,7 +4,7 @@ import { ProductType } from "@/config/type-schemas";
 import CatalogProductCard from "@/modules/components/catalog/catalog-product-card";
 
 const GRID =
-  "grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6";
+  "grid auto-rows-fr grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] sm:gap-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6";
 
 const CategoriesProducts = ({
   loadingProducts,
