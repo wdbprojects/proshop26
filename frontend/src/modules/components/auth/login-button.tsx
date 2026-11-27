@@ -8,7 +8,7 @@ import React from "react";
 
 const LoginButton = ({
   variant = "secondary",
-  text = "Login",
+  text = "Iniciar sesión",
 }: {
   variant:
     | "secondary"

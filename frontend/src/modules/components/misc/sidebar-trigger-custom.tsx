@@ -16,7 +16,7 @@ const SidebarTriggerCustom = ({ isCatalog }: { isCatalog: boolean }) => {
       <Menu className="size-4.5" />
       {isCatalog && (
         <span className="text-primary-foreground absolute -top-2.5 animate-pulse rounded-full bg-green-500 px-1.5 py-0.5 text-[8px] font-medium shadow">
-          Filters
+          Filtros
         </span>
       )}
     </Button>

@@ -28,14 +28,14 @@ export const useUpdateFulfillment = (orderId: string) => {
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       toast.add({
         type: "success",
-        title: "Order uptdated",
+        title: "Pedido actualizado",
       });
     },
     onError: (err: Error) => {
       toast.add({
         type: "error",
-        title: "Error!",
-        description: err.message || "Couldn't update the order",
+        title: "Error",
+        description: err.message || "No se pudo actualizar el pedido",
       });
     },
   });

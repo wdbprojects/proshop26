@@ -47,7 +47,7 @@ const CartItems = ({
   }, [refetch]);
 
   if (isPending) {
-    return <div>Loading session...</div>;
+    return <div>Cargando...</div>;
   }
 
   return (
@@ -94,18 +94,18 @@ const CartItems = ({
                       </Link>
                     </h2>
                     <p className="text-muted-foreground text-sm">
-                      {formatPrice(item.priceCents, item.currency)} each
+                      {formatPrice(item.priceCents, item.currency)} c/u
                     </p>
                     {item.priceCentsAtAdd !== item.priceCents ? (
                       <p className="text-xs text-amber-600">
-                        Price changed since you added this (was{" "}
+                        El precio cambió desde que lo agregó (antes{" "}
                         {formatPrice(item.priceCentsAtAdd, item.currency)})
                       </p>
                     ) : null}
                   </div>
                   <div className="flex flex-wrap items-center gap-4">
                     <span className="text-foreground text-sm font-semibold">
-                      Quantity
+                      Cantidad
                     </span>
                     <div className="mr-4 flex items-center justify-start gap-2">
                       <Button
@@ -115,8 +115,8 @@ const CartItems = ({
                         onClick={() => setQuantity(item.id, item.quantity - 1)}
                         aria-label={
                           item.quantity <= 1
-                            ? "Remove from cart"
-                            : "Decrease quantity"
+                            ? "Quitar del carrito"
+                            : "Disminuir cantidad"
                         }
                       >
                         <MinusIcon className="size-4" aria-hidden />
@@ -141,7 +141,7 @@ const CartItems = ({
                         disabled={
                           item.quantity >= 99 || item.quantity >= item.stock
                         }
-                        aria-label="Increase quantity"
+                        aria-label="Aumentar cantidad"
                       >
                         <PlusIcon className="size-4" aria-hidden />
                       </Button>
@@ -176,7 +176,7 @@ const CartItems = ({
         <hr className="" />
 
         {!data?.session ? (
-          <LoginButton variant="secondary" text="Login to Checkout" />
+          <LoginButton variant="secondary" text="Inicie sesión para comprar" />
         ) : (
           <Button
             onClick={checkout}
@@ -188,12 +188,12 @@ const CartItems = ({
             {checkoutLoading ? (
               <div className="flex items-center justify-center gap-2">
                 <Spinner />
-                <span>Opening checkout...</span>
+                <span>Cargando...</span>
               </div>
             ) : (
               <div className="flex items-center justify-center gap-2">
                 <ShoppingCartIcon className="size-4" aria-hidden />
-                <span>Checkout securely</span>
+                <span>Continuar con la compra</span>
               </div>
             )}
           </Button>
@@ -205,9 +205,9 @@ const CartItems = ({
             aria-hidden
           />
           <span>
-            After payment, open your order for
-            <strong className="text-foreground"> support chat</strong>. Video
-            invites appear that thread.
+            Después del pago, abra su pedido para usar el{" "}
+            <strong className="text-foreground">chat de soporte</strong>. Las
+            invitaciones de videollamada aparecen en esa conversación.
           </span>
         </p>
       </Card>

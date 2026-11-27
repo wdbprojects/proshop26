@@ -44,13 +44,13 @@ const ForgotPasswordForm = () => {
         {sent ? (
           <div className="flex flex-col items-center gap-3 text-center">
             <MailCheckIcon className="text-primary size-10" />
-            <h1 className="text-xl font-bold">Check your email</h1>
+            <h1 className="text-xl font-bold">Revise su correo</h1>
             <p className="text-muted-foreground text-sm">
-              If an account exists for that address, we sent a link to reset
-              your password. It expires in one hour.
+              Si existe una cuenta con ese correo, le enviamos un enlace para
+              restablecer su contraseña. Vence en una hora.
             </p>
             <Link href={routes.login} className="text-sm underline">
-              Back to login
+              Volver a iniciar sesión
             </Link>
           </div>
         ) : (
@@ -61,9 +61,9 @@ const ForgotPasswordForm = () => {
             className="space-y-4"
           >
             <div className="space-y-1 text-center">
-              <h1 className="text-xl font-bold">Forgot your password?</h1>
+              <h1 className="text-xl font-bold">¿Olvidó su contraseña?</h1>
               <p className="text-muted-foreground text-sm">
-                Enter your email and we&apos;ll send you a reset link.
+                Ingrese su correo y le enviaremos un enlace para restablecerla.
               </p>
             </div>
             <Controller
@@ -72,11 +72,13 @@ const ForgotPasswordForm = () => {
               render={({ field, fieldState }) => {
                 return (
                   <Field className="gap-2">
-                    <FieldLabel htmlFor="fp-email">Email</FieldLabel>
+                    <FieldLabel htmlFor="fp-email">
+                      Correo electrónico
+                    </FieldLabel>
                     <Input
                       id="fp-email"
                       type="email"
-                      placeholder="a@example.com"
+                      placeholder="correo@ejemplo.com"
                       aria-invalid={fieldState.invalid}
                       {...field}
                     />
@@ -94,14 +96,14 @@ const ForgotPasswordForm = () => {
               disabled={mutation.isPending}
             >
               {mutation.isPending ? <Spinner /> : null}
-              <span>Send a reset link</span>
+              <span>Enviar enlace</span>
             </Button>
             <div className="text-center">
               <Link
                 href={routes.login}
                 className="text-muted-foreground text-xs underline"
               >
-                Back to login
+                Volver a iniciar sesión
               </Link>
             </div>
           </form>

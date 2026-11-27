@@ -43,11 +43,11 @@ const AdminCategoriesPage = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <TagsIcon className="text-primary size-7" />
-          <span>Categories</span>
+          <span>Categorías</span>
         </h1>
         <Button onClick={() => setDialog({ open: true })}>
           <PlusIcon className="size-4" />
-          <span>New category</span>
+          <span>Nueva categoría</span>
         </Button>
       </div>
 
@@ -76,9 +76,9 @@ const AdminCategoriesPage = () => {
         onOpenChange={(open) => {
           if (!open) setDeleting(null);
         }}
-        title="Delete this category"
-        description={`"${deleting?.name ?? ""}" has no products, so it can be removed. This can't be undone.`}
-        confirmLabel="Delete"
+        title="¿Eliminar esta categoría?"
+        description={`"${deleting?.name ?? ""}" no tiene productos, por lo que no puede eliminarse. Esta acción no se puede deshacer.`}
+        confirmLabel="Eliminar"
         destructive
         pending={remove.isPending}
         onConfirm={() => {

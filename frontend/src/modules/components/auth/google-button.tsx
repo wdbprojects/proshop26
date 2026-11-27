@@ -18,7 +18,7 @@ const GoogleButton = () => {
     onError: (error: Error) => {
       toast.add({
         type: "error",
-        title: "Google login failed",
+        title: "No se pudo iniciar sesión con Google",
         description: error.message,
       });
     },
@@ -43,7 +43,7 @@ const GoogleButton = () => {
               fill="currentColor"
             />
           </svg>
-          <span className="sr-only">Sign in with Google</span>
+          <span className="sr-only">Iniciar sesión con Google</span>
         </>
       )}
     </Button>

@@ -17,7 +17,7 @@ const CategoriesList = ({
 }) => {
   return (
     <div className="space-y-2">
-      <h3 className="text-sm font-semibold">Categories</h3>
+      <h3 className="text-sm font-semibold">Categorías</h3>
       <div className="flex flex-col flex-wrap gap-1 text-xs!">
         <Button
           variant={`${!categoryFilter ? "default" : "secondary"}`}
@@ -25,7 +25,7 @@ const CategoriesList = ({
           className="text-xs"
           onClick={() => setCategory("")}
         >
-          All Categories
+          Todas las categorías
         </Button>
         {categoryChipsLoading
           ? [1, 2, 3, 4, 5].map((i) => {

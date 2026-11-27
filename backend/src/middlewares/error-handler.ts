@@ -23,8 +23,9 @@ export const errorHandlerMiddleware = (
 
   /* zod validation errors thrown directly (ex. schema.parse(req.body) without a try/catch around just the parse call) --surface as 400 instead of a generic 500, since this is a client input problem */
   if (err && typeof err === "object" && "issues" in err) {
+    const issues = (err as { issues: { message?: string }[] }).issues;
     return res.status(400).json({
-      error: "Invalid request data",
+      error: issues[0].message ?? "Datos no válidos",
       details: (err as { issues: unknown }).issues,
     });
   }
@@ -33,5 +34,5 @@ export const errorHandlerMiddleware = (
 
   return res
     .status(500)
-    .json({ error: "Something went wrong, please try again." });
+    .json({ error: "Algo salió mal. Inténtelo nuevamente." });
 };

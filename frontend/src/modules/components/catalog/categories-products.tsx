@@ -31,7 +31,7 @@ const CategoriesProducts = ({
     <ErrorCard />
   ) : products.length === 0 ? (
     <div className="border-muted bg-muted/30 text-muted-foreground rounded-md border py-16 text-center">
-      No products in this category yet!
+      Aún no hay productos en esta categoría.
     </div>
   ) : (
     <ul className={GRID}>

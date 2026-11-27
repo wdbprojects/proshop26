@@ -34,13 +34,13 @@ const DeleteAction = ({ product }: { product: ProductType }) => {
           setModalOpen(false);
           toast.add({
             type: "info",
-            title: `Successfully deleted product: ${product.name}`,
+            title: `Producto eliminado: ${product.name}`,
           });
         },
         onError: (err) => {
           toast.add({
             type: "error",
-            title: `Failed to delete product: ${err.message || "Unknown error"}`,
+            title: `No se pudo eliminar el producto: ${err.message || "Error desconocido"}`,
           });
         },
       },
@@ -58,15 +58,15 @@ const DeleteAction = ({ product }: { product: ProductType }) => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Are you sure you want to delete this product?
+              ¿Seguro que desea eliminar este producto?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete the
-              product from the database.
+              Esta acción no se puede deshacer. El producto se eliminará de
+              forma permanente.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex items-center justify-between gap-2">
-            <AlertDialogCancel className="flex-1">Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="flex-1">Cancelar</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               className="flex-1"
@@ -76,12 +76,12 @@ const DeleteAction = ({ product }: { product: ProductType }) => {
               {isDeleting ? (
                 <div className="flex items-center justify-center gap-2">
                   <Spinner />
-                  <span>Deleting...</span>
+                  <span>Eliminando...</span>
                 </div>
               ) : (
                 <div className="flex items-center justify-center gap-2">
                   <Trash2 />
-                  <span>Delete Product</span>
+                  <span>Eliminar producto</span>
                 </div>
               )}
             </AlertDialogAction>

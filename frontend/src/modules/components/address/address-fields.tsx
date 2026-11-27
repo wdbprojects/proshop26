@@ -116,14 +116,14 @@ const AddressFields = ({
       <TextField
         control={control}
         name="fullName"
-        label="Full name"
-        placeholder="Nick Nolte"
+        label="Nombre Completo"
+        placeholder="Juán Pérez"
         autoComplete="name"
       />
       <TextField
         control={control}
         name="phone"
-        label="Phone (the courier may call you)"
+        label='Teléfono (el "delivery" puede llamarlo/a)'
         placeholder="+591 7xxxxxxx"
         type="tel"
         autoComplete="tel"
@@ -134,7 +134,7 @@ const AddressFields = ({
         render={({ field, fieldState }) => {
           return (
             <Field className="gap-2" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="addr-city">Department</FieldLabel>
+              <FieldLabel htmlFor="addr-city">Departmento</FieldLabel>
               <Select
                 name={field.name}
                 value={field.value}
@@ -147,7 +147,7 @@ const AddressFields = ({
                   className="w-full"
                   aria-invalid={fieldState.invalid}
                 >
-                  <SelectValue placeholder="Select a department" />
+                  <SelectValue placeholder="Seleccione un departamento" />
                 </SelectTrigger>
                 <SelectContent>
                   {DEPARTMENTS.map((department) => {
@@ -170,25 +170,26 @@ const AddressFields = ({
       <TextField
         control={control}
         name="zone"
-        label="City, town or zone (optional)"
+        label="Ciudad, localidad o zona (opcional)"
         placeholder="Sopocachi"
       />
       <TextField
         control={control}
         name="street"
-        label="Street and number (optional)"
+        label="Calle y número (opcional)"
       />
 
       {/* LOCATION */}
       <Field className="gap-2">
-        <FieldLabel>Delivery location</FieldLabel>
+        <FieldLabel>Ubicación de entrega</FieldLabel>
         {hasLocation ? (
           <div className="bg-muted flex flex-wrap items-center justify-between gap-2 rounded-2xl px-3 py-2 text-sm">
             <span className="flex items-center gap-2">
               <CheckCircle2Icon className="size-4 text-green-600" />
               <span>
-                Location saved{" "}
-                {accuracy !== null && ` (accurate to about ${accuracy} m)`}
+                Ubicación guardada{" "}
+                {accuracy !== null &&
+                  ` (precisión aproximada de ${accuracy} m)`}
               </span>
             </span>
             <span className="flex items-center gap-1">
@@ -199,7 +200,7 @@ const AddressFields = ({
                 onClick={handleLocate}
                 disabled={location.loading}
               >
-                Update
+                Actualizar
               </Button>
               <Button
                 type="button"
@@ -208,7 +209,7 @@ const AddressFields = ({
                 onClick={clearLocation}
               >
                 <XIcon className="size-3" />
-                <span>Remove</span>
+                <span>Quitar</span>
               </Button>
             </span>
           </div>
@@ -222,8 +223,8 @@ const AddressFields = ({
             {location.loading ? <Spinner /> : <LocateFixedIcon />}
             <span>
               {location.loading
-                ? "Getting your location..."
-                : "Use my current location"}
+                ? "Obteniendo su ubicación..."
+                : "Usar mi ubicación actual"}
             </span>
           </Button>
         )}
@@ -236,8 +237,8 @@ const AddressFields = ({
           onChange={handlePinChange}
         />
         <FieldDescription>
-          Tap the map to place the pin, or drag it to your exact door. Use the
-          button above to jump to your current position.
+          Toque el mapa para colocar el marcador, o arrastrelo hasta su puerta
+          de forma exacta. Use el botón de arriba para ir a su posición actual.
         </FieldDescription>
       </Field>
 
@@ -247,11 +248,13 @@ const AddressFields = ({
         render={({ field, fieldState }) => {
           return (
             <Field className="gap-2" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="addr-reference">How to find you</FieldLabel>
+              <FieldLabel htmlFor="addr-reference">
+                Cómo encontrarlo/a
+              </FieldLabel>
               <Textarea
                 id="addr-reference"
                 rows={3}
-                placeholder="Blue door, next to the pharmacy, 2nd floor"
+                placeholder="Puerta azul, junto a la farmacia, segundo piso"
                 aria-invalid={fieldState.invalid}
                 {...field}
               />

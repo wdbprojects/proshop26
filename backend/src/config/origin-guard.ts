@@ -22,5 +22,5 @@ export const originGuard = (
   if (allowed.has(origin)) return next();
 
   console.warn(`Blocked ${req.method} ${req.path} from origin: ${origin}`);
-  return res.status(403).json({ error: "Origin not allowed" });
+  return res.status(403).json({ error: "Origen no permitido" });
 };

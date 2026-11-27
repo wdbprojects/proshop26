@@ -3,7 +3,6 @@
 import { TanstackProvider } from "@/components/tanstack-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toast";
-// import { Toaster } from "@/components/ui/sonner";
 import { LayoutPropsMain } from "@/config/types";
 import NextTopLoader from "nextjs-toploader";
 
@@ -17,12 +16,7 @@ const Providers = ({ children }: LayoutPropsMain) => {
       <div>
         <NextTopLoader showSpinner={false} color="#FF6A00" />
         <TanstackProvider>{children}</TanstackProvider>
-        {/* <Toaster
-          richColors
-          closeButton
-          position="bottom-right"
-          expand={true}
-        /> */}
+
         <Toaster />
       </div>
     </ThemeProvider>

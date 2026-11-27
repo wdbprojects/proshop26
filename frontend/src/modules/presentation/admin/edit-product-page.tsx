@@ -8,7 +8,7 @@ const EditProductPage = ({ id }: { id: string }) => {
 
   return (
     <div className="h-full w-full space-y-4 p-4">
-      <h2 className="text-2xl font-medium tracking-tight">Edit Product</h2>
+      <h2 className="text-2xl font-medium tracking-tight">Editar Producto</h2>
       <CreateUpdateProductForm product={product ?? undefined} />
     </div>
   );

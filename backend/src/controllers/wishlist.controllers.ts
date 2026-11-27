@@ -74,7 +74,7 @@ export const addWishlistHandler = async (
       .where(and(eq(products.id, productId), eq(products.active, true)))
       .limit(1);
     if (!product) {
-      throw new ApiError(404, "Product not found");
+      throw new ApiError(404, "Producto no encontrado");
     }
     await db
       .insert(wishlistItems)

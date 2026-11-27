@@ -3,10 +3,11 @@
 import { Badge } from "@/components/ui/badge";
 import { routes } from "@/config/routes";
 import { IManagedOrder, PaymentStatus } from "@/config/type-schemas";
-import { formatOrderWhen, formatPrice } from "@/lib/utils";
+import { cn, formatOrderWhen, formatPrice } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import FulfillmentBadge from "./fulfillment-badge";
+import { buttonVariants } from "@/components/ui/button";
 
 const paymentVariant = (status: PaymentStatus) => {
   return status === "paid"
@@ -19,7 +20,7 @@ const paymentVariant = (status: PaymentStatus) => {
 export const orderColumns: ColumnDef<IManagedOrder>[] = [
   {
     accessorKey: "id",
-    header: "Order",
+    header: "Pedido",
     cell: ({ row }) => {
       return (
         <Link
@@ -33,7 +34,7 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
   },
   {
     id: "customer",
-    header: "Customer",
+    header: "Cliente",
     cell: ({ row }) => {
       return (
         <div>
@@ -49,7 +50,7 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
   },
   {
     accessorKey: "shipCity",
-    header: "City",
+    header: "Ciudad",
     cell: ({ row }) => {
       return row.original.shipCity ?? "-";
     },
@@ -70,7 +71,7 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
   {
     accessorKey: "status",
     header: () => {
-      return <div className="text-center">Payment</div>;
+      return <div className="text-center">Pago</div>;
     },
     cell: ({ row }) => {
       return (
@@ -87,7 +88,7 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
   },
   {
     accessorKey: "fulfillmentStatus",
-    header: "Fulfillment",
+    header: "Despacho",
     cell: ({ row }) => {
       return row.original.status === "paid" ? (
         <FulfillmentBadge status={row.original.fulfillmentStatus} />
@@ -98,7 +99,7 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
   },
   {
     accessorKey: "createdAt",
-    header: "Date",
+    header: "Fecha",
     cell: ({ row }) => {
       return (
         <span className="text-muted-foreground text-xs">
@@ -109,14 +110,16 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
   },
   {
     id: "open",
-    header: "",
+    header: "Acciones",
     cell: ({ row }) => {
-      <Link
-        href={routes.orderItem(row.original.id)}
-        className="text-primary text-sm underline-offset-4 hover:underline"
-      >
-        Open
-      </Link>;
+      return (
+        <Link
+          href={routes.orderItem(row.original.id)}
+          className={cn(buttonVariants({ size: "xs", variant: "outline" }))}
+        >
+          Abrir pedido
+        </Link>
+      );
     },
   },
 ];

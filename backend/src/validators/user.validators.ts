@@ -3,7 +3,7 @@ import z from "zod";
 export const USER_ROLES = ["customer", "support", "admin"] as const;
 
 export const userIdParamSchema = z.object({
-  id: z.string().min(1, "Invalid user id"),
+  id: z.string().min(1, "Usuario no válido"),
 });
 
 export const listUsersQuerySchema = z.object({

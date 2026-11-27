@@ -6,7 +6,7 @@ import { IAddress } from "@/config/type-schemas";
 import { Skeleton } from "@/components/ui/skeleton";
 import ErrorCard from "@/components/shared/error-card";
 import { Button } from "@/components/ui/button";
-import { PlusIcon } from "lucide-react";
+import { MapPinIcon, PlusIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import AddressCard from "@/modules/components/address/address-card";
 import AddressDialog from "@/modules/components/address/address-dialog";
@@ -39,20 +39,27 @@ const AddressesPage = () => {
     <div className="max-w-3xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">My addresses</h1>
+          <h1 className="text-2xl font-bold">Mis direcciones</h1>
           <p className="text-muted-foreground text-sm">
-            {list.length} of {data.maxAddresses} saved
+            {list.length} de {data.maxAddresses} guardadas.
           </p>
         </div>
         <Button disabled={atLimit} onClick={() => setDialog({ open: true })}>
           <PlusIcon className="size-4" />
-          <span>Add address</span>
+          <span>Agregar dirección</span>
         </Button>
       </div>
 
       {list.length === 0 ? (
         <Card>
-          <CardContent className="flex flex-col items-center gap-2 py-8 text-center"></CardContent>
+          <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
+            <MapPinIcon className="text-muted-foreground size-8" />
+            <p className="font-medium">Aún no tiene direcciones guardadas</p>
+            <p className="text-muted-foreground text-sm">
+              Guarde una aquí, o marque &ldquo;Guardar esta dirección&rdquo; al
+              finalizar la compra.
+            </p>
+          </CardContent>
         </Card>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">

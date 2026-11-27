@@ -416,7 +416,7 @@ export const getProductBySlug = async (
     });
 
     if (!row || !row.active) {
-      return res.status(404).json({ error: "Not found" });
+      return res.status(404).json({ error: "Producto no encontrado" });
     }
     res.json({ product: row });
   } catch (event) {

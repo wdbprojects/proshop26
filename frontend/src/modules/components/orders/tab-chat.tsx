@@ -22,6 +22,9 @@ import {
   Window,
 } from "stream-chat-react";
 import "stream-chat-react/dist/css/v2/index.css";
+import { Streami18n } from "stream-chat-react";
+
+const i18nInstance = new Streami18n({ language: "es" });
 
 const TabChat = ({ paid, orderId }: { paid: boolean; orderId: string }) => {
   const { client, error, channel, canInvite, inviteMutation } = useOrderChat(
@@ -33,13 +36,13 @@ const TabChat = ({ paid, orderId }: { paid: boolean; orderId: string }) => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Support Chat</CardTitle>
+          <CardTitle>Chat de soporte</CardTitle>
         </CardHeader>
         <CardContent className="pb-6">
           <Alert className="mx-auto max-w-md border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50">
             <AlertTriangleIcon />
             <AlertDescription>
-              Complete payment to open support chat.
+              Complete el pago para abrir el chat de soporte.
             </AlertDescription>
           </Alert>
         </CardContent>
@@ -51,7 +54,7 @@ const TabChat = ({ paid, orderId }: { paid: boolean; orderId: string }) => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Support Chat</CardTitle>
+          <CardTitle>Chat de soporte</CardTitle>
         </CardHeader>
         <CardContent className="pb-6">
           <ErrorCard />
@@ -71,7 +74,7 @@ const TabChat = ({ paid, orderId }: { paid: boolean; orderId: string }) => {
             <Skeleton className="h-4 w-2/3 max-w-md" />
           </div>
         </div>
-        <div className="rounded-box border-base-300 bg-base-100 flex h-[560px] flex-col overflow-hidden border">
+        <div className="rounded-box border-base-300 bg-base-100 flex h-140 flex-col overflow-hidden border">
           <div className="border-base-300 border-b p-4">
             <Skeleton className="skeleton h-8 w-56" />
           </div>
@@ -91,10 +94,11 @@ const TabChat = ({ paid, orderId }: { paid: boolean; orderId: string }) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Support Chat</CardTitle>
+        <CardTitle>Chat de soporte</CardTitle>
         <CardDescription>
-          Ask about this order, shipping, or returns. Support can send a video
-          call link here when needed; both sides use the same Join button.
+          Consulte sobre este pedido, el envío o devoluciones. Soporte puede
+          enviar aquí un enlace de videollamada cuando sea necesario; ambas
+          partes usan el mismo botón Unirse.
         </CardDescription>
       </CardHeader>
       <CardContent className="text-muted-foreground text-sm">
@@ -111,23 +115,27 @@ const TabChat = ({ paid, orderId }: { paid: boolean; orderId: string }) => {
               ) : (
                 <VideoIcon className="size-4" aria-hidden />
               )}
-              Send video call invite
+              Enviar invitación de videollamada
             </Button>
 
             {inviteMutation.isError ? (
               <span className="text-destructive text-sm">
-                Could not send invite.
+                No se pudo enviar la invitación.
               </span>
             ) : null}
 
             {inviteMutation.isSuccess ? (
-              <span className="text-primary text-sm">Invite sent.</span>
+              <span className="text-primary text-sm">Invitación enviada.</span>
             ) : null}
           </div>
         ) : null}
       </CardContent>
       <CardContent className="stream-panel h-140 overflow-hidden border [&_.str-chat\_\_main-panel]:min-h-0">
-        <Chat client={client} theme="messaging str-chat__theme-dark">
+        <Chat
+          client={client}
+          i18nInstance={i18nInstance}
+          theme="messaging str-chat__theme-dark"
+        >
           <Channel channel={channel}>
             <Window>
               <ChannelHeader />

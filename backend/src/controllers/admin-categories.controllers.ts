@@ -11,7 +11,7 @@ import {
   categoryUpdateSchema,
 } from "../validators/category.validators";
 
-const SLUG_TAKEN = "A category with this slug already exists.";
+const SLUG_TAKEN = "Ya existe un producto con este slug";
 
 // GET /api/admin/categories - every category, active or not, with its product count
 export const listAdminCategories = async (
@@ -85,14 +85,14 @@ export const updateAdminCategory = async (
       data.displayOrder = input.displayOrder;
     if (input.active !== undefined) data.active = input.active;
     if (Object.keys(data).length === 0) {
-      throw new ApiError(400, "No fields to update");
+      throw new ApiError(400, "No hay campos para actualizar");
     }
     const [row] = await db
       .update(categories)
       .set(data)
       .where(eq(categories.id, id))
       .returning();
-    if (!row) throw new ApiError(404, "Category not found");
+    if (!row) throw new ApiError(404, "Categoría no válida");
     res.json({ category: row });
   } catch (err) {
     if (isUniqueViolation(err)) return next(new ApiError(409, SLUG_TAKEN));
@@ -115,14 +115,14 @@ export const deleteAdminCategory = async (
     if (total > 0) {
       throw new ApiError(
         409,
-        `This category has ${total} product${total === 1 ? "" : "s"}. Move or delete them first, or deactivate the category instead.`,
+        `Esta categoría tiene ${total} producto ${total === 1 ? "" : "s"}. Muévalos o eliminelos primero, o desactive la categoría.`,
       );
     }
     const [removed] = await db
       .delete(categories)
       .where(eq(categories.id, id))
       .returning({ id: categories.id });
-    if (!removed) throw new ApiError(404, "Category not found");
+    if (!removed) throw new ApiError(404, "Categoría no encontrada");
     res.json({ success: true });
   } catch (err) {
     // a product was added between the count and the delete
@@ -130,7 +130,7 @@ export const deleteAdminCategory = async (
       return next(
         new ApiError(
           409,
-          "This category now has products. Deactivate it instead.",
+          "Esta categoría ahora tiene productos. Desactívela en su lugar.",
         ),
       );
     }

@@ -25,10 +25,12 @@ const AddressDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{address ? "Edit address" : "New address"}</DialogTitle>
+          <DialogTitle>
+            {address ? "Editar dirección" : "Nueva dirección"}
+          </DialogTitle>
           <DialogDescription>
-            Saved addresses are copied to your orders, so editing one leter
-            never changes an order you already placed.{" "}
+            Las direcciones guardadas se copian a sus pedidos, por lo que editar
+            una después nunca modifica un pedido ya realizado.
           </DialogDescription>
         </DialogHeader>
         <AddressForm

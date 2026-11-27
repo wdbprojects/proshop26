@@ -16,7 +16,7 @@ const HomeButton = () => {
       })}
     >
       <ArrowBigLeft className="size-3" />
-      <span>Home</span>
+      <span>Inicio</span>
     </Link>
   );
 };

@@ -1,5 +1,5 @@
 import z from "zod";
 
 export const wishlistParamSchema = z.object({
-  productId: z.uuid({ message: "Invalid product id" }),
+  productId: z.uuid({ message: "Producto no válido" }),
 });

@@ -5,13 +5,15 @@ const addressShape = {
   fullName: z
     .string()
     .trim()
-    .min(2, { message: "Full name is required" })
+    .min(2, { message: "El nombre completo es obligatorio" })
     .max(100),
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[\d\s-]{7,20}$/, { message: "Enter a valid phone number" }),
-  city: z.string().min(1, { message: "Select a department" }),
+    .regex(/^\+?[\d\s-]{7,20}$/, {
+      message: "Ingrese un número de teléfono válido",
+    }),
+  city: z.string().min(1, { message: "Seleccione un departamento" }),
   zone: z.string().trim().max(200),
   street: z.string().trim().max(160),
   reference: z.string().trim().max(300),
@@ -24,7 +26,7 @@ const hasWayToFind = (a: Reachable) => {
   return a.latitude !== null || a.reference !== "" || a.street !== "";
 };
 const wayToFindIssue = {
-  message: "Share your location or describe  how to find you",
+  message: "Comparta su ubicación o describa cómo encontrarle",
   path: ["reference"],
 };
 
@@ -38,7 +40,12 @@ export type ShippingAddressValues = z.infer<typeof shippingAddressSchema>;
 export const addressFormSchema = z
   .object({
     ...addressShape,
-    label: z.string().trim().max(40, { message: "Label is too long" }),
+    label: z
+      .string()
+      .trim()
+      .max(40, {
+        message: "La etiqueta es demasiado larga, máximo 40 caracteres.",
+      }),
     isDefault: z.boolean(),
   })
   .refine(hasWayToFind, wayToFindIssue);

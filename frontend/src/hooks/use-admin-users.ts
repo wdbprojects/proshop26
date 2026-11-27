@@ -46,7 +46,7 @@ export const useUserActions = () => {
     toast.add({
       type: "error",
       title: "Error",
-      description: err.message || "Something went wrong",
+      description: err.message || "Algo salió mal",
     });
   };
 
@@ -59,7 +59,7 @@ export const useUserActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "Role updated" });
+      toast.add({ type: "success", title: "Rol actualizado" });
     },
     onError,
   });
@@ -73,7 +73,7 @@ export const useUserActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "User banned" });
+      toast.add({ type: "success", title: "Usuario suspendido" });
     },
     onError,
   });
@@ -85,7 +85,7 @@ export const useUserActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "User unbanned" });
+      toast.add({ type: "success", title: "Usuario reactivado" });
     },
     onError,
   });

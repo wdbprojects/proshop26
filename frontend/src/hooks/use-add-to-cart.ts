@@ -31,16 +31,16 @@ export const useAddToCart = () => {
       queryClient.setQueryData(CART_QUERY_KEY, data);
       if (variables.silent) return;
       const qty = variables.quantity ?? 1;
-      const label = qty === 1 ? "item" : "items";
+      // const label = qty === 1 ? "item" : "items";
       const addedItem = data.cart.items.find((item) => {
         return item.productId === variables.productId;
       });
       toast.add({
         type: "success",
-        title: "Success!",
-        description: `Added ${qty} ${label} of "${addedItem?.name}" to cart`,
+        title: "Listo!",
+        description: `Se agregó al carrito ${qty} × "${addedItem?.name}"`,
         actionProps: {
-          children: "Go to cart",
+          children: "Ver carrito",
           onClick() {
             router.push(routes.cart);
           },
@@ -52,7 +52,7 @@ export const useAddToCart = () => {
       toast.add({
         type: "error",
         title: "Error!",
-        description: err.message || "Couldn't add item to cart",
+        description: err.message || "No se pudo agregar el producto al carrito",
       });
     },
   });

@@ -43,7 +43,7 @@ export const getProfileHandler = async (
       .limit(1);
 
     if (!profile) {
-      throw new ApiError(404, "User not found");
+      throw new ApiError(404, "Usuario no encontrado");
     }
     res.json({ profile: profile, providers: await getProviders(userId) });
   } catch (err) {
@@ -84,7 +84,7 @@ export const changePasswordHandler = async (
     if (!providers.includes("credential")) {
       throw new ApiError(
         400,
-        'Your account signs in with Google and has no password. Use "Forgot password"',
+        'Su cuenta inicia sesión con Google y no tiene contraseña. Use "¿Olvidó su contraseña?" en la página de inicio de sesión para crear una.',
       );
     }
 
@@ -102,8 +102,8 @@ export const changePasswordHandler = async (
       throw new ApiError(
         400,
         data?.code === "INVALID_PASSWORD"
-          ? "Current password is incorrect"
-          : (data?.message ?? "Couldn't change the password"),
+          ? "La contraseña actual es incorrecta"
+          : (data?.message ?? "No se pudo cambiar la contraseña"),
       );
     }
 
@@ -114,7 +114,8 @@ export const changePasswordHandler = async (
     }
     res.json({
       success: true,
-      message: "Password updated. Your other devices were signed out",
+      message:
+        "Contraseña actualizada. Se cerró la sesión en sus otros dispositivos",
     });
   } catch (err) {
     next(err);

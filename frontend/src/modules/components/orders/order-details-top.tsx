@@ -20,9 +20,9 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
   const isStaff = user?.role === "support" || user?.role === "admin";
 
   // handle loading and error states
-  if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error loading order...</div>;
-  if (!order?.singleOrder) return <div>Order not found...</div>;
+  if (isLoading) return <div>Cargando...</div>;
+  if (error) return <div>No se pudo cargar el pedido...</div>;
+  if (!order?.singleOrder) return <div>Pedido no encontrado...</div>;
 
   const { singleOrder } = order;
 
@@ -36,7 +36,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
         )}
       >
         <ArrowLeftIcon className="size-4" />
-        <span>Back to orders</span>
+        <span>Volver a pedidos</span>
       </Link>
       {/* FIRST PART - ORDER INFO */}
       <Card className="mt-4 gap-0 overflow-hidden p-0">
@@ -44,7 +44,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <p className="text-primary text-xs font-semibold tracking-wider uppercase">
-                Order details
+                Detalle del pedido
               </p>
               <h1 className="text-foreground mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
                 # {singleOrder.id?.slice(0, 8) || "N/A"}
@@ -54,12 +54,12 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
                   ? formatOrderWhen(singleOrder.createdAt, {
                       dateStyle: "full",
                     })
-                  : "Date unavailable"}
+                  : "Fecha no disponible"}
               </p>
 
               {singleOrder.trackingNumber && (
                 <p className="text-foreground/70 mt-1 text-sm">
-                  Tracking:{" "}
+                  Seguimiento:{" "}
                   <span className="font-mono font-semibold">
                     {singleOrder.trackingNumber}
                   </span>
@@ -67,7 +67,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
               )}
               {singleOrder.shippedAt && (
                 <p className="text-foreground/70 mt-1 text-sm">
-                  Shipped{" "}
+                  Enviado el{" "}
                   {formatOrderWhen(singleOrder.shippedAt, {
                     dateStyle: "medium",
                   })}
@@ -75,7 +75,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
               )}
               {singleOrder.deliveredAt && (
                 <p className="text-foreground/70 mt-1 text-sm">
-                  Delivered{" "}
+                  Entregado el{" "}
                   {formatOrderWhen(singleOrder.deliveredAt, {
                     dateStyle: "medium",
                   })}
@@ -110,7 +110,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
               )}
               <div>
                 <p className="text-foreground/50 text-xs font-medium tracking-wide uppercase">
-                  Order total
+                  Total del pedido
                 </p>
                 <p className="text-foreground text-xl font-semibold tabular-nums sm:text-2xl">
                   {formatPrice(singleOrder.totalCents, singleOrder.currency)}
@@ -121,13 +121,13 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
         </div>
         <div className="border-muted bg-background/5 border-t px-5 py-2">
           <p className="text-foreground/80 text-sm leading-relaxed">
-            Need help with shipping or returns? Open the{" "}
-            <strong className="text-foreground">Support chat</strong> tab after
-            payment.
+            ¿Necesita ayuda con el envío o una devolución? Abra la pestaña{" "}
+            <strong className="text-foreground">Chat de soporte</strong> después
+            del pago.
           </p>
           <p>
-            Video call links are shared in that thread; everyone joins with the
-            same link.
+            Los enlaces de videollamada se comparten en esa conversación; todos
+            ingresan con el mismo enlace.
           </p>
         </div>
       </Card>

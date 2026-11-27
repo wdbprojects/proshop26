@@ -41,7 +41,7 @@ const AddressCard = ({
       <CardHeader>
         <CardTitle className="flex items-center justify-between gap-2 text-base">
           <span className="truncate">{address.label || address.fullName}</span>
-          {address.isDefault && <Badge>Default</Badge>}
+          {address.isDefault && <Badge>Predeterminada</Badge>}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -50,7 +50,7 @@ const AddressCard = ({
       <CardFooter className="mt-auto flex flex-wrap gap-2">
         <Button size="sm" variant="outline" onClick={onEdit}>
           <PencilIcon className="size-3.5" />
-          <span>Edit</span>
+          <span>Editar</span>
         </Button>
         {!address.isDefault && (
           <Button
@@ -59,7 +59,7 @@ const AddressCard = ({
             disabled={busy}
             onClick={() => setDefault.mutate(address.id)}
           >
-            Set as default
+            Establecer como predeterminada
           </Button>
         )}
         <AlertDialog>
@@ -67,22 +67,22 @@ const AddressCard = ({
             render={<Button size="sm" variant="destructive" disabled={busy} />}
           >
             <Trash2Icon className="size-3.5" />
-            <span>Delete</span>
+            <span>Eliminar</span>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Delete this address?</AlertDialogTitle>
+              <AlertDialogTitle>¿Eliminar esta dirección?</AlertDialogTitle>
               <AlertDialogDescription>
-                Orders you already placed their delivery address
+                Los pedidos que ya realizó conservan su dirección de entrega.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Keep it</AlertDialogCancel>
+              <AlertDialogCancel>Conservar</AlertDialogCancel>
               <AlertDialogAction
                 variant="destructive"
                 onClick={() => remove.mutate(address.id)}
               >
-                Delete
+                Eliminar
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

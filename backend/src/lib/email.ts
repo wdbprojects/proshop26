@@ -3,6 +3,7 @@ import { getEnv } from "../config/env";
 
 const ENV = getEnv();
 const resend = ENV.RESEND_API_KEY ? new Resend(ENV.RESEND_API_KEY) : null;
+const BRAND = "Mercia Online";
 
 type SendEmailInput = {
   to: string;

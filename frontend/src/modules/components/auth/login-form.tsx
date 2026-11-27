@@ -43,7 +43,9 @@ const loginUser = async (data: LoginSchemaType) => {
   const result = await response.json();
   if (!response.ok || !result.success) {
     const error = new Error(
-      result.message || result.error || "Login failed, try again later!!!",
+      result.message ||
+        result.error ||
+        "No se pudo iniciar sesión, inténtelo nuevamente.",
     ) as Error & { code?: string };
     error.code = result.code;
     throw error;
@@ -66,7 +68,7 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
       });
     },
     onSuccess: () => {
-      toast.add({ type: "success", title: "Verification email sent" });
+      toast.add({ type: "success", title: "Correo de verificación enviado" });
     },
   });
 
@@ -84,7 +86,7 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
     onSuccess: (data) => {
       toast.add({
         type: "success",
-        title: data.message || "Login successful!",
+        title: data.message || "Sesión iniciada",
       });
       reset();
       queryClient.invalidateQueries({ queryKey: ["session"] });
@@ -115,9 +117,9 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
           >
             <FieldGroup className="gap-4">
               <div className="flex flex-col items-center gap-2 text-center">
-                <h1 className="text-2xl font-bold">Welcome back!</h1>
+                <h1 className="text-2xl font-bold">¡Bienvenido de nuevo!</h1>
                 <p className="text-muted-foreground text-sm text-balance">
-                  Enter your email below to login to your account
+                  Ingrese su correo electrónico para iniciar sesión en su cuenta
                 </p>
               </div>
 
@@ -128,11 +130,13 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
                 render={({ field, fieldState }) => {
                   return (
                     <Field className="gap-2">
-                      <FieldLabel htmlFor="email">Email</FieldLabel>
+                      <FieldLabel htmlFor="email">
+                        Correo electrónico
+                      </FieldLabel>
                       <Input
                         id="email"
                         type="text"
-                        placeholder="a@example.com"
+                        placeholder="correo@ejemplo.com"
                         autoComplete="off"
                         aria-invalid={fieldState.invalid}
                         {...field}
@@ -153,11 +157,11 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
                 render={({ field, fieldState }) => {
                   return (
                     <Field className="gap-2">
-                      <FieldLabel htmlFor="password">Password</FieldLabel>
+                      <FieldLabel htmlFor="password">Contraseña</FieldLabel>
                       <Input
                         id="password"
                         type="password"
-                        placeholder="Your password here"
+                        placeholder="Su contraseña"
                         autoComplete="off"
                         aria-invalid={fieldState.invalid}
                         {...field}
@@ -167,7 +171,7 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
                           href={routes.forgotPassword}
                           className="text-muted-foreground text-xs underline-offset-4 hover:underline"
                         >
-                          Forgot password?
+                          ¿Olvido su contraseña?
                         </Link>
                       </div>
 
@@ -182,10 +186,12 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
 
               {unverifiedEmail && (
                 <Alert>
-                  <AlertTitle>Verify your email first</AlertTitle>
+                  <AlertTitle>
+                    Primero verifique su correo electrónico
+                  </AlertTitle>
                   <AlertDescription>
-                    We sent a link to {unverifiedEmail}. Check your inbox (and
-                    spam), then log in.{" "}
+                    Enviamos un enlace a {unverifiedEmail}. Revise su bandeja de
+                    entrada (y el correo no deseado), e inicie sesión.{" "}
                     <Button
                       type="button"
                       className="underline"
@@ -195,7 +201,7 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
                         resendMutation.mutate(unverifiedEmail);
                       }}
                     >
-                      Resend the email
+                      Reenviar el correo
                     </Button>
                   </AlertDescription>
                 </Alert>
@@ -203,9 +209,12 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
 
               {oauthError && (
                 <Alert variant="destructive">
-                  <AlertTitle>Google login didn&apos;t complete</AlertTitle>
+                  <AlertTitle>
+                    No se completó el inicio de sesión con Google
+                  </AlertTitle>
                   <AlertDescription>
-                    Try again, or log in with your email and password
+                    Intente de nuevo, o inicie sesión con su correo o
+                    contraseña.
                   </AlertDescription>
                 </Alert>
               )}
@@ -223,12 +232,12 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
                   {loginMutation.isPending ? (
                     <div className="flex items-center justify-center gap-2">
                       <Loader2 className="size-3.5 animate-spin" />
-                      <span>Pending...</span>
+                      <span>Procesando...</span>
                     </div>
                   ) : (
                     <div className="flex items-center justify-center gap-2">
                       <LogIn className="size-3.5" />
-                      <span className="font-semibold">Login</span>
+                      <span className="font-semibold">Iniciar sesión</span>
                     </div>
                   )}
                 </Button>
@@ -243,12 +252,12 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
                       reset();
                     }}
                   >
-                    Reset Form
+                    Limpiar formulario
                   </Button>
                 </div>
               </FieldGroup>
               <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
-                or continue with
+                o continúe con
               </FieldSeparator>
               <Field className="my-4 grid grid-cols-2 gap-4">
                 <GoogleButton />
@@ -259,14 +268,14 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
                       fill="currentColor"
                     />
                   </svg>
-                  <span className="sr-only">Sign up with Facebook</span>
+                  <span className="sr-only">Continuar con Facebook</span>
                 </Button>
               </Field>
               <FieldDescription className="text-center">
-                Don&apos;t have an account?{" "}
+                ¿No tiene una cuenta?
                 <Button variant="link" size="sm">
                   <Link href={routes.register} className="font-semibold">
-                    Register
+                    Registrarse
                   </Link>
                 </Button>
               </FieldDescription>
@@ -287,9 +296,9 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
         </CardContent>
       </Card>
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our{" "}
-        <Link href="#">Terms of Service</Link> and{" "}
-        <Link href="#">Privacy Policy</Link>.
+        Al continuar, Ud. acepta nuestros{" "}
+        <Link href="#">Términos de Servicio</Link> y{" "}
+        <Link href="#">Política de Privacidad</Link>.
       </FieldDescription>
     </div>
   );

@@ -1,4 +1,4 @@
-const BRAND = "Mercia";
+const BRAND = "Mercia Online";
 
 const escapeHtml = (value: string) => {
   return value
@@ -31,7 +31,7 @@ const layout = ({
         <p style="color: #333; line-height: 1.5;">${intro}</p>
         ${details}
         <p style="margin: 24px 0;"><a href="${url}" style="background: #ff6a00; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold;">${escapeHtml(buttonLabel)}</a></p>
-        <p style="color: #666; font-size: 13px; line-height: 1.5;">If the button doesn't work, copy this link into your browser:<br />${url}</p>
+        <p style="color: #666; font-size: 13px; line-height: 1.5;">Si el botón no funciona, copie este enlace en su navegador:<br />${url}</p>
         <p style="color: #999; font-size: 12px;">${escapeHtml(footnote)}</p>
       </div>
     </div>
@@ -40,30 +40,30 @@ const layout = ({
 
 export const verifyEmailTemplate = (name: string, url: string) => {
   return {
-    subject: `Verify your email for ${BRAND}`,
+    subject: `Verifique su correo electrónico en ${BRAND}`,
     html: layout({
-      title: "Verify your email",
-      intro: `Hi ${escapeHtml(name)}, confirm your email address to finish creating your account`,
-      buttonLabel: "Veriy email",
+      title: "Verifique su correo electrónico",
+      intro: `Hola ${escapeHtml(name)}, confirme su correo electrónico para terminar de crear su cuenta.`,
+      buttonLabel: "Verificar correo",
       url: url,
-      footnote: "If you didn't create an account, you can ignore this email.",
+      footnote: "Si Ud. no creó una cuenta, puede ignorar este correo.",
     }),
-    text: `Hi ${name},\n\nConfirm your email address to finish creating your account:\n${url}\n\nIf you didn't create an account, ignore this email.`,
+    text: `Hola ${name},\n\nConfirme su correo electrónico para terminar de crear su cuenta\n${url}\n\nSi Ud. no creo una cuenta, ignore este correo.`,
   };
 };
 
 export const resetPasswordTemplate = (name: string, url: string) => {
   return {
-    subject: "Reset your ${BRAND} password",
+    subject: "Restablezca su contraseña de ${BRAND}",
     html: layout({
-      title: "Reset your password",
-      intro: `Hi ${escapeHtml(name)}, `,
-      buttonLabel: "Choose a new password",
+      title: "Restablezca su contraseña",
+      intro: `Hola ${escapeHtml(name)}, `,
+      buttonLabel: "Elegir nueva contraseña",
       url: url,
       footnote:
-        "If you didn't request this, you can ignore this email. Your password won't change",
+        "Si Ud. no lo solicitó, puede ignorar este correo. Su contraseña no cambiará.",
     }),
-    text: `Hi ${name},\n\nReset your password (the link expires in one hour):\n${url}\n\nIf you didn't request this, ignore this email.`,
+    text: `Hola ${name},\n\nRestablezca su contraseña (el enlace vence en una hora):\n${url}\n\nSi Ud. no lo solicitó, ignore este correo.`,
   };
 };
 
@@ -106,16 +106,16 @@ export const orderConfirmedTemplate = (input: {
   </table>`;
 
   return {
-    subject: `Order #${short} confirmed`,
+    subject: `Pedido #${short} confirmado`,
     html: layout({
-      title: `Thanks for your order, ${input.name}`,
-      intro: `We received your payment for order <strong>#${short}</strong>. We'll email you again when it ships.`,
+      title: `Gracias por su compra, ${input.name}`,
+      intro: `Recibimos su pago del pedido <strong>#${short}</strong>. Le escribiremos de nuevo cuando sea enviado.`,
       details: details,
-      buttonLabel: "View your order",
+      buttonLabel: "Ver su pedido",
       url: input.url,
-      footnote: `Thanks for your order, ${input.name}.\n\nOrder #${short} is confirmed. Total: ${money(input.totalCents, input.currency)}.\nView it: ${input.url}`,
+      footnote: "¿Consultas? Abra el pedido y use el chat de soporte.",
     }),
-    text: `Thanks for your order, ${input.name}.\n\nOrder #${short} is confirmed. Total: ${money(input.totalCents, input.currency)}.\nView it: ${input.url}`,
+    text: `Gracias por su compra, ${input.name}.\n\nEl pedido #${short} está confirmado. Total: ${money(input.totalCents, input.currency)}.\nVer pedido: ${input.url}`,
   };
 };
 
@@ -130,15 +130,15 @@ export const orderShippedTemplate = (input: {
     ? `<p style="color: #333333;">Tracking number: <strong style="font-family: monospace;">${escapeHtml(input.trackingNumber)}</strong></p>`
     : "";
   return {
-    subject: `Order #${short} is on its way`,
+    subject: `Su pedido #${short} está en camino`,
     html: layout({
-      title: "Your order has shipped",
-      intro: `Hi ${escapeHtml(input.name)}, order <strong>#${short}</strong> is on its way. The courier may call the phone number you gave us.`,
+      title: "Su pedido fue enviado",
+      intro: `Hola ${escapeHtml(input.name)}, su pedido <strong>#${short}</strong> está en camino. El delivery puedo llamarle al teléfono que nos dio.`,
       details: details,
-      buttonLabel: "View your order",
+      buttonLabel: "Ver su pedido",
       url: input.url,
-      footnote: "You'll see the status on the order page too.",
+      footnote: "También puede ver el estado en la página del pedido",
     }),
-    text: `Hi ${input.name},\n\nOrder #${short} has shipped. ${input.trackingNumber ? `\nTracking: ${input.trackingNumber}` : ""}\nView it: ${input.url}`,
+    text: `Hola ${input.name},\n\nSu pedido #${short} fue enviado. ${input.trackingNumber ? `\nNúmero de seguimiento: ${input.trackingNumber}` : ""}\nVer pedido: ${input.url}`,
   };
 };

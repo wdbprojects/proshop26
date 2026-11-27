@@ -54,8 +54,8 @@ const ProductRatings = ({
           role={interactive ? "radiogroup" : "img"}
           aria-label={
             interactive
-              ? "Rate this product"
-              : `${value.toFixed(1)} out of ${totalStars} stars`
+              ? "Califique este producto"
+              : `${value.toFixed(1)} de ${totalStars} estrella(s)`
           }
           className={cn(
             "flex items-center gap-1",
@@ -78,7 +78,7 @@ const ProductRatings = ({
         {showCount && numReviews !== undefined && (
           <span className="text-muted-foreground text-sm">
             {numReviews === 0
-              ? "No ratings yet"
+              ? "Sin calificaciones"
               : `${value.toFixed(1)} · ${numReviews} ${numReviews === 1 ? "rating" : "ratings"}`}
           </span>
         )}

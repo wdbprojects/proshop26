@@ -10,10 +10,9 @@ const EmptyCart = () => {
   return (
     <Card className="flex min-h-50 w-full max-w-md items-center justify-center">
       <CardContent>
-        <h2 className="text-2xl font-semibold">Your cart is empty</h2>
+        <h2 className="text-2xl font-semibold">Su carrito está vacío</h2>
         <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-          When you add products from the catalog, they&apos;ll show up here.
-          Ready when you are.
+          Cuando agregue productos del catálogo, aparecerán aquí.
         </p>
       </CardContent>
       <CardAction className="flex w-full items-center justify-between gap-4 px-4">
@@ -26,7 +25,7 @@ const EmptyCart = () => {
         >
           <div className="flex items-center justify-center gap-2">
             <ShoppingCartIcon />
-            <span>Browse Catalog</span>
+            <span>Ver catálogo</span>
           </div>
         </Link>
         <Link
@@ -38,7 +37,7 @@ const EmptyCart = () => {
         >
           <div className="flex items-center justify-center gap-2">
             <ListOrdered />
-            <span>View Orders</span>
+            <span>Ver pedidos</span>
           </div>
         </Link>
       </CardAction>

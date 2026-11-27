@@ -18,7 +18,7 @@ const AddressSummary = ({ address }: { address: IAddress }) => {
       {address.latitude !== null && (
         <p className="text-muted-foreground flex items-center gap-1 text-xs">
           <MapPinIcon className="size-3" />
-          <span>GPS location saved</span>
+          <span>Ubicación GPS guardada</span>
         </p>
       )}
     </div>

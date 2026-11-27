@@ -42,13 +42,13 @@ export const useRateProduct = (orderId: string) => {
       /* averages changed: refresh catalog lists and product pages */
       queryClient.invalidateQueries({ queryKey: ["products"] });
       queryClient.invalidateQueries({ queryKey: ["product"] });
-      toast.add({ type: "success", title: "Thanks for the rating!" });
+      toast.add({ type: "success", title: "Gracias por su calificación!" });
     },
     onError: (err: Error) => {
       toast.add({
         type: "error",
-        title: "Error!",
-        description: err.message || "Couldn't save your rating",
+        title: "Error",
+        description: err.message || "No se pudo guardar su calificación",
       });
     },
   });

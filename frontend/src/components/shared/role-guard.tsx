@@ -5,7 +5,7 @@ import { UserRole } from "@/config/type-schemas";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/hooks/use-session";
 import { routes } from "@/config/routes";
-import { Spinner } from "@/components/ui/spinner";
+import PageSpinner from "./page-spinner";
 
 // No `allow` = any logged-in user. With `allow`, the role must be in the list
 
@@ -33,11 +33,7 @@ const RoleGuard = ({
   }, [isLoading, session, allowed, router]);
 
   if (isLoading || !allowed) {
-    return (
-      <div className="flex h-screen w-full items-center justify-center">
-        <Spinner className="text-primary size-12" />
-      </div>
-    );
+    return <PageSpinner />;
   }
 
   return <>{children}</>;

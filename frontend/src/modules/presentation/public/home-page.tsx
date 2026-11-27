@@ -30,15 +30,15 @@ const HomePage = () => {
       {/* CATALOG */}
       <ProductRow
         id="featured"
-        title="Featured products"
+        title="Productos destacados"
         href={routes.catalog}
         products={featured}
         loading={loadingFeatured}
         error={featuredError}
       />
       <ProductRow
-        title="New arrivals"
-        subtitle="Just added to the store"
+        title="Novedades"
+        subtitle="Recién agregados a la tienda"
         href={routes.catalog}
         products={newest}
         loading={loadingNewest}

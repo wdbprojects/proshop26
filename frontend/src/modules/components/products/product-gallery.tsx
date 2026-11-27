@@ -33,7 +33,7 @@ const ProductGallery = ({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Enlarge image"
+        aria-label="Ampliar imagen"
         className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-md border bg-white"
       >
         <Image
@@ -46,7 +46,7 @@ const ProductGallery = ({
         />
         <span>
           <ZoomInIcon className="size-3.5" />
-          Click to enlarge
+          Click para ampliar
         </span>
       </button>
 
@@ -57,7 +57,7 @@ const ProductGallery = ({
               <button
                 key={image.id}
                 type="button"
-                aria-label={`Show image ${index + 1}`}
+                aria-label={`Mostrar imagen ${index + 1}`}
                 aria-current={index === active}
                 onClick={() => setActive(index)}
                 onMouseEnter={() => setActive(index)}

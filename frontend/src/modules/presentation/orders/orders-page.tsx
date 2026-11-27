@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { routes } from "@/config/routes";
 import { IOrder } from "@/config/type-schemas";
 import { useOrdersPage } from "@/hooks/use-orders-page";
-import { cn } from "@/lib/utils";
+import { cn, plural } from "@/lib/utils";
 import OrderItem from "@/modules/components/orders/order-item";
 import OrdersListSkeleton from "@/modules/components/orders/orders-list-skeleton";
 import { PackageIcon } from "lucide-react";
@@ -35,21 +35,21 @@ const CustomerOrders = () => {
     <div className="p-4 text-left">
       <h1 className="text-foreground mb-1 flex items-center gap-2 text-3xl font-bold">
         <PackageIcon className="text-primary size-8" />
-        {staff ? "Orders" : "Your orders"}
+        {staff ? "Pedidos" : "Sus pedidos"}
       </h1>
       <p className="text-muted-foreground mt-1 text-sm">
         {staff
-          ? "All store orders. Open one for customer support chat."
-          : "Paid orders include customer support: open an order for chat."}
+          ? "Todos los pedidos de la tienda. Abra uno para usar el chat de soporte."
+          : "Los pedidos pagados incluyen soporte: abra un pedido para usar el chat."}
       </p>
       {orders.length === 0 ? (
         <p className="text-muted-foreground mt-4">
-          No orders yet.{" "}
+          Aún no tiene pedidos.{" "}
           <Link
             href={routes.home}
             className={cn(buttonVariants({ size: "sm", variant: "link" }))}
           >
-            Browse the shop
+            Ir a la tienda
           </Link>
         </p>
       ) : (
@@ -62,10 +62,10 @@ const CustomerOrders = () => {
             const lineCount = previewItems.length;
             const summary =
               lineCount === 0
-                ? "No line items"
+                ? "Sin artículos"
                 : lineCount === 1
-                  ? `${totalUnits} ${totalUnits === 1 ? "item" : "items"}`
-                  : `${lineCount} products · ${totalUnits} items`;
+                  ? `${totalUnits} ${totalUnits === 1 ? "artículo" : "artículos"}`
+                  : `${plural(lineCount, "producto", "productos")} · ${plural(totalUnits, "artículo", "artículos")}`;
             return <OrderItem order={order} key={order.id} summary={summary} />;
           })}
         </ul>

@@ -44,7 +44,7 @@ const ProductRow = ({
             "shrink-0",
           )}
         >
-          <span>See all</span>
+          <span>Ver todos</span>
           <ArrowRightIcon className="size-3.5" aria-hidden />
         </Link>
       </div>

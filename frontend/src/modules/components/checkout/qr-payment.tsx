@@ -83,14 +83,12 @@ const QrPayment = ({
     return shell(
       <>
         <TriangleAlertIcon className="text-destructive size-10" />
-        <h1 className="text-xl font-bold">
-          We couldn&apos;t load this payment
-        </h1>
+        <h1 className="text-xl font-bold">No pudimos cargar este pago</h1>
         <p className="text-muted-foreground text-sm">
-          If you already paid, your order will appear in your orders list. Do
-          not pay again.
+          Si ya pagó, su pedido aparecerá en la lista de pedidos. No vuelva a
+          pagar.
         </p>
-        <Button onClick={onRestart}>Back to checkout</Button>
+        <Button onClick={onRestart}>Volver al pago</Button>
       </>,
     );
   }
@@ -98,9 +96,9 @@ const QrPayment = ({
     return shell(
       <>
         <CheckCircle2 className="size-12 text-green-600" />
-        <h1 className="text-xl font-bold">Payment received</h1>
+        <h1 className="text-xl font-bold">Pago recibido</h1>
         <p className="text-muted-foreground text-sm">
-          Taking you to your order...
+          LLevándole a su pedido...
         </p>
       </>,
     );
@@ -109,11 +107,11 @@ const QrPayment = ({
     return shell(
       <>
         <ClockIcon className="text-muted-foreground size-10" />
-        <h1 className="text-xl font-bold">This QR expired</h1>
+        <h1 className="text-xl font-bold">Este QR venció</h1>
         <p className="text-muted-foreground text-sm">
-          Nothing was charged. Generate a new QR to try again.
+          No se cobró nada. Genere un nuevo QR e intente de nuevo.
         </p>
-        <Button onClick={onRestart}>Generate a new QR</Button>
+        <Button onClick={onRestart}>Generar un nuevo QR</Button>
       </>,
     );
   }
@@ -121,14 +119,14 @@ const QrPayment = ({
     return shell(
       <>
         <TriangleAlertIcon className="size-10 text-amber-500" />
-        <h1 className="text-xl font-bold">We need to review this payment</h1>
+        <h1 className="text-xl font-bold">Necesitamos revisar este pago</h1>
         <p className="text-muted-foreground text-sm">
-          We couldn&apos;t confirm it automatically. If you already paid, do not
-          pay again: contact support and mention reference{" "}
+          No pudimos confirmarlo automáticamente. Si ya pagó, no vuelva a pagar:
+          comuníquese con soporte e indique la referencia{" "}
           <span className="font-mono">{qrId}</span>
         </p>
         <Button variant="outline" onClick={onRestart}>
-          Back to checkout
+          Volver al pago
         </Button>
       </>,
     );
@@ -143,7 +141,7 @@ const QrPayment = ({
 
   return shell(
     <>
-      <h1 className="text-xl font-bold">Pay with QR</h1>
+      <h1 className="text-xl font-bold">Pagar con QR</h1>
       <p className="text-3xl font-semibold tabular-nums">
         {formatPrice(data.totalCents, data.currency)}
       </p>
@@ -153,19 +151,19 @@ const QrPayment = ({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}
-            alt="Payment QR code"
+            alt="Código QR de pago"
             className="size-64 rounded-xl bg-white p-3"
           />
           <a
             href={src}
-            download="payment-qr.png"
+            download="pago-qr.png"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
               "flex items-center gap-2",
             )}
           >
             <DownloadIcon className="size-4" />
-            <span>Save QR image</span>
+            <span>Guardar imagen del QR</span>
           </a>
         </>
       ) : (
@@ -173,23 +171,22 @@ const QrPayment = ({
       )}
 
       <ol className="text-muted-foreground list-inside list-decimal space-y-1 text-left text-sm">
-        <li>Open your bank&apos;s app and choose &ldquo;Pay with QR&rdquo;.</li>
+        <li>Abra la app de su banco y elija &lsquo;Pagar con QR&rsquo;</li>
         <li>
-          Scan this code, or upload the saved image if you&apos;re on your
-          phone.
+          Escanee este código, o suba la imagen guardada si está en su celular.
         </li>
-        <li>Confirm the amount. This page updates by itself.</li>
+        <li>Confirme el monto. Esta página se actualiza sola.</li>
       </ol>
 
       <div className="text-muted-foreground flex items-center gap-2 text-sm">
         <Spinner className="size-4" />
         <span>
-          Waiting for your payment{" "}
-          {remaining !== null && ` - expires in ${formatClock(remaining)}`}
+          Esperando su pago{" "}
+          {remaining !== null && ` - vence en ${formatClock(remaining)}`}
         </span>
       </div>
       <Button variant="ghost" size="sm" onClick={onRestart}>
-        Back to checkout
+        Volver al pago
       </Button>
     </>,
   );

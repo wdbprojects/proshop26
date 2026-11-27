@@ -33,7 +33,7 @@ const SiteHeader = ({ sidebar }: { sidebar?: "dashboard" | "catalog" }) => {
             <Button
               variant="ghost"
               size="icon-lg"
-              aria-label="Close search"
+              aria-label="Cerrar búsqueda"
               onClick={() => setSearchPath(null)}
             >
               <XIcon className="size-5" />
@@ -67,13 +67,13 @@ const SiteHeader = ({ sidebar }: { sidebar?: "dashboard" | "catalog" }) => {
                     "bg-muted",
                 )}
               >
-                Product catalog
+                Catálogo
               </Link>
             </nav>
             <Button
               variant="ghost"
               size="icon-lg"
-              aria-label="Search"
+              aria-label="Buscar"
               className="md:hidden"
               onClick={() => setSearchPath(pathname)}
             >

@@ -13,13 +13,13 @@ export const requireAuth: RequestHandler = async (
   try {
     const session = await getCurrentSession(req.headers);
     if (!session) {
-      return res.status(401).json({ error: "Authentication required" });
+      return res.status(401).json({ error: "Debe iniciar sesión" });
     }
     req.session = session;
     next();
   } catch (err) {
-    console.error("Session lookup failed", err);
-    return res.status(500).json({ error: "Failed to verify authentication" });
+    console.error("No se pudo verificar la sesión", err);
+    return res.status(500).json({ error: "No se pudo verificar la sesión" });
   }
 };
 
@@ -33,11 +33,11 @@ export const requireRole = (...allowedRoles: UserRole[]): RequestHandler => {
     const session = req.session;
     if (!session) {
       // defensive: only triggers if requireRole is used without requireAuth first
-      return res.status(401).json({ error: "Athentication required!!" });
+      return res.status(401).json({ error: "Debe iniciar sesión" });
     }
     const role = session.user.role as UserRole | undefined;
     if (!role || !allowedRoles.includes(role)) {
-      return res.status(403).json({ error: "Insufficient permission!!" });
+      return res.status(403).json({ error: "Permisos insuficientes" });
     }
     next();
   };
@@ -55,10 +55,10 @@ export const requireStaff: RequestHandler = (
 ) => {
   const session = req.session;
   if (!session) {
-    return res.status(401).json({ error: "Authentication required" });
+    return res.status(401).json({ error: "Debe iniciar sesión" });
   }
   if (!isStaff(session.user.role as UserRole)) {
-    return res.status(403).json({ err: "Insufficient permissions" });
+    return res.status(403).json({ error: "Permisos insuficientes" });
   }
   next();
 };

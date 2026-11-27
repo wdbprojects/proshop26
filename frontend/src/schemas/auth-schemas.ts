@@ -2,15 +2,15 @@ import { z } from "zod";
 
 export const passwordRule = z
   .string()
-  .min(8, { message: "Passwords must be at least 8 characters" })
-  .max(128, { message: "Passwords must be at most 128 characters" })
-  .regex(/[A-Za-z]/, { message: "Include at least one letter" })
-  .regex(/\d/, { message: "Include at least one number" });
+  .min(8, { message: "La contraseña debe tener al menos 8 caracteres" })
+  .max(128, { message: "La contraseña no puede superar los 128 caracteres" })
+  .regex(/[A-Za-z]/, { message: "Incluya al menos una letra" })
+  .regex(/\d/, { message: "Incluya al menos un número" });
 
 export const registerSchema = z
   .object({
-    name: z.string().nonempty({ message: "Name is required" }),
-    email: z.email({ message: "A valid email is required" }),
+    name: z.string().nonempty({ message: "El nombre es obligatorio" }),
+    email: z.email({ message: "Ingrese un correo electrónico válido" }),
     password: passwordRule,
     confirmPassword: z.string(),
   })
@@ -18,12 +18,12 @@ export const registerSchema = z
     (data) => {
       return data.password === data.confirmPassword;
     },
-    { message: "Passwords don't match", path: ["confirmPassword"] },
+    { message: "Las contraseñas no coinciden", path: ["confirmPassword"] },
   );
 export type RegisterSchemaType = z.infer<typeof registerSchema>;
 
 export const forgotPasswordSchema = z.object({
-  email: z.email({ message: "A valid email is required" }),
+  email: z.email({ message: "Ingrese un correo electrónico válido" }),
 });
 export type ForgotPasswordSchemaType = z.infer<typeof forgotPasswordSchema>;
 
@@ -35,14 +35,14 @@ export const resetPasswordSchema = z
   .refine((data) => {
     return (
       data.password === data.confirmPassword,
-      { message: "Passwords don't match", path: ["confirmPassword"] }
+      { message: "Las contraseñas no coinciden", path: ["confirmPassword"] }
     );
   });
 export type ResetPasswordSchemaType = z.infer<typeof resetPasswordSchema>;
 
 export const loginSchema = z.object({
-  email: z.email({ message: "A valid email is required" }),
-  password: z.string().nonempty({ message: "Password is required" }),
+  email: z.email({ message: "Ingrese un correo electrónico válido" }),
+  password: z.string().nonempty({ message: "La contraseña es obligatoria" }),
 });
 export type LoginSchemaType = z.infer<typeof loginSchema>;
 
@@ -50,8 +50,8 @@ export const profileSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, { message: "Name is required" })
-    .max(100, { message: "Name is too long" }),
+    .min(1, { message: "El nombre es obligatorio" })
+    .max(100, { message: "El nombre es demasiado largo" }),
 });
 export type ProfileSchemaType = z.infer<typeof profileSchema>;
 
@@ -59,7 +59,7 @@ export const changePasswordSchema = z
   .object({
     currentPassword: z
       .string()
-      .min(1, { message: "Current password is required" }),
+      .min(1, { message: "La contraseña es obligatoria" }),
     newPassword: passwordRule,
     confirmPassword: z.string(),
   })
@@ -67,7 +67,7 @@ export const changePasswordSchema = z
     return (
       data.newPassword !== data.confirmPassword,
       {
-        message: "Passwords don't match",
+        message: "Las contraseñas no coinciden",
         path: ["confirmPassword"],
       }
     );
@@ -76,7 +76,7 @@ export const changePasswordSchema = z
     return (
       data.newPassword !== data.currentPassword,
       {
-        message: "The new password must be different from the current one",
+        message: "La nueva contraseña debe ser distinta a la actual",
         path: ["newPassword"],
       }
     );

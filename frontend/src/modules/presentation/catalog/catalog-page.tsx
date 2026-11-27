@@ -7,7 +7,7 @@ const CatalogPage = () => {
   const catalog = useProductsCatalog({ limit: 12 });
 
   return (
-    <div className="h-full space-y-8 p-4">
+    <div className="h-full space-y-8 pb-4">
       <ProductsCatalog
         categoryFilter={catalog.categoryFilter}
         categoryChipsLoading={catalog.categoryChipsLoading}

@@ -21,7 +21,7 @@ export const getCategoryColumns = ({
 }: CategoryActions): ColumnDef<IAdminCategory>[] => [
   {
     accessorKey: "name",
-    header: "Name",
+    header: "Nombre",
     cell: ({ row }) => {
       return (
         <div>
@@ -44,15 +44,15 @@ export const getCategoryColumns = ({
   },
   {
     accessorKey: "displayOrder",
-    header: "Order",
+    header: "Orden",
   },
-  { accessorKey: "productCount", header: "Products" },
+  { accessorKey: "productCount", header: "Productos" },
   {
     accessorKey: "active",
-    header: "Status",
+    header: "Estado",
     cell: ({ row }) => {
       <Badge variant={row.original.active ? "default" : "secondary"}>
-        {row.original.active ? "Active" : "Inactive"}
+        {row.original.active ? "Activo" : "Inactivo"}
       </Badge>;
     },
   },
@@ -65,7 +65,7 @@ export const getCategoryColumns = ({
         <div className="flex justify-end gap-2">
           <Button size="sm" variant="outline" onClick={() => onEdit(category)}>
             <PencilIcon className="size-3.5" />
-            <span>Edit</span>
+            <span>Editar</span>
           </Button>
           <Button
             size="sm"
@@ -73,7 +73,7 @@ export const getCategoryColumns = ({
             disabled={busy}
             onClick={() => onToggle(category)}
           >
-            {category.active ? "Deactivate" : "Activate"}
+            {category.active ? "Desactivar" : "Activar"}
           </Button>
           <Button
             size="sm"
@@ -82,8 +82,8 @@ export const getCategoryColumns = ({
             onClick={() => onDelete(category)}
             title={
               category.productCount > 0
-                ? "Has products: deactivate it instead"
-                : "Delete category"
+                ? "Tiene productos: desactívela en su lugar"
+                : "Eliminar categoría"
             }
           >
             <Trash2Icon className="size-3.5" />

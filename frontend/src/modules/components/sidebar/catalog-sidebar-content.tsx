@@ -5,10 +5,12 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarSeparator,
 } from "@/components/ui/sidebar";
 import ProductFilters from "@/modules/components/catalog/product-filters";
 import { useProductsCatalog } from "@/hooks/use-products-catalog";
 import NavUser from "@/modules/components/sidebar/nav-user";
+import { Separator } from "@/components/ui/separator";
 
 const CatalogSidebarContent = () => {
   const catalog = useProductsCatalog({ limit: 12 });
@@ -16,7 +18,7 @@ const CatalogSidebarContent = () => {
     <>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupContent className="mt-2">
+          <SidebarGroupContent className="mt-2 mb-10">
             <ProductFilters
               facets={catalog.facets}
               selectedBrands={catalog.selectedBrands}
@@ -37,6 +39,7 @@ const CatalogSidebarContent = () => {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+      <Separator />
       <SidebarFooter>
         <NavUser />
       </SidebarFooter>

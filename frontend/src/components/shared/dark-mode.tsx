@@ -26,6 +26,7 @@ const DarkMode = ({ className }: { className?: string }) => {
     >
       <Switch
         className="cursor-pointer"
+        aria-label="Modo obscuro"
         id="switch-theme"
         checked={theme === "dark"}
         onCheckedChange={() => {

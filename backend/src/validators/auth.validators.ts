@@ -3,26 +3,26 @@ import z from "zod";
 /* Better auth only enforces length, so the letter/number rule lives here */
 export const passwordSchema = z
   .string()
-  .min(8, "Password must be at least 8 characters")
-  .max(128, "Password must be at most 128 characters")
-  .regex(/[A-Za-z]/, "Password must contain at least on letter")
-  .regex(/\d/, "Password must contain at least one number");
+  .min(8, "La contraseña debe tener al menos 8 caracteres")
+  .max(128, "La contraseña no puede superar los 128 caracteres")
+  .regex(/[A-Za-z]/, "La contraseña debe incluir al menos una letra")
+  .regex(/\d/, "La contraseña debe incluir al menos un número");
 
 export const signUpSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100),
-  email: z.email("A valid email is required"),
+  name: z.string().trim().min(1, "El nombre es obligatorio").max(100),
+  email: z.email("Ingrese un correo electrónico válido"),
   password: passwordSchema,
 });
 
 export const emailOnlySchema = z.object({
-  email: z.email("A valid email is required"),
+  email: z.email("Ingrese un correo electrónico válido"),
 });
 
 export const tokenSchema = z.object({
-  token: z.string().min(1, "Missing token"),
+  token: z.string().min(1, "Falta el token"),
 });
 
 export const resetPasswordSchema = z.object({
-  token: z.string().min(1, "Missing token"),
+  token: z.string().min(1, "Falta el token"),
   password: passwordSchema,
 });

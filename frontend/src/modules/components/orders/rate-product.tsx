@@ -18,7 +18,7 @@ const RateProduct = ({
   return (
     <div className="mt-2 flex items-center gap-2">
       <span className="text-foreground/65 text-xs">
-        {myRating ? "Your rating" : "Rate this product"}
+        {myRating ? "Su calificación" : "Califique este producto"}
       </span>
       <ProductRatings
         value={myRating ?? 0}

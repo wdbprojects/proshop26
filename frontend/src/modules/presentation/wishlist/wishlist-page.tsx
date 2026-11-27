@@ -24,11 +24,12 @@ const WishlistPage = () => {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <HeartIcon className="text-primary size-7" />
-          <span>My wishlist</span>
+          <span>Mis favoritos</span>
         </h1>
         {!isLoading && (
           <p className="text-muted-foreground text-sm">
-            {list.length} saved {list.length === 1 ? "product" : "products"}
+            {list.length}{" "}
+            {list.length === 1 ? "producto guardado" : "productos guardados"}
           </p>
         )}
       </div>
@@ -47,15 +48,15 @@ const WishlistPage = () => {
         <Card>
           <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
             <HeartIcon className="text-muted-foreground size-10" />
-            <p className="font-medium">Your wishlist is empty</p>
+            <p className="font-medium">Aún no tiene favoritos</p>
             <p className="text-muted-foreground max-w-sm text-sm">
-              Tap the heart on any product to save it here for later.
+              Toque el corazón de cualquier producto para guardaro aquí.
             </p>
             <Link
               href={routes.catalog}
               className={buttonVariants({ variant: "default" })}
             >
-              Browse products
+              Ver catálogo de productos
             </Link>
           </CardContent>
         </Card>

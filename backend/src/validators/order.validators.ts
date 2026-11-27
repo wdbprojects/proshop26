@@ -1,7 +1,7 @@
 import z from "zod";
 
 export const orderIdParamSchema = z.object({
-  id: z.uuid({ message: "Invalid order id" }),
+  id: z.uuid({ message: "Pedido no válido" }),
 });
 
 export const updateFulfillmentSchema = z.object({
