@@ -59,7 +59,7 @@ export const signUpController = async (req: Request, res: Response) => {
     await auth.api.signUpEmail({ body: { name, email, password } });
     return res.status(200).json({
       success: true,
-      message: "User created. Check your email to verify your account",
+      message: "Cuenta creada. Revise su correo para verificarla.",
     });
   } catch (err) {
     const invalid = zodMessage(err);
@@ -70,7 +70,7 @@ export const signUpController = async (req: Request, res: Response) => {
     console.log(err);
     return res.status(400).json({
       success: false,
-      message: message || "Registration failed",
+      message: message || "No se pudo crear la cuenta.",
       code,
     });
   }
@@ -97,7 +97,7 @@ export const signInController = async (req: Request, res: Response) => {
       return res.status(200).json({
         success: true,
         response: data,
-        message: "User logged in successfully!!",
+        message: "Sesión iniciada",
       });
     } else {
       if (response.status === 403) {
@@ -114,7 +114,7 @@ export const signInController = async (req: Request, res: Response) => {
             success: false,
             code: "ACCOUNT_BANNED",
             message:
-              "This account has been suspended. Contact support if you think this is a mistake",
+              "Esta cuenta fue suspendida. Comuníquese con soporte si cree que es un error.",
           });
         }
         if (response.status === 403) {
@@ -122,13 +122,13 @@ export const signInController = async (req: Request, res: Response) => {
             success: false,
             code: "EMAIL_NOT_VERIFIED",
             message:
-              "Please verify your email. We sent you a new verification link.",
+              "Primero verifique su correo electrónico. Le enviamos un nuevo enlace de verificación.",
           });
         }
       }
       return res.status(401).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Correo o contraseña incorrectos.",
       });
     }
   } catch (err) {
@@ -136,7 +136,7 @@ export const signInController = async (req: Request, res: Response) => {
     console.log(err);
     return res.status(400).json({
       success: false,
-      message: message || "Internal Server Error!!!",
+      message: message || "Internal Server Error",
     });
   }
 };
@@ -154,14 +154,14 @@ export const logoutController = async (req: Request, res: Response) => {
     }
     return res.status(200).json({
       success: true,
-      message: "User signed out successfully!!",
+      message: "Sesión cerrada",
     });
   } catch (err) {
     const { message } = getErrorDetails(err);
     console.log(err);
     return res.status(400).json({
       success: false,
-      message: message || "Sign out failed!!!",
+      message: message || "No se pudo cerrar la sesión",
     });
   }
 };
@@ -182,7 +182,7 @@ export const verifyEmailController = async (req: Request, res: Response) => {
     } catch {
       return res
         .status(400)
-        .json({ success: false, message: "Invalid or expired link" });
+        .json({ success: false, message: "Enlace no válido o vencido" });
     }
 
     if (email) {
@@ -195,20 +195,21 @@ export const verifyEmailController = async (req: Request, res: Response) => {
         return res.status(200).json({
           success: true,
           alreadyVerified: true,
-          message: "Your email is already verified",
+          message: "Su correo ya está verificado",
         });
       }
     }
 
     await auth.api.verifyEmail({ query: { token } });
-    return res
-      .status(200)
-      .json({ success: true, message: "Email verified. You can log in now." });
+    return res.status(200).json({
+      success: true,
+      message: "Correo verificado. Ya puede iniciar sesión.",
+    });
   } catch (err) {
     const { message } = getErrorDetails(err);
     return res.status(400).json({
       success: false,
-      message: zodMessage(err) ?? message ?? "Invalid or expired link",
+      message: zodMessage(err) ?? message ?? "Enlace no válido o vencido.",
     });
   }
 };
@@ -230,7 +231,7 @@ export const resendVerificationController = async (
   }
   return res.status(200).json({
     success: true,
-    message: "If that account needs verification, we sent an link.",
+    message: "Si esta cuenta necesita verificación, enviamos un nuevo enlace.",
   });
 };
 
@@ -248,7 +249,8 @@ export const forgotPasswordController = async (req: Request, res: Response) => {
   }
   return res.status(200).json({
     success: true,
-    message: "If an account exists for that email, we sent a reset link.",
+    message:
+      "Si existe una cuenta con ese correo, enviamos un enlace para restablecer la contraseña.",
   });
 };
 
@@ -259,13 +261,13 @@ export const resetPasswordController = async (req: Request, res: Response) => {
     await auth.api.resetPassword({ body: { newPassword: password, token } });
     return res.status(200).json({
       success: true,
-      message: "Password updated. You can log in now.",
+      message: "Contraseña actualizada. Ya puede iniciar sesión.",
     });
   } catch (err) {
     const { message } = getErrorDetails(err);
     return res.status(400).json({
       succcess: false,
-      message: zodMessage(err) ?? message ?? "Invalid or expired link",
+      message: zodMessage(err) ?? message ?? "Enlace no válido o vencido.",
     });
   }
 };
@@ -293,13 +295,19 @@ export const googleSignInController = async (req: Request, res: Response) => {
     if (!response.ok || !data.url) {
       return res
         .status(400)
-        .json({ success: false, message: "Google login is unavailable" });
+        .json({
+          success: false,
+          message: "El inicio de sesión con Google no está disponible.",
+        });
     }
     return res.status(200).json({ success: true, url: data.url });
   } catch (err) {
     console.error(err);
     return res
       .status(400)
-      .json({ success: false, message: "Google login is unavailable" });
+      .json({
+        success: false,
+        message: "El inicio de sesión con Google no está disponible.",
+      });
   }
 };

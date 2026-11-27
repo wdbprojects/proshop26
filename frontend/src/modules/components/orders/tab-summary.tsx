@@ -10,7 +10,7 @@ import { IOrderItem } from "@/config/type-schemas";
 import { OrderDetailsResponse } from "@/config/type-schemas";
 import RateProduct from "@/modules/components/orders/rate-product";
 import { IK_PRESETS, imageKitOptimizedUrl } from "@/lib/image-kit-url";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, plural } from "@/lib/utils";
 import { ListOrderedIcon, PackageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,11 +27,10 @@ const TabSummary = ({
       <CardHeader>
         <CardTitle className="flex items-center justify-start gap-2">
           <ListOrderedIcon className="text-primary size-5" />
-          <span className="text-xl font-medium">Line items</span>
+          <span className="text-xl font-medium">Artículos</span>
         </CardTitle>
         <CardDescription>
-          {items.length} {items.length === 1 ? "product" : "products"} in this
-          order
+          {plural(items.length, "producto", "productos")} en este pedido
         </CardDescription>
       </CardHeader>
       <CardContent className="text-muted-foreground text-sm">
@@ -82,14 +81,14 @@ const TabSummary = ({
                         </p>
                       ) : null}
                       <div className="text-foreground/65 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                        <span>Qty {row.quantity}</span>
+                        <span>Cant. {row.quantity}</span>
                         <span className="text-foreground/40">-</span>
                         <span>
                           {formatPrice(
                             row.unitPriceCents,
                             row.product.currency,
                           )}{" "}
-                          each
+                          c/u
                         </span>
                       </div>
                       {order.canRate && (

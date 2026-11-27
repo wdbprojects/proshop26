@@ -49,7 +49,7 @@ const buildCheckoutFromCart = async (req: Request) => {
   const rows = await getCartItemsForCheckout(cartRow.id);
 
   if (rows.length === 0) {
-    throw new ApiError(400, "Your cart is empty");
+    throw new ApiError(400, "Su carrito está vacío");
   }
 
   let totalCents = 0;
@@ -60,13 +60,13 @@ const buildCheckoutFromCart = async (req: Request) => {
     if (!row.active) {
       throw new ApiError(
         409,
-        `"${row.name}" is no longer available. Remove it from your cart to continue.`,
+        `"${row.name}" ya no está disponible. Quitelo del carrito para continuar.`,
       );
     }
     if (row.quantity > row.stock) {
       throw new ApiError(
         409,
-        `Only ${row.stock} of "${row.name}" left in stock. Update your cart to continue.`,
+        `Solo quedan ${row.stock} de "${row.name}" en inventario. Actualice su carrito para continuar.`,
       );
     }
     totalCents += row.priceCents * row.quantity;
@@ -92,11 +92,11 @@ export const createCheckout = async (
     if (ENV.CARD_PAYMENTS_ENABLED !== "true") {
       throw new ApiError(
         503,
-        "Card payments are not available. Pay with QR instead.",
+        "El pago con tarjeta no está disponible. Pague con QR.",
       );
     }
     if (!ENV.POLAR_ACCESS_TOKEN) {
-      throw new ApiError(503, "Payments are not configured.");
+      throw new ApiError(503, "Los pagos no están configurados.");
     }
     const { shippingAddress } = checkoutBodySchema.parse(req.body);
     const { lines, totalCents, currencies } = await buildCheckoutFromCart(req);
@@ -105,12 +105,12 @@ export const createCheckout = async (
         return currency !== STORE_CURRENCY;
       })
     ) {
-      throw new ApiError(409, "Every product must be priced in BOB");
+      throw new ApiError(409, "Todos los productos deben tener precio en BOB.");
     }
     if (totalCents < POLAR_MIN_CENTS) {
       throw new ApiError(
         400,
-        "Card payments require an order total of at least Bs. 5.00",
+        "El pago con tarjeta require un total de al menos BOB 5.00",
       );
     }
 
@@ -164,10 +164,10 @@ export const createQrCheckout = async (
   try {
     const userSession = req.session!;
     if (!isBnbEnabled) {
-      throw new ApiError(503, "QR payments are not configured");
+      throw new ApiError(503, "El pago con QR no está configurado");
     }
     if (ENV.BNB_QR_ADMIN_ONLY === "true" && userSession.user.role !== "admin") {
-      throw new ApiError(403, "QR payments are not available yet");
+      throw new ApiError(403, "El pago con QR aún no está disponible.");
     }
 
     // Retire this user's older QR sessions first. If one of them was actually paid, this fulfills it, the cart empties, and the cart check below fails naturally instead of charging twice.
@@ -192,7 +192,7 @@ export const createQrCheckout = async (
     if (currencies.size !== 1 || !currencies.has(STORE_CURRENCY)) {
       throw new ApiError(
         409,
-        "QR payments require every product in the cart to be priced in BOB",
+        "El pago con QR require que todos los productos del carrito tengan precio en BOB.",
       );
     }
 
@@ -234,7 +234,7 @@ export const createQrCheckout = async (
       await db
         .delete(checkoutSession)
         .where(eq(checkoutSession.id, session.id));
-      throw new ApiError(502, "Could not generate the QR. Please try again.");
+      throw new ApiError(502, "No se pudo generar el QR. Inténtelo de nuevo.");
     }
   } catch (err) {
     next(err);
@@ -287,7 +287,7 @@ export const getQrCheckoutStatus = async (
       .limit(1);
 
     if (!session) {
-      throw new ApiError(404, "QR payment not found");
+      throw new ApiError(404, "Pago QR no encontrado.");
     }
 
     const windowEnded =

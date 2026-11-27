@@ -36,7 +36,7 @@ export const upsertReviewHandler = async (
     if (!purchase) {
       throw new ApiError(
         403,
-        "Only customers who bought this product can rate it",
+        "Solo los clientes que compraron este producto pueden calificarlo",
       );
     }
 

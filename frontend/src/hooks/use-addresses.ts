@@ -3,7 +3,6 @@ import { AddressesResponse } from "@/config/type-schemas";
 import { apiFetch } from "@/lib/api";
 import { AddressFormValues } from "@/schemas/address-schemas";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { string } from "better-auth";
 
 export const ADDRESSES_QUERY_KEY = ["addresses"];
 
@@ -25,7 +24,7 @@ export const useAddressActions = () => {
     toast.add({
       type: "error",
       title: "Error",
-      description: err.message || "Something went wrong",
+      description: err.message || "Algo salió mal.",
     });
   };
 
@@ -35,7 +34,7 @@ export const useAddressActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "Address saved" });
+      toast.add({ type: "success", title: "Dirección guardada" });
     },
     onError,
   });
@@ -46,7 +45,7 @@ export const useAddressActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "Address updated" });
+      toast.add({ type: "success", title: "Dirección actualizada" });
     },
     onError,
   });
@@ -57,7 +56,10 @@ export const useAddressActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "Default address updated" });
+      toast.add({
+        type: "success",
+        title: "Dirección predeterminada actualizada",
+      });
     },
     onError,
   });
@@ -68,7 +70,7 @@ export const useAddressActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "Address deleted" });
+      toast.add({ type: "success", title: "Dirección eliminada" });
     },
     onError,
   });

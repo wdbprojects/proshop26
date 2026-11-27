@@ -35,7 +35,10 @@ const ResetPasswordForm = () => {
       });
     },
     onSuccess: () => {
-      toast.add({ type: "success", title: "Password updated, Please log in." });
+      toast.add({
+        type: "success",
+        title: "Contraseña actualizada. Inicie sesión.",
+      });
       router.push(routes.login);
     },
     onError: (error: Error) =>
@@ -46,12 +49,12 @@ const ResetPasswordForm = () => {
     return (
       <Card className="w-full max-w-sm">
         <CardContent className="space-y-3 p-6 text-center">
-          <h1 className="text-xl font-bold">Invalid link</h1>
+          <h1 className="text-xl font-bold">Enlace no válido</h1>
           <p className="text-muted-foreground text-sm">
-            Tjis reset link is missing its token
+            Este enlace de restablecimiento está incompleto
           </p>
           <Link href={routes.forgotPassword} className="text-sm underline">
-            Request a new link
+            Solicitar un nuevo enlace
           </Link>
         </CardContent>
       </Card>
@@ -68,9 +71,9 @@ const ResetPasswordForm = () => {
           className="space-y-4"
         >
           <div className="space-y-1 text-center">
-            <h1 className="text-xl font-bold">Choose a new password</h1>
+            <h1 className="text-xl font-bold">Elija una nueva contraseña</h1>
             <p className="text-muted-foreground text-sm">
-              At least 8 characters, with a letter and a number
+              Mínimo 8 caracteres, con al menos una letra y un número.
             </p>
           </div>
           <Controller
@@ -79,7 +82,9 @@ const ResetPasswordForm = () => {
             render={({ field, fieldState }) => {
               return (
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="rp-password">New password</FieldLabel>
+                  <FieldLabel htmlFor="rp-password">
+                    Nueva contraseña
+                  </FieldLabel>
                   <Input
                     id="rp-password"
                     type="password"
@@ -102,7 +107,7 @@ const ResetPasswordForm = () => {
               return (
                 <Field className="gap-2">
                   <FieldLabel htmlFor="rp-password">
-                    Confirm password
+                    Confirmar contraseña
                   </FieldLabel>
                   <Input
                     id="rp-confirm"
@@ -125,7 +130,7 @@ const ResetPasswordForm = () => {
             disabled={mutation.isPending}
           >
             {mutation.isPending ? <Spinner /> : null}
-            <span>Update password</span>
+            <span>Actualizar contraseña</span>
           </Button>
         </form>
       </CardContent>

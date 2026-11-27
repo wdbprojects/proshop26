@@ -25,14 +25,14 @@ import { PackageIcon, SearchIcon } from "lucide-react";
 import { useState } from "react";
 
 const PAYMENT_OPTIONS = [
-  { value: "all", label: "All payments" },
-  { value: "paid", label: "Paid" },
-  { value: "pending", label: "Pending" },
-  { value: "failed", label: "Failed" },
+  { value: "all", label: "Todos los pagos" },
+  { value: "paid", label: "Pagado" },
+  { value: "pending", label: "Pendiente" },
+  { value: "failed", label: "Fallido" },
 ];
 
 const FULFILLMENT_OPTIONS = [
-  { value: "all", label: "All fulfillment" },
+  { value: "all", label: "Todos los despachos" },
   ...Object.entries(FULFILLMENT_LABELS).map(([value, label]) => {
     return { value, label };
   }),
@@ -71,7 +71,7 @@ const ManagedOrdersView = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <PackageIcon className="text-primary size-7" />
-          <span>Orders</span>
+          <span>Pedidos</span>
         </h1>
         <div className="flex gap-2">
           <Button
@@ -79,14 +79,14 @@ const ManagedOrdersView = () => {
             variant="outline"
             onClick={() => showQueue("unfulfilled")}
           >
-            To ship ({summary?.unfulfilled ?? 0})
+            Por enviar ({summary?.unfulfilled ?? 0})
           </Button>
           <Button
             size="sm"
             variant="outline"
             onClick={() => showQueue("processing")}
           >
-            Processing ({summary?.processing ?? 0})
+            En preparación ({summary?.processing ?? 0})
           </Button>
         </div>
       </div>
@@ -100,7 +100,7 @@ const ManagedOrdersView = () => {
               setSearch(event.target.value);
               setPage(1);
             }}
-            placeholder="Search order id, customer, email or phone..."
+            placeholder="Buscar por número de pedido, cliente, correo o teléfono..."
             className="pl-8"
           />
         </div>

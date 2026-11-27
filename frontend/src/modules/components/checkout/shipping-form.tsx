@@ -45,7 +45,7 @@ const ShippingForm = ({
                 setSave(checked === true);
               }}
             />
-            <span>Save this address for next time</span>
+            <span>Guardar esta dirección para la próxima vez</span>
           </label>
         )}
       </FieldGroup>

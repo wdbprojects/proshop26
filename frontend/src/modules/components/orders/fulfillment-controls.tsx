@@ -40,13 +40,13 @@ const FulfillmentControls = ({
     <Card className="mt-4">
       <CardHeader>
         <CardTitle className="text-base">
-          Fulfillment (staff only) - {FULFILLMENT_LABELS[current]}
+          Despacho (solo personal) - {FULFILLMENT_LABELS[current]}
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-wrap items-center gap-3">
         {next.length === 0 && !back && (
           <p className="text-muted-foreground text-sm">
-            This order is closed. No further actions.
+            Este pedido está cerrado. No hay más acciones.
           </p>
         )}
         {next.includes("processing") && (
@@ -54,7 +54,7 @@ const FulfillmentControls = ({
             disabled={update.isPending}
             onClick={() => update.mutate({ status: "processing" })}
           >
-            Mark as processing
+            Marcar en preparación
           </Button>
         )}
         {next.includes("shipped") && (
@@ -64,7 +64,7 @@ const FulfillmentControls = ({
               onChange={(event) => {
                 setTrackingNumber(event.target.value);
               }}
-              placeholder="Tracking number (optional)"
+              placeholder="Número de seguimiento (opcional)"
               className="w-56"
             />
             <Button
@@ -77,7 +77,7 @@ const FulfillmentControls = ({
                 });
               }}
             >
-              Mark as shipped
+              Marcar como enviado
             </Button>
           </div>
         )}
@@ -86,7 +86,7 @@ const FulfillmentControls = ({
             disabled={update.isPending}
             onClick={() => update.mutate({ status: "delivered" })}
           >
-            Mark as delivered
+            Marcar como entregado
           </Button>
         )}
         {next.includes("cancelled") && (
@@ -100,19 +100,20 @@ const FulfillmentControls = ({
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Cancel this order?</AlertDialogTitle>
+                <AlertDialogTitle>¿Cancelar este pedido?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  The products go back into stock. This does not refund the
-                  customer. Issue the refund from the Polar dashboard.
+                  Los productos vuelven al inventario. Esto no reembolsa al
+                  cliente. Emita el reembolso desde Polar (tarjeta) o por
+                  transferencia (QR).
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Keep order</AlertDialogCancel>
+                <AlertDialogCancel>Mantener pedido</AlertDialogCancel>
                 <AlertDialogAction
                   variant="destructive"
                   onClick={() => update.mutate({ status: "cancelled" })}
                 >
-                  Cancel order
+                  Cancelar pedido
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -124,7 +125,7 @@ const FulfillmentControls = ({
             disabled={update.isPending}
             onClick={() => update.mutate({ status: back })}
           >
-            Undo: back to {FULFILLMENT_LABELS[back]}
+            Deshacer: volver a {FULFILLMENT_LABELS[back]}
           </Button>
         )}
         {update.isPending && <Spinner />}

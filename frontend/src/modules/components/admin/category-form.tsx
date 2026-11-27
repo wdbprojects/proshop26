@@ -65,7 +65,7 @@ const CategoryForm = ({
           render={({ field, fieldState }) => {
             return (
               <Field className="gap-2" data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="cat-name">Name</FieldLabel>
+                <FieldLabel htmlFor="cat-name">Nombre</FieldLabel>
                 <Input
                   id="cat-name"
                   aria-invalid={fieldState.invalid}
@@ -98,7 +98,7 @@ const CategoryForm = ({
                 />
                 {category && (
                   <FieldDescription>
-                    Changing the slug breaks old links that use it.
+                    Cambiar el slug rompe los enlaces antiguos que lo usan
                   </FieldDescription>
                 )}
                 <Button
@@ -113,7 +113,7 @@ const CategoryForm = ({
                     });
                   }}
                 >
-                  Generate from name
+                  Generar a partir del nombre
                 </Button>
               </Field>
             );
@@ -127,7 +127,7 @@ const CategoryForm = ({
             return (
               <Field className="gap-2" data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor="cat-description">
-                  Description (optional)
+                  Descripción (opcional)
                 </FieldLabel>
                 <Textarea id="cat-description" rows={3} {...field} />
                 <FieldError
@@ -145,7 +145,9 @@ const CategoryForm = ({
           render={({ field, fieldState }) => {
             return (
               <Field className="gap-2" data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="car-order">Display order</FieldLabel>
+                <FieldLabel htmlFor="car-order">
+                  Orden de visualización
+                </FieldLabel>
                 <Input
                   id="cat-order"
                   type="number"
@@ -154,7 +156,7 @@ const CategoryForm = ({
                   {...field}
                 />
                 <FieldDescription>
-                  Lower numbers come first in lists filters.
+                  Los números menores aparecen primero en listas y filtros.
                 </FieldDescription>
                 <FieldError
                   errors={[fieldState.error]}
@@ -175,9 +177,9 @@ const CategoryForm = ({
                 className="flex items-center justify-between"
               >
                 <div className="flex flex-col">
-                  <FieldTitle>Active</FieldTitle>
+                  <FieldTitle>Activa</FieldTitle>
                   <FieldDescription>
-                    Inactive categories are hidden from the store
+                    Las categorías inactivas se ocultan de la tienda
                   </FieldDescription>
                 </div>
                 <Switch
@@ -193,7 +195,7 @@ const CategoryForm = ({
       <div className="mt-6 flex justify-end gap-2">
         <Button type="submit" disabled={pending}>
           {pending && <Spinner />}
-          <span>{category ? "Save changes" : "Create category"}</span>
+          <span>{category ? "Guardar cambios" : "Crear categoría"}</span>
         </Button>
       </div>
     </form>

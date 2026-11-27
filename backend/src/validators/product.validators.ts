@@ -12,7 +12,8 @@ const imageKitUrl = z
     (url) => (
       url.startsWith(ENV.IMAGEKIT_URL_ENDPOINT),
       {
-        message: "Image URL must be hosted on this project's ImageKit endpoint",
+        message:
+          "La imagen debe estar alojada en el servicio de imágenes de la tienda",
       }
     ),
   );
@@ -20,10 +21,10 @@ const imageKitUrl = z
 /* Matches what getProductBySlug/getAllProducts actually route on - catching a malformed slug here beats catching it as a 404 later */
 const slugSchema = z
   .string()
-  .min(3, "Slug must be at least 3 characters")
+  .min(3, "El slug debe tener al menos 3 caracteres")
   .regex(
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-    "Slug must be lowercase letters, numbers and hyphens only",
+    "El slug solo admite minúsculas, números y guiones",
   );
 
 const newProductImageSchema = z.object({
@@ -38,23 +39,24 @@ const existingProductImageSchema = newProductImageSchema.extend({
 });
 
 export const productCreateSchema = z.object({
-  name: z.string().min(3, "Name must be at least 3 characters"),
+  name: z.string().min(3, "El nombre debe tener al menos 3 caracteres"),
   slug: slugSchema,
-  categoryId: z.uuid({ message: "Category is required" }),
+  categoryId: z.uuid({ message: "La categoría es obligatoria" }),
   brand: z.string().min(1).optional(),
   description: z
     .string()
-    .min(10, { message: "Description must be at least 10 characters" })
+    .min(10, { message: "La descripción debe tener al menos 10 caracteres" })
     .optional()
     .default(""),
-  longDescription: z
-    .string()
-    .trim()
-    .min(10, { message: "Full description must be at least 10 characters" }),
+  longDescription: z.string().trim().min(10, {
+    message: "La descripción completa debe tener al menos 10 caracteres",
+  }),
   stock: z.coerce
     .number()
     .int()
-    .nonnegative({ message: "Stock must be zero or a positive whole number" })
+    .nonnegative({
+      message: "El inventario debe ser cero o un número entero positivo",
+    })
     .default(0),
   priceCents: z.number().int().positive(),
   currency: z.literal(STORE_CURRENCY).default(STORE_CURRENCY),
@@ -62,7 +64,7 @@ export const productCreateSchema = z.object({
   active: z.boolean().default(true),
   images: z
     .array(newProductImageSchema)
-    .min(1, { message: "At least one image is required" }),
+    .min(1, { message: "Se require al menos una imagen" }),
 });
 export type ProductCreateInput = z.infer<typeof productCreateSchema>;
 
@@ -70,7 +72,7 @@ export type ProductCreateInput = z.infer<typeof productCreateSchema>;
 export const productUpdateSchema = z.object({
   name: z.string().min(3).optional(),
   slug: slugSchema.optional(),
-  categoryId: z.uuid({ message: "invalid category" }).optional(),
+  categoryId: z.uuid({ message: "Categoría no válida" }).optional(),
   brand: z.string().min(1).optional(),
   description: z.string().min(10).optional(),
   longDescription: z.string().min(10).optional(),
@@ -84,5 +86,5 @@ export const productUpdateSchema = z.object({
 export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;
 
 export const productIdParamSchema = z.object({
-  id: z.uuid({ message: "Invalid product id" }),
+  id: z.uuid({ message: "Producto no válido" }),
 });

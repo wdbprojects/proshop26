@@ -75,7 +75,7 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
           <ul className="w-full text-sm">
             {product.brand && (
               <li className="mb-1 grid grid-cols-[110px_1fr]">
-                <span className="font-bold">Brand:</span>
+                <span className="font-bold">Marca:</span>
                 <span>{product.brand}</span>
               </li>
             )}
@@ -93,15 +93,15 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
           <div className="mt-2 w-full">
             {product.stock > 0 && product.stock <= 3 ? (
               <Badge className="bg-purple-50">
-                Only {product.stock} in stock
+                Quedan solo {product.stock}
               </Badge>
             ) : product.stock < 1 ? (
               <Badge className="bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300">
-                Currently out of stock
+                Agotado por el momento
               </Badge>
             ) : (
               <Badge className="bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300">
-                In stock
+                Disponible
               </Badge>
             )}
           </div>
@@ -135,7 +135,7 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
             )}
           >
             <ArrowLeft className="size-4" />
-            <span>Continue Shopping</span>
+            <span>Seguir comprando</span>
           </Link>
         </div>
       </div>

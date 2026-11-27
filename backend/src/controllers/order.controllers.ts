@@ -118,15 +118,13 @@ export const getSingleOrder = async (
       .where(eq(orders.id, req.params.id as string))
       .limit(1);
     if (!singleOrder) {
-      res.status(404).json({ error: "Order not found!!" });
+      res.status(404).json({ error: "Pedido no encontrado" });
       return;
     }
     const canAccess =
       singleOrder.userId === user.id || isStaff(user?.role as UserRole);
     if (!canAccess) {
-      res
-        .status(403)
-        .json({ error: "Forbidden: You don't have access to this order" });
+      res.status(403).json({ error: "No tiene acceso a este pedido" });
       return;
     }
     // inner join to get the product information
@@ -204,18 +202,18 @@ export const createStreamChannel = async (
       .where(eq(orders.id, req.params.id as string))
       .limit(1);
     if (!orderDetail) {
-      res.status(404).json({ error: "Order not found!" });
+      res.status(404).json({ error: "Pedido no encontrado" });
       return;
     }
     const isOwner = orderDetail.userId === user.id;
     if (!isOwner && !isStaff(user.role as UserRole)) {
-      res.status(401).json({ error: "Not authorized" });
+      res.status(401).json({ error: "No autorizado" });
       return;
     }
     if (orderDetail.status !== "paid") {
-      res
-        .status(403)
-        .json({ error: "Order must be paid to open support chat" });
+      res.status(403).json({
+        error: "El pedido debe estar pagado para abrir el chat de soporte.",
+      });
       return;
     }
     const streamChatUserId = streamUserId(user?.id);
@@ -225,7 +223,7 @@ export const createStreamChannel = async (
     });
     const channelId = `order-${orderDetail.id}`;
     const channel = server.channel("messaging", channelId, {
-      name: `Support - order ${orderDetail.id.slice(0, 8)}`,
+      name: `Soporte - pedido ${orderDetail.id.slice(0, 8)}`,
       created_by_id: streamChatUserId,
     } as any);
     await channel.create();
@@ -257,7 +255,7 @@ export const createVideoInvite = async (
       .where(eq(orders.id, req.params.id as string))
       .limit(1);
     if (!orderDetails || orderDetails.status !== "paid") {
-      res.status(404).json({ error: "Order not found or not paid!!" });
+      res.status(404).json({ error: "Pedido no encontrado o no pagado" });
       return;
     }
     const [owner] = await db
@@ -268,7 +266,7 @@ export const createVideoInvite = async (
     const customerSid = streamUserId(owner.id);
     await server.upsertUser({
       id: customerSid,
-      name: owner.name ?? owner.email ?? "Customer",
+      name: owner.name ?? owner.email ?? "Cliente",
     });
     const staffStreamUserId = streamUserId(userData.id);
     await server.upsertUser({
@@ -277,14 +275,14 @@ export const createVideoInvite = async (
     });
     const channelId = `order-${orderDetails.id}`;
     const channel = server.channel("messaging", channelId, {
-      name: `Support - order ${orderDetails.id.slice(0, 8)}`,
+      name: `Soporte - pedido ${orderDetails.id.slice(0, 8)}`,
       created_by_id: customerSid,
     } as ExtendedChannelData);
     await channel.create();
     await channel.addMembers([customerSid, staffStreamUserId]);
     const joinUrl = `${ENV.FRONTEND_URL.replace(/\/+$/, "")}/orders/${orderDetails.id}/call`;
     await channel.sendMessage({
-      text: `Video call - tap Join below (same link for everyone): ${joinUrl}`,
+      text: `Videollamada: toque Unirse (el mismo enlace para todos): ${joinUrl}`,
       user_id: staffStreamUserId,
       custom: {
         video_invite: true,
@@ -317,12 +315,12 @@ export const updateFulfillmentHandler = async (
         throw new ApiError(409, "Order not found");
       }
       if (current.status !== "paid") {
-        throw new ApiError(409, "Only paid orders can be fulfilled");
+        throw new ApiError(409, "Solo se pueden despachar pedidos pagados");
       }
       if (!canTransition(current.fulfillmentStatus, status)) {
         throw new ApiError(
           409,
-          `Cannot move an order from ${current.fulfillmentStatus} to ${status}`,
+          `No se puede pasar el pedido de ${current.fulfillmentStatus} a ${status}`,
         );
       }
       // Cancelling puts the units back on the shelf

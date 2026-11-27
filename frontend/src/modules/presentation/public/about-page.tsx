@@ -8,10 +8,10 @@ const AboutPage = () => {
       <h1>About Page</h1>
       <Button>Testing ShadCN</Button>
       <Button variant="outline" size="sm">
-        <Link href={routes.home}>Home</Link>
+        <Link href={routes.home}>Inicio</Link>
       </Button>
       <Button variant="outline" size="sm">
-        <Link href={routes.dashboard}>Dashboard</Link>
+        <Link href={routes.dashboard}>Panel</Link>
       </Button>
     </div>
   );

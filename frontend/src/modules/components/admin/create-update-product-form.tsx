@@ -65,8 +65,8 @@ const productFormSchema = productCreateSchema
   })
   .extend({
     priceDollars: z.coerce
-      .number({ message: "Enter a price" })
-      .positive({ message: "Price must be greater than 0" }),
+      .number({ message: "Ingrese un precio" })
+      .positive({ message: "El precio debe ser mayor a 0" }),
   });
 type ProductFormValues = z.input<typeof productFormSchema>;
 
@@ -120,7 +120,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
           status: img.imageKitFileId ? "done" : "error",
           errorMessage: img.imageKitFileId
             ? undefined
-            : "Missing ImageKit reference - remove and re-upload this image.",
+            : "Falta la referencia de la imagen, quítela y vuelva a subirla",
         };
       }) ?? []
     );
@@ -196,7 +196,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
           status: img.imageKitFileId ? "done" : "error",
           errorMessage: img.imageKitFileId
             ? undefined
-            : "Missing ImageKit reference = remove  and re-upload this image.",
+            : "Falta la referencia de la imagen, quítela y vuelva a subirla",
         };
       }),
     );
@@ -221,8 +221,8 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
         publicKey: publicKey,
       };
     } catch (err) {
-      console.error("Authenticator error: ", err);
-      throw new Error("Authenticator request failed");
+      console.error("Error de autenticación: ", err);
+      throw new Error("Fallo en la solicitud de autenticación");
     }
   };
 
@@ -258,15 +258,15 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
     } catch (err) {
       const message =
         err instanceof ImageKitAbortError
-          ? "Upload cancelled"
+          ? "Carga cancelada"
           : err instanceof ImageKitInvalidRequestError
             ? err.message
             : err instanceof ImageKitUploadNetworkError
-              ? "Network error during upload"
+              ? "Error de red durante la carga"
               : err instanceof ImageKitServerError
-                ? "ImageKit server error"
-                : "Upload failed";
-      console.error("Upload error", err);
+                ? "Error del servicio de imágenes"
+                : "Falló la carga";
+      console.error("Falló la carga", err);
       setImages((prev) => {
         return prev.map((img) => {
           return img.clientId === clientId
@@ -291,7 +291,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
       if (availableSlots <= 0) {
         toast.add({
           type: "warning",
-          title: `You can only have up to ${MAX_IMAGES} images`,
+          title: `Puede tener hasta ${MAX_IMAGES} imágenes`,
         });
         return;
       }
@@ -299,7 +299,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
       if (acceptedFiles.length > availableSlots) {
         toast.add({
           type: "warning",
-          title: `Only ${availableSlots} more image(s) can be added`,
+          title: `Solo se pueden agregar ${availableSlots} imagen(es) más`,
         });
       }
       filesToUpload.forEach((file) => {
@@ -361,11 +361,11 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
 
   const onSubmitForm = async (data: ProductFormValues) => {
     if (readyImages.length === 0) {
-      toast.add({ type: "error", title: "At least one image is required" });
+      toast.add({ type: "error", title: "Se require al menos una imagen" });
       return;
     }
     if (hasPendingUploads) {
-      toast.add({ type: "error", title: "Please wait for uploads to finish" });
+      toast.add({ type: "error", title: "Espere a que terminen las cargas" });
       return;
     }
     const { priceDollars, ...rest } = data;
@@ -390,17 +390,17 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
           body: body as any,
           id: product.id,
         });
-        toast.add({ type: "success", title: "Product updated successfully" });
+        toast.add({ type: "success", title: "Producto actualizado" });
       } else {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         await createMutation.mutateAsync({ body: body as any });
-        toast.add({ type: "success", title: "Products created successfully" });
+        toast.add({ type: "success", title: "Producto creado" });
       }
       router.push(routes.admin);
     } catch (err) {
       /* Surface the backend's actual message (slug conflict, invalid category, etc.) instead of a generic string - errorHandlerMiddleware always returns {error: "..."}, and apiFetch throws that as err.message */
       const message =
-        err instanceof Error ? err.message : "Failed to save products";
+        err instanceof Error ? err.message : "No se pudo guardar el producto";
       toast.add({ type: "error", title: message });
     }
   };
@@ -430,14 +430,14 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                         htmlFor="name-product-admin"
                         className="text-foreground"
                       >
-                        Product Name
+                        Nombre del producto
                         <span className="text-destructive">*</span>
                       </FieldLabel>
                       <Input
                         {...field}
                         id="name-product-admin"
                         aria-invalid={fieldState.invalid}
-                        placeholder="Product Name"
+                        placeholder="Nombre del producto"
                         autoComplete="off"
                       />
                       {fieldState.invalid && (
@@ -467,7 +467,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                         {...field}
                         id="slug-product-admin"
                         aria-invalid={fieldState.invalid}
-                        placeholder="product-slug"
+                        placeholder="slug-del-producto"
                         autoComplete="off"
                       />
                       {fieldState.invalid && (
@@ -485,7 +485,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                           });
                         }}
                       >
-                        Generate from name
+                        Generar a partir del nombre
                       </Button>
                     </Field>
                   );
@@ -511,7 +511,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                           htmlFor="select-category"
                           className="text-foreground"
                         >
-                          Choose a category
+                          Categoría
                           <span className="text-destructive">*</span>
                         </FieldLabel>
                         {fieldState.invalid && (
@@ -528,7 +528,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                           aria-invalid={fieldState.invalid}
                           className="min-w-30"
                         >
-                          <SelectValue placeholder="Select a category">
+                          <SelectValue placeholder="Seleccione una categoría">
                             {selectedCategory?.name}
                           </SelectValue>
                         </SelectTrigger>
@@ -558,7 +558,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                         htmlFor="brand-product-admin"
                         className="text-foreground"
                       >
-                        Brand
+                        Marca
                         <span className="text-destructive">*</span>
                       </FieldLabel>
                       <Input
@@ -587,13 +587,13 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                         htmlFor="description-product-admin"
                         className="text-foreground"
                       >
-                        Product Description
+                        Descripción corta
                         <span className="text-destructive">*</span>
                       </FieldLabel>
                       <Textarea
                         {...field}
                         id="description-product-admin"
-                        placeholder="Shown in listings and search results"
+                        placeholder="Se muestra en listados y resultados de búsqueda"
                         autoComplete="off"
                       />
                       {fieldState.invalid && (
@@ -615,17 +615,17 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                         htmlFor="long-description-product-admin"
                         className="text-foreground"
                       >
-                        Full Description{" "}
+                        Descripción completa
                         <span className="text-destructive">*</span>
                       </FieldLabel>
                       <FieldDescription>
-                        Required. Shown on the product page (at least 10
-                        characters)
+                        Obligatoria. Se muestra en la página del producto
+                        (mínimo 10 caracteres).
                       </FieldDescription>
                       <Textarea
                         {...field}
                         id="long-description-product-admin"
-                        placeholder="Shown on the product detail page"
+                        placeholder="Se muestra en la página del producto"
                         autoComplete="off"
                         rows={5}
                       />
@@ -653,7 +653,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                             htmlFor="price-product-admin"
                             className="text-foreground"
                           >
-                            List price (BOB)
+                            Precio de lista (BOB)
                             <span className="text-destructive">*</span>
                           </FieldLabel>
                           <Input
@@ -679,8 +679,9 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                             }}
                           />
                           <FieldDescription>
-                            Customers who pay online get{" "}
-                            {ONLINE_DISCOUNT_PERCENT}% off automatically.
+                            Los clientes que pagan en línea reciben{" "}
+                            {ONLINE_DISCOUNT_PERCENT}% de descuento
+                            automáticamente.
                           </FieldDescription>
                           {fieldState.invalid && (
                             <FieldError errors={[fieldState.error]} />
@@ -701,7 +702,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                           className="gap-1"
                         >
                           <FieldLabel htmlFor="currency-product-admin">
-                            Currency
+                            Moneda
                           </FieldLabel>
                           <Input
                             {...field}
@@ -730,7 +731,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                             htmlFor="stock-product-admin"
                             className="text-foreground"
                           >
-                            Stock
+                            Existencias
                           </FieldLabel>
                           <Input
                             type="number"
@@ -765,7 +766,8 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
             {/* IMAGES */}
             <FieldGroup className="gap-2">
               <FieldLabel>
-                Images ({images.length}/{MAX_IMAGES}) - first image is primary
+                Imagenes ({images.length}/{MAX_IMAGES}) - la primera es la
+                imagen principal
               </FieldLabel>
               <div
                 {...getRootProps()}
@@ -780,8 +782,8 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                 <UploadCloudIcon className="text-muted-foreground size-6" />
                 <p className="text-muted-foreground text-sm">
                   {isDragActive
-                    ? "Drop images here"
-                    : "Drag and drop images here, or click to browse"}
+                    ? "Suelte las imágenes aquí"
+                    : "Arrastre las imágenes aquí, o haga clic para buscarlas"}
                 </p>
               </div>
 
@@ -800,7 +802,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                         ) : img.status === "error" ? (
                           <div className="bg-destructive/10 flex h-full w-full flex-col items-center justify-center gap-1 p-2 text-center">
                             <span className="text-destructive text-xs">
-                              {img.errorMessage ?? "Upload failed"}
+                              {img.errorMessage ?? "Falló la carga"}
                             </span>
                           </div>
                         ) : (
@@ -814,7 +816,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
 
                         {index === 0 && img.status === "done" && (
                           <span className="bg-primary text-primary-foreground absolute top-1 left-1 rounded px-1.5 py-0.5 text-[10px]">
-                            Primary
+                            Principal
                           </span>
                         )}
                         <Button
@@ -837,7 +839,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                             className="bg-background/80 absolute bottom-1 left-1 flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px]"
                           >
                             <Star className="size-3" />
-                            <span>Make primary</span>
+                            <span>Hacer principal</span>
                           </Button>
                         )}
                       </div>
@@ -847,7 +849,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
               )}
               {hasImageErrors && (
                 <p className="text-destructive text-xs">
-                  Remove or retry failed uploads before saving
+                  Quite o reintente las cargas fallidas antes de guardar
                 </p>
               )}
 
@@ -869,9 +871,9 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                               className="flex items-center justify-between"
                             >
                               <div className="flex flex-col">
-                                <FieldTitle>Product Active</FieldTitle>
+                                <FieldTitle>Producto activo</FieldTitle>
                                 <FieldDescription>
-                                  Active products are shown in the store
+                                  Los productos activos se muestran en la tienda
                                 </FieldDescription>
                               </div>
                               <Switch
@@ -903,9 +905,10 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                               className="flex items-center justify-between"
                             >
                               <div className="flex flex-col">
-                                <FieldTitle>Featured</FieldTitle>
+                                <FieldTitle>Destacado</FieldTitle>
                                 <FieldDescription>
-                                  Shown in the home page&apos;s featured section
+                                  Se muestra en los destacados de la página de
+                                  inicio
                                 </FieldDescription>
                               </div>
                               <Switch
@@ -927,8 +930,8 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
 
           {!canSubmit && !isMutating && (
             <p className="text-muted-foreground mt-4 px-6 text-xs">
-              Fields marked * are required, and at least one image must finish
-              uploading.
+              Los campos marcados con * son obligatorios y al menos una imagen
+              debe terminar de subirse.
             </p>
           )}
 
@@ -941,7 +944,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                 "flex-1",
               )}
             >
-              Cancel
+              Cancelar
             </Link>
             <Button
               size="default"
@@ -958,11 +961,11 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
               <span>
                 {isMutating
                   ? isEdit
-                    ? "Updating..."
-                    : "Creating..."
+                    ? "Actualizando..."
+                    : "Creando..."
                   : isEdit
-                    ? "Update Product"
-                    : "Create Product"}
+                    ? "Guardar cambios"
+                    : "Crear producto"}
               </span>
             </Button>
           </CardFooter>

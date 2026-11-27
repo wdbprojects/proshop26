@@ -18,5 +18,5 @@ export const addressInputSchema = z
 export type AddressInput = z.infer<typeof addressInputSchema>;
 
 export const addressIdParamsSchema = z.object({
-  id: z.uuid({ message: "Invalid address id" }),
+  id: z.uuid({ message: "Dirección no válida" }),
 });

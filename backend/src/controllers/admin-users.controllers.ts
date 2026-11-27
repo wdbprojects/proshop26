@@ -17,7 +17,10 @@ const notBanned = sql`coalesce(${user.banned}, false) = false`;
 
 const ensureNotSelf = (req: Request, targetId: string) => {
   if (req.session!.user.id === targetId) {
-    throw new ApiError(400, "You can't change your own role or ban yourself");
+    throw new ApiError(
+      400,
+      "No puede cambiar su propio rol ni suspenderse a sí mismo.",
+    );
   }
 };
 
@@ -34,7 +37,10 @@ const ensureAnotherAdmin = async (tx: Tx, targetId: string) => {
     .where(and(eq(user.role, "admin"), ne(user.id, targetId), notBanned))
     .limit(1);
   if (others.length === 0) {
-    throw new ApiError(409, "There must always be at least one active admin");
+    throw new ApiError(
+      409,
+      "Siempre debe haber al menos un administrador activo.",
+    );
   }
 };
 
@@ -44,7 +50,7 @@ const loadTarget = async (tx: Tx, id: string) => {
     .from(user)
     .where(eq(user.id, id))
     .limit(1);
-  if (!target) throw new ApiError(404, "User not found");
+  if (!target) throw new ApiError(404, "Usuario no encontrado");
   return target;
 };
 
@@ -176,7 +182,7 @@ export const unbanUser = async (
       .set({ banned: false, banReason: null, banExpires: null })
       .where(eq(user.id, id))
       .returning({ id: user.id });
-    if (!row) throw new ApiError(404, "User not found");
+    if (!row) throw new ApiError(404, "Usuario no encontrado");
     res.json({ success: true });
   } catch (err) {
     next(err);

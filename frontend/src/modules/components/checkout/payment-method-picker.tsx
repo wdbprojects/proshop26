@@ -8,14 +8,16 @@ import { CreditCardIcon, QrCodeIcon } from "lucide-react";
 const OPTIONS = [
   {
     value: "qr",
-    title: "QR payment",
-    description: "Pay from any Bolivian banking app. Confirmed automatically.",
+    title: "Pago con QR",
+    description:
+      "Pague desde la app de cualquier banco boliviano. Se confirma automáticamente.",
     icon: QrCodeIcon,
   },
   {
     value: "card",
-    title: "Credit or debit card",
-    description: "Secure card payment.",
+    title: "Tarjeta de crédito o débito",
+    description:
+      "Pago seguro con tarjeta. Algunas tarjetas bolivianas rechazan pagos internacionales.",
     icon: CreditCardIcon,
   },
 ] as const;

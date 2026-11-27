@@ -24,7 +24,7 @@ const Row = ({
         <p className="text-muted-foreground text-xs">{detail}</p>
       </div>
       <Badge variant={active ? "default" : "secondary"}>
-        {active ? "Connected" : "Not connected"}
+        {active ? "Conectado" : "No conectado"}
       </Badge>
     </li>
   );
@@ -34,15 +34,15 @@ const ConnectedAccounts = ({ profile, providers }: ProfileResponse) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Sign-in methods</CardTitle>
+        <CardTitle>Métodos de inicio de sesión</CardTitle>
         <CardDescription>
-          Email {profile.emailVerified ? "verified" : "not verified"}
+          Correo {profile.emailVerified ? "verificado" : "sin verificar"}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <ul className="divide-y">
           <Row
-            label="Email and password"
+            label="Correo y contraseña"
             detail={profile.email}
             active={providers.includes("credential")}
           />

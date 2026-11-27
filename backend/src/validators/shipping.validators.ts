@@ -2,12 +2,16 @@ import z from "zod";
 import { DEPARTMENTS } from "../lib/departments";
 
 export const shippingShape = {
-  fullName: z.string().trim().min(2, "Full name is required").max(100),
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "El nombre completo es obligatorio")
+    .max(100),
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[\d\s-]{7,20}$/, "Enter a valid phone number"),
-  city: z.enum(DEPARTMENTS, { message: "Select a department" }),
+    .regex(/^\+?[\d\s-]{7,20}$/, "Ingrese un número de teléfono válido"),
+  city: z.enum(DEPARTMENTS, { message: "Seleccione un departamento" }),
   zone: z.string().trim().max(120).default(""),
   street: z.string().trim().max(160).default(""),
   reference: z.string().trim().max(300).default(""),
@@ -27,7 +31,7 @@ export const coordsTogether = (a: Reachable) => {
 };
 
 export const coordsIssue = {
-  message: "Latitude and longitude must be sent together",
+  message: "La latitud y la longitud deben enviarse juntas",
   path: ["latitude"],
 };
 
@@ -36,7 +40,7 @@ export const hasWayToFind = (a: Reachable) => {
 };
 
 export const wayToFindIssue = {
-  message: "Share your location or describe how to find you",
+  message: "Comparta su ubicación o describa cómo encontrarle",
   path: ["reference"],
 };
 

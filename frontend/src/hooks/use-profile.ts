@@ -23,13 +23,13 @@ export const useUpdateProfile = () => {
       queryClient.invalidateQueries({ queryKey: ["profile"] });
       // the sidebar and headers read the name from the session cache
       queryClient.invalidateQueries({ queryKey: ["session"] });
-      toast.add({ type: "success", title: "Profile updated" });
+      toast.add({ type: "success", title: "Perfil actualizado" });
     },
     onError: (err: Error) => {
       toast.add({
         type: "error",
         title: "Error",
-        description: err.message || "Coudn't update your profile",
+        description: err.message || "No se pudo actualizar su perfil",
       });
     },
   });
@@ -46,15 +46,15 @@ export const useChangePassword = () => {
     onSuccess: () => {
       toast.add({
         type: "success",
-        title: "Password updated",
-        description: "Password updated! Your other devides were signed out.",
+        title: "Contraseña actualizada",
+        description: "Se cerró la sesión en sus otros dispositivos.",
       });
     },
     onError: (err: Error) => {
       toast.add({
         type: "error",
         title: "Error",
-        description: err.message || "Couldn't change the password",
+        description: err.message || "No se pudo cambiar la contraseña.",
       });
     },
   });

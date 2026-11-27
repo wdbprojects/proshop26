@@ -1,11 +1,11 @@
-import type { FulfillmentStatus } from "@/config/type-schemas";
+import type { FulfillmentStatus, PaymentStatus } from "@/config/type-schemas";
 
 export const FULFILLMENT_LABELS: Record<FulfillmentStatus, string> = {
-  unfulfilled: "Order received",
-  processing: "Processing",
-  shipped: "Shipped",
-  delivered: "Delivered",
-  cancelled: "Cancelled",
+  unfulfilled: "Pedido recibido",
+  processing: "En preparación",
+  shipped: "Enviado",
+  delivered: "Entregado",
+  cancelled: "Cancelado",
 };
 
 // Mirrors TRANSITIONS in backend/src/lib/order-status.ts. The backend is the real gate; this only decides which buttons to show.
@@ -28,4 +28,14 @@ export const FULFILLMENT_BACK: Record<
   shipped: "processing",
   delivered: "shipped",
   cancelled: null,
+};
+
+export const PAYMENT_LABELS: Record<PaymentStatus, string> = {
+  pending: "Pendiente",
+  paid: "Pagado",
+  failed: "Fallido",
+};
+
+export const paymentLabel = (status: string) => {
+  return PAYMENT_LABELS[status as PaymentStatus] ?? status;
 };

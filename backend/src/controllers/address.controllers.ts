@@ -73,7 +73,7 @@ export const createAddressHandler = async (
       if (Number(total) >= MAX_ADDRESSES) {
         throw new ApiError(
           409,
-          `You can save up to ${MAX_ADDRESSES} addresses. Delete on to add another.`,
+          `Puede guardar hasta ${MAX_ADDRESSES} direcciones. Elimine una para guardar otra.`,
         );
       }
       // the first address is always the default
@@ -114,7 +114,7 @@ export const updateAddressHandler = async (
         .where(and(eq(addresses.id, id), eq(addresses.userId, userId)))
         .limit(1);
       if (!existing) {
-        throw new ApiError(404, "Address not found");
+        throw new ApiError(404, "Dirección no encontrada.");
       }
       const promote = input.isDefault && !existing.isDefault;
       if (promote) {
@@ -157,7 +157,7 @@ export const setDefaultAddressHandler = async (
         .where(and(eq(addresses.id, id), eq(addresses.userId, userId)))
         .limit(1);
       if (!existing) {
-        throw new ApiError(404, "Address not found");
+        throw new ApiError(404, "Dirección no encontrada.");
       }
       // unset first: the unique index is checked per statement
       await tx
@@ -192,7 +192,7 @@ export const deleteAddressHandler = async (
         .where(and(eq(addresses.id, id), eq(addresses.userId, userId)))
         .returning();
       if (!removed) {
-        throw new ApiError(404, "Address not found");
+        throw new ApiError(404, "Dirección no encontrada.");
       }
       // deleted the default: the newest remaining one takes over
       if (removed.isDefault) {

@@ -40,14 +40,15 @@ const registerUser = async (data: RegisterSchemaType) => {
   const result = await response.json();
   if (!response.ok || !result.success) {
     throw new Error(
-      result.message || result.error || "Register failed, try again later!!!",
+      result.message ||
+        result.error ||
+        "No se pudo crear la cuenta. Inténtelo más tarde.",
     );
   }
   return result;
 };
 
 const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
-  const router = useRouter();
   const [registeredEmail, setRegisteredEmail] = useState<string | null>(null);
 
   const form = useForm<RegisterSchemaType>({
@@ -81,7 +82,7 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
       });
     },
     onSuccess: () => {
-      toast.add({ type: "success", title: "Verification email sent" });
+      toast.add({ type: "success", title: "Correo de verificación enviado" });
     },
     onError: (error: Error) => {
       toast.add({ type: "error", title: "Error", description: error.message });
@@ -97,21 +98,21 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
       <Card className="mx-auto w-full max-w-md">
         <CardContent className="flex flex-col items-center gap-3 p-8 text-center">
           <MailCheckIcon className="text-primary size-12" />
-          <h1 className="text-2xl font-bold">Check your email</h1>
+          <h1 className="text-2xl font-bold">Revise su correo</h1>
           <p className="text-muted-foreground text-sm">
-            We sent a verification link to{" "}
-            <strong className="text-foreground">{registeredEmail}</strong>.
-            Click it to activate your accpint, then log in.
+            Enviamos un enlace de verificación a{" "}
+            <strong className="text-foreground">{registeredEmail}</strong>. Haga
+            clic en él para activar su cuenta y luego inicie sesión.
           </p>
           <Button
             variant="outline"
             disabled={resendMutation.isPending}
             onClick={() => resendMutation.mutate(registeredEmail)}
           >
-            Resend email
+            Reenviar correo
           </Button>
           <Link href={routes.login} className="text-sm underline">
-            Go to login
+            Ir a iniciar sesión
           </Link>
         </CardContent>
       </Card>
@@ -130,9 +131,9 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
           >
             <FieldGroup className="gap-4">
               <div className="flex flex-col items-center gap-2 text-center">
-                <h1 className="text-2xl font-bold">Create your account</h1>
+                <h1 className="text-2xl font-bold">Cree su cuenta</h1>
                 <p className="text-muted-foreground text-sm text-balance">
-                  Fill in the form below to create your account
+                  Complete el formulario para crear su cuenta
                 </p>
               </div>
 
@@ -143,11 +144,11 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                 render={({ field, fieldState }) => {
                   return (
                     <Field className="gap-2">
-                      <FieldLabel htmlFor="name">Full Name</FieldLabel>
+                      <FieldLabel htmlFor="name">Nombre completo</FieldLabel>
                       <Input
                         id="name"
                         type="text"
-                        placeholder="John Doe"
+                        placeholder="Juán Pérez"
                         autoComplete="off"
                         aria-invalid={fieldState.invalid}
                         {...field}
@@ -168,11 +169,13 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                 render={({ field, fieldState }) => {
                   return (
                     <Field className="gap-2">
-                      <FieldLabel htmlFor="email">Email</FieldLabel>
+                      <FieldLabel htmlFor="email">
+                        Correo electrónico
+                      </FieldLabel>
                       <Input
                         id="email"
                         type="text"
-                        placeholder="a@example.com"
+                        placeholder="correo@ejemplo.com"
                         autoComplete="off"
                         aria-invalid={fieldState.invalid}
                         {...field}
@@ -196,11 +199,11 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                     render={({ field, fieldState }) => {
                       return (
                         <Field className="gap-2">
-                          <FieldLabel htmlFor="password">Password</FieldLabel>
+                          <FieldLabel htmlFor="password">Contraseña</FieldLabel>
                           <Input
                             id="password"
                             type="password"
-                            placeholder="Your password here"
+                            placeholder="Su contraseña"
                             autoComplete="off"
                             aria-invalid={fieldState.invalid}
                             {...field}
@@ -221,12 +224,12 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                       return (
                         <Field className="gap-2">
                           <FieldLabel htmlFor="confirmPassword">
-                            Confirm Password
+                            Confirmar contraseña
                           </FieldLabel>
                           <Input
                             id="confirmPassword"
                             type="password"
-                            placeholder="Confirm your password"
+                            placeholder="Repita su contraseña"
                             autoComplete="off"
                             aria-invalid={fieldState.invalid}
                             {...field}
@@ -241,7 +244,7 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                   />
                 </Field>
                 <FieldDescription className="mt-0 pt-0 text-xs">
-                  At least 8 characters, with a letter and a number
+                  Mínimo 8 caracteres, con al menos una letra y un número
                 </FieldDescription>
               </Field>
 
@@ -258,12 +261,12 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                   {registerMutation.isPending ? (
                     <div className="flex items-center justify-center gap-2">
                       <Loader2 className="size-3.5 animate-spin" />
-                      <span>Pending...</span>
+                      <span>Procesando...</span>
                     </div>
                   ) : (
                     <div className="flex items-center justify-center gap-2">
                       <FilePen className="size-3.5" />
-                      <span className="font-semibold">Register</span>
+                      <span className="font-semibold">Registrarse</span>
                     </div>
                   )}
                 </Button>
@@ -278,12 +281,12 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                       reset();
                     }}
                   >
-                    Reset Form
+                    Limpiar formulario
                   </Button>
                 </div>
               </FieldGroup>
               <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
-                or continue with
+                o continúe con
               </FieldSeparator>
               <Field className="my-4 grid grid-cols-2 gap-4">
                 <GoogleButton />
@@ -294,14 +297,14 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                       fill="currentColor"
                     />
                   </svg>
-                  <span className="sr-only">Sign up with Facebook</span>
+                  <span className="sr-only">Continuar con Facebook</span>
                 </Button>
               </Field>
               <FieldDescription className="text-center">
-                Already have an account?{" "}
+                ¿Ya tiene una cuenta?
                 <Button variant="link" size="sm">
                   <Link href={routes.login} className="font-semibold">
-                    Login
+                    Iniciar sesión
                   </Link>
                 </Button>
               </FieldDescription>
@@ -322,9 +325,9 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
         </CardContent>
       </Card>
       <FieldDescription className="px-6 text-center">
-        By clicking continue, you agree to our{" "}
-        <Link href="#">Terms of Service</Link> and{" "}
-        <Link href="#">Privacy Policy</Link>.
+        Al continuar, Ud. acepta nuestros{" "}
+        <Link href="#">Términos de Servicio</Link> y{" "}
+        <Link href="#">Política de Privacidad</Link>.
       </FieldDescription>
     </div>
   );

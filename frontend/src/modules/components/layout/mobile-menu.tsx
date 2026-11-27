@@ -39,7 +39,7 @@ const MobileMenu = () => {
           <Button
             variant="ghost"
             size="icon-lg"
-            aria-label="Open menu"
+            aria-label="Abrir menú"
             className="md:hidden"
           />
         }
@@ -50,14 +50,14 @@ const MobileMenu = () => {
         <SheetHeader>
           <SheetTitle>{BRAND_NAME}</SheetTitle>
           <SheetDescription className="sr-only">
-            Site navigation
+            Navegación del sitio
           </SheetDescription>
         </SheetHeader>
 
         <nav className="flex flex-col px-3">
           <Link href={routes.catalog} onClick={close} className="linkClass">
             <ShoppingBagIcon className="size-5" />
-            <span>Products</span>
+            <span>Catálogo</span>
           </Link>
           {user &&
             accountLinks.map((item) => {
@@ -77,7 +77,7 @@ const MobileMenu = () => {
 
         <div className="mt-auto space-y-3 border-t p-4">
           <div className="flex items-center justify-between px-1 text-sm">
-            <span>Dark mode</span>
+            <span>Modo obscuro</span>
             <DarkMode />
           </div>
           {user ? (
@@ -95,7 +95,7 @@ const MobileMenu = () => {
                 onClick={() => signOut.mutate()}
               >
                 <LogOutIcon className="size-4" />
-                <span>Log out</span>
+                <span>Cerrar sesión</span>
               </Button>
             </>
           ) : (
@@ -105,14 +105,14 @@ const MobileMenu = () => {
                 onClick={close}
                 className={cn(buttonVariants({ variant: "default" }), "w-full")}
               >
-                Log in
+                Inicial sesión
               </Link>
               <Link
                 href={routes.login}
                 onClick={close}
                 className={cn(buttonVariants({ variant: "outline" }), "w-full")}
               >
-                Register
+                Registrarse
               </Link>
             </div>
           )}

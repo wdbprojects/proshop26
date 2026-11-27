@@ -20,7 +20,7 @@ const PriceRange = ({
 
   return (
     <div className="space-y-2">
-      <h3 className="text-sm font-semibold">Price (BOB)</h3>
+      <h3 className="text-sm font-semibold">Precio (BOB)</h3>
       {facets && facets.price.max > 0 && (
         <p className="text-muted-foreground text-xs">
           {formatPrice(facets.price.min, "bob")} -{" "}
@@ -31,7 +31,7 @@ const PriceRange = ({
         <Input
           type="number"
           min="0"
-          placeholder="Min"
+          placeholder="Mín"
           value={min}
           onChange={(event) => {
             setMin(event.target.value);
@@ -41,7 +41,7 @@ const PriceRange = ({
         <Input
           type="number"
           min="0"
-          placeholder="Max"
+          placeholder="Máx"
           value={max}
           onChange={(event) => {
             setMax(event.target.value);
@@ -56,7 +56,7 @@ const PriceRange = ({
           setPriceRange(min, max);
         }}
       >
-        Apply
+        Aplicar
       </Button>
     </div>
   );

@@ -18,15 +18,14 @@ const LoadingPage = async () => {
         <EmptyMedia variant="icon" className="mb-4">
           <FolderCode />
         </EmptyMedia>
-        <EmptyTitle className="text-2xl">404: Treasure Not Found.</EmptyTitle>
+        <EmptyTitle className="text-2xl">404: Página no encontrada</EmptyTitle>
         <EmptyDescription className="text-base">
-          This page has wandered off our map. Let’s get you back to civilization
-          with a helpful link.
+          Esta página no existe o fue movida. Volvamos al inicio
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent className="mt-4 flex-row justify-center gap-2">
         <Button>
-          <Link href={routes.home}>Back Home</Link>
+          <Link href={routes.home}>Volver al inicio</Link>
         </Button>
       </EmptyContent>
     </Empty>

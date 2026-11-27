@@ -61,17 +61,17 @@ const AddToCart = ({ productId, stock }: AddToCartProps) => {
           {outOfStock ? (
             <div className="flex items-center justify-center gap-2">
               <Ban className="size-3" aria-hidden />
-              <span className="font-bold">Out of stock</span>
+              <span className="font-bold">Agotado</span>
             </div>
           ) : adding ? (
             <div className="flex items-center justify-center gap-2">
               <Spinner />
-              <span>Adding...</span>
+              <span>Agregando...</span>
             </div>
           ) : (
             <div className="flex items-center justify-center gap-2">
               <Plus />
-              <span>Add to Card</span>
+              <span>Agregar al carrito</span>
             </div>
           )}
         </Button>
@@ -84,10 +84,10 @@ const AddToCart = ({ productId, stock }: AddToCartProps) => {
           {buying ? (
             <div className="flex items-center justify-center gap-2">
               <Spinner />
-              <span>Redirecting...</span>
+              <span>Redireccionando...</span>
             </div>
           ) : (
-            <span>Buy now</span>
+            <span>Comprar ahora</span>
           )}
         </Button>
       </div>

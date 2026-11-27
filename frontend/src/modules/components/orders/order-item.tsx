@@ -9,10 +9,11 @@ import { Badge } from "@/components/ui/badge";
 import { formatOrderWhen, formatPrice } from "@/lib/utils";
 import { ChevronRightIcon } from "lucide-react";
 import FulfillmentBadge from "@/modules/components/orders/fulfillment-badge";
+import { paymentLabel } from "@/lib/order-status";
 
 const OrderItem = ({ order, summary }: { order: IOrder; summary: string }) => {
   const paymentStatus =
-    order.status === "paid"
+    paymentLabel(order.status) === "paid"
       ? "default"
       : order.status === "pending"
         ? "secondary"

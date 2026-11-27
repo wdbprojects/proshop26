@@ -33,19 +33,19 @@ const AdminPage = () => {
   if (isLoading) {
     return (
       <div className="space-y-4">
-        <h2 className="text-2xl font-semibold">Admin Page</h2>
+        <h2 className="text-2xl font-semibold">Administración</h2>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <PackageIcon className="text-secondary size-8" aria-hidden />
             <div>
-              <h1 className="text-foreground text-2xl font-bold">Products</h1>
+              <h1 className="text-foreground text-2xl font-bold">Productos</h1>
               <p className="text-foreground/70 text-sm">
-                Manage catalog (admin only)
+                Administre el catálogo (solo administradores)
               </p>
             </div>
           </div>
           <Button variant="default" disabled={true}>
-            Create Product
+            Crear producto
           </Button>
         </div>
 
@@ -58,14 +58,14 @@ const AdminPage = () => {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-2xl font-semibold">Admin Page</h2>
+      <h2 className="text-2xl font-semibold">Administración</h2>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <PackageIcon className="text-primary size-8" aria-hidden />
           <div>
-            <h1 className="text-foreground text-2xl font-bold">Products</h1>
+            <h1 className="text-foreground text-2xl font-bold">Productos</h1>
             <p className="text-foreground/70 text-sm">
-              Manage catalog (admin only)
+              Administre el catálogo (solo administradores)
             </p>
           </div>
         </div>
@@ -73,7 +73,7 @@ const AdminPage = () => {
           href={routes.createProduct}
           className={cn(buttonVariants({ variant: "default", size: "sm" }))}
         >
-          Create Product
+          Crear producto
         </Link>
       </div>
       <div className="mt-4 border-t py-4">

@@ -83,14 +83,14 @@ const SearchBar = ({ autoFocus = false }: { autoFocus?: boolean }) => {
         onFocus={() => setOpen(true)}
         autoFocus={autoFocus}
         onKeyDown={handleKeyDown}
-        placeholder="Search products..."
+        placeholder="Buscar productos..."
         className="pl-8"
         autoComplete="off"
         role="combobox"
         aria-expanded={showDropdown}
         aria-controls="search-suggestions"
       />
-      {isFetching && (
+      {isFetching && showDropdown && (
         <Spinner className="text-muted-foreground absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2" />
       )}
 
@@ -102,7 +102,7 @@ const SearchBar = ({ autoFocus = false }: { autoFocus?: boolean }) => {
         >
           {suggestions.length === 0 && !isFetching ? (
             <p className="text-muted-foreground px-4 py-3 text-sm">
-              No matches for &quot;{value.trim()}&quot;
+              Sin resultados para &quot;{value.trim()}&quot;
             </p>
           ) : (
             <ul>

@@ -14,7 +14,8 @@ const oxanium = Oxanium({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: BRAND_NAME,
-  description: "Multiporpuse Ecommerce Store in Bolivia",
+  description:
+    "Compre en línea con descuento y reciba su pedido puerta a puerta.",
 };
 
 export default function RootLayout({
@@ -24,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="es"
       suppressHydrationWarning
       className={cn("font-sans", oxanium.variable, robotoHeading.variable)}
     >

@@ -10,11 +10,11 @@ const ErrorCard = () => {
       <Card className="flex min-h-50 w-full max-w-md items-center justify-center">
         <CardContent>
           <h2 className="text-destructive text-2xl font-semibold">
-            Error retrieving data
+            No se pudieron cargar los datos
           </h2>
           <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-            Sometimes unknown errors happen that are not in our hands. Please
-            try again or follow the links below.
+            A veces ocurren errors fuera de nuestro control. Inténtelo de nuevo
+            o use los enlaces de abajo.
           </p>
         </CardContent>
         <CardAction className="flex w-full items-center justify-between gap-4 px-4">
@@ -25,7 +25,7 @@ const ErrorCard = () => {
               buttonVariants({ size: "sm", variant: "default" }),
             )}
           >
-            Browse Catalog
+            Ver catálogo de productos
           </Link>
           <Link
             href={routes.orders}
@@ -34,7 +34,7 @@ const ErrorCard = () => {
               buttonVariants({ size: "sm", variant: "secondary" }),
             )}
           >
-            View Orders
+            Ver pedidos
           </Link>
         </CardAction>
       </Card>

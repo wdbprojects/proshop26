@@ -22,10 +22,10 @@ const PaginationControls = ({
         className="flex items-center justify-center gap-2"
       >
         <ChevronLeftIcon className="size-4" aria-hidden />
-        <span>Prev</span>
+        <span>Anterior</span>
       </Button>
       <span className="text-muted-foreground px-2 text-sm tabular-nums">
-        Page {page} of {totalPages}
+        Página {page} de {totalPages}
       </span>
       <Button
         variant="secondary"
@@ -34,7 +34,7 @@ const PaginationControls = ({
         onClick={() => onPageChange(page + 1)}
         className="flex items-center justify-center gap-2"
       >
-        <span>Next</span>
+        <span>Siguiente</span>
         <ChevronRightIcon className="size-4" aria-hidden />
       </Button>
     </div>

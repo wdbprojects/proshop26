@@ -22,7 +22,7 @@ const ShippingAddressCard = ({
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <MapPinIcon className="text-primary size-5" />
-          <span>Shipping address</span>
+          <span>Dirección de entrega</span>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-1 text-sm">
@@ -56,7 +56,7 @@ const ShippingAddressCard = ({
               )}
             >
               <NavigationIcon className="size-3.5" />
-              <span>Open in Google Maps</span>
+              <span>Abrir en Google Maps</span>
             </a>
           </>
         )}

@@ -11,8 +11,12 @@ export const currency = z
 
 /* CATEGORY SCHEMAS */
 export const categorySchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters" }),
-  slug: z.string().min(2, { message: "Slug must be at least 2 characters" }),
+  name: z
+    .string()
+    .min(3, { message: "El nombre debe tener al menos 3 caracteres" }),
+  slug: z
+    .string()
+    .min(3, { message: "El slug debe tener al menos 3 caracteres" }),
   description: z.string().optional(),
   imageUrl: z.string().optional(),
   displayOrder: z.coerce.number().int().nonnegative().default(0),
@@ -38,34 +42,40 @@ const existingProductImageSchema = newProductImageSchema.extend({
 });
 const slugSchema = z
   .string()
-  .min(3, { message: "Slug must be at least 3 characters" })
+  .min(3, { message: "El slug debe tener al menos 3 caracteres" })
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-    message: "Slug must be lowercase letters, numbers and hyphens only",
+    message: "El slug solo admite minúsculas, números y guiones",
   });
 
 /* PRODUCT SCHEMAS */
 export const productCreateSchema = z.object({
-  name: z.string().min(3, { message: "Name must be at least 3 characters" }),
+  name: z
+    .string()
+    .min(3, { message: "El nombre debe tener al menos 3 caracteres" }),
   slug: slugSchema,
-  categoryId: z.uuid({ message: "Category is required" }),
-  brand: z.string().min(1, { message: "Brand must be at least 1 character" }),
+  categoryId: z.uuid({ message: "La categoría es obligatoria" }),
+  brand: z.string().min(1, { message: "La marca es obligatoria" }),
   description: z
     .string()
-    .min(10, { message: "Description must be at least 10 characters" }),
+    .min(10, { message: "La descripción debe tener al menos 10 caracteres" }),
   longDescription: z
     .string()
-    .min(10, { message: "Long description must be at least 10 characters" }),
+    .min(10, {
+      message: "La descripción completa debe tener al menos 10 caracteres",
+    }),
   stock: z.coerce
     .number()
     .int()
-    .nonnegative({ message: "Stock must be zero or a positive whole number" }),
+    .nonnegative({
+      message: "Las existencias deben ser 0 ó un número entero positivo",
+    }),
   isFeatured: z.boolean(),
   priceCents: z.number().int().positive(),
   currency: z.string().min(1).default("bob"),
   active: z.boolean(),
   images: z
     .array(newProductImageSchema)
-    .min(1, { message: "At least one image is required" }),
+    .min(1, { message: "Se require al menos una imagen" }),
 });
 
 export type ProductCreateSchemaType = z.infer<typeof productCreateSchema> & {

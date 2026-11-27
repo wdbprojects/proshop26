@@ -7,13 +7,13 @@ export default function ForbiddenPage() {
     <main className="flex grow items-center justify-center px-4 text-center">
       <div className="space-y-6">
         <div className="space-y-2">
-          <h1 className="text-2xl font-semibold">403 - Forbidden</h1>
+          <h1 className="text-2xl font-semibold">403 - Acceso denegado</h1>
           <p className="text-muted-foreground">
-            You don&apos;t have access to this page.
+            Usted no tiene acceso a esta página
           </p>
         </div>
         <div>
-          <Button render={<Link href={routes.home}>Go to Dashboard</Link>} />
+          <Button render={<Link href={routes.home}>Ir al inicio</Link>} />
         </div>
       </div>
     </main>

@@ -1,6 +1,4 @@
-import { routes } from "@/config/routes";
 import { STORE_CURRENCY } from "@/config/store";
-import { Gauge, MapPinIcon, PackageIcon, UserIcon } from "lucide-react";
 
 export { cn } from "cn";
 
@@ -12,9 +10,10 @@ export const formatOrderWhen = (
   if (!iso) return "";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat("es-BO", {
     dateStyle: dateStyle,
     timeStyle: "short",
+    timeZone: "America/La_Paz",
   }).format(date);
 };
 
@@ -56,4 +55,8 @@ export const initials = (name?: string | null) => {
     })
     .join("");
   return letters || "?";
+};
+
+export const plural = (count: number, one: string, many: string) => {
+  return `${count} ${count === 1 ? one : many}`;
 };

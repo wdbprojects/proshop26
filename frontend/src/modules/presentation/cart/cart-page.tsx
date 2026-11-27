@@ -25,7 +25,7 @@ const CartPage = () => {
       <div>
         <h1 className="text-foreground mb-8 flex items-center gap-2 text-3xl font-semibold">
           <ShoppingCartIcon className="text-primary size-8" />
-          <span>Cart</span>
+          <span>Carrito</span>
         </h1>
         {cartLoading ? (
           <CartSkeleton lines={3} />

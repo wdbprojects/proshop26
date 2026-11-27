@@ -3,15 +3,16 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { LayoutPropsMain } from "@/config/types";
 import SiteHeader from "@/modules/components/layout/site-header";
 import DashboardSidebar from "@/modules/sidebars/dashboard-sidebar";
-// import { cookies } from "next/headers";
+import { cookies } from "next/headers";
 
 const DashboardLayout = async ({ children }: LayoutPropsMain) => {
-  // const cookieStore = await cookies();
-  // const defaultOpen = cookieStore.get("sidebar_state")?.value === "true";
+  const cookieStore = await cookies();
+  const saved = cookieStore.get("sidebar_state")?.value;
+  const defaultOpen = saved === undefined ? true : saved === "true";
 
   return (
     <RoleGuard>
-      <SidebarProvider defaultOpen={true}>
+      <SidebarProvider defaultOpen={defaultOpen}>
         <SiteHeader sidebar="dashboard" />
         <div className="flex w-full overflow-y-auto">
           <DashboardSidebar />

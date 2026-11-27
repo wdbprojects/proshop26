@@ -26,7 +26,7 @@ const SortSelect = ({ sort, setSort, hasSearch }: SortSelectProps) => {
   return (
     <div className="flex flex-col gap-1">
       <div className="space-y-2">
-        <h3 className="text-sm font-semibold">Sorting Options</h3>
+        <h3 className="text-sm font-semibold">Ordenar por</h3>
       </div>
       <Select
         value={sort}
@@ -35,7 +35,7 @@ const SortSelect = ({ sort, setSort, hasSearch }: SortSelectProps) => {
         }}
       >
         <SelectTrigger className="w-full" size="sm">
-          <SelectValue placeholder="Sort by" className="p-0 text-xs">
+          <SelectValue placeholder="Ordenar por" className="p-0 text-xs">
             {selected?.label}
           </SelectValue>
         </SelectTrigger>

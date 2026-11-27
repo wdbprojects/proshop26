@@ -43,34 +43,34 @@ const VerifyEmailCard = () => {
             <CheckCircle2Icon className="size-10 text-green-600" />
             <h1 className="text-xl font-bold">
               {mutation.data?.alreadyVerified
-                ? "Email already verified"
-                : "Email verified"}
+                ? "Correo ya verificado"
+                : "Correo verificado"}
             </h1>
             <p className="text-muted-foreground text-sm">
               {mutation.data?.alreadyVerified
-                ? "You can log in with your account."
-                : "Your account is ready."}
+                ? "Ya puede iniciar sesión con su cuenta"
+                : "Su cuenta está lista"}
             </p>
             <Link href={routes.login} className="text-sm underline">
-              Go to login
+              Ir a iniciar sesión
             </Link>
           </>
         ) : failed ? (
           <>
             <XCircleIcon className="text-destructive size-10" />
-            <h1 className="text-xl font-bold">Link invalid or expired</h1>
+            <h1 className="text-xl font-bold">Enlace no válido o vencido</h1>
             <p className="text-muted-foreground text-sm">
-              Try logging in. We send a new verification link whenever an
-              unverified account attempts to log in.
+              Intente iniciar sesión. Enviamos un nuevo enlace de verificación
+              cada vez que una cuenta sin verificar intenta ingresar.
             </p>
             <Link href={routes.login} className="text-sm underline">
-              Go to login
+              Ir a iniciar sesión
             </Link>
           </>
         ) : (
           <>
             <Spinner className="text-primary size-10" />
-            <p className="text-muted-foreground text-sm">Verifying...</p>
+            <p className="text-muted-foreground text-sm">Verificando...</p>
           </>
         )}
       </CardContent>

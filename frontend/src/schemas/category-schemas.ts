@@ -5,19 +5,19 @@ export const categoryFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, { message: "Name must be at least 2 characters" })
-    .max(80, { message: "Name is too long" }),
+    .min(2, { message: "El nombre debe tener al menos 2 caracteres" })
+    .max(80, { message: "El nombre es demasiado largo" }),
   slug: z
     .string()
     .trim()
-    .min(2, { message: "Slug must be at least 2 characters" })
+    .min(2, { message: "El slug debe tener al menos 2 caracteres" })
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-      message: "Lowercase letters, numbers and hyphens only",
+      message: "Solo minúsculas, números y guiones",
     }),
-  description: z.string().trim().max(300, { message: "Max 300 characters" }),
+  description: z.string().trim().max(300, { message: "Máximo 300 caracteres" }),
   displayOrder: z
     .string()
-    .regex(/^\d{1,4}$/, { message: "Enter a whole number from 0 to 9999" }),
+    .regex(/^\d{1,4}$/, { message: "Ingrese un número entero de 0 a 9999" }),
   active: z.boolean(),
 });
 export type CategoryFormValues = z.infer<typeof categoryFormSchema>;

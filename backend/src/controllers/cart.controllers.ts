@@ -59,7 +59,7 @@ const recalculateCartTotals = async (cartId: string) => {
 const getHydratedCart = async (cartId: string) => {
   const cartRow = await db.query.cart.findFirst({ where: eq(cart.id, cartId) });
   if (!cartRow) {
-    throw new ApiError(404, "Cart not found");
+    throw new ApiError(404, "Carrito no encontrado");
   }
 
   /* Relational query instead of a manual .select()/.innerJoin() - lets us pull in each product's first image the same way product.controllers.ts already does, instead of a separate query per item. */
@@ -223,14 +223,14 @@ export const addCartItemsHandler = async (
   try {
     const parsed = addCartItemsSchema.safeParse(req.body);
     if (!parsed.success) {
-      throw new ApiError(400, "Invalid request body");
+      throw new ApiError(400, "Datos de la solicitud no válidos");
     }
     const { productId, quantity } = parsed.data;
     const product = await db.query.products.findFirst({
       where: eq(products.id, productId),
     });
     if (!product || !product.active) {
-      throw new ApiError(404, "Product not found");
+      throw new ApiError(404, "Producto no encontrado");
     }
 
     const cartRow = await getOrCreateCart(req.cartContext!);
@@ -246,7 +246,7 @@ export const addCartItemsHandler = async (
 
       /* known limitation: under concurrent requests for the same product, this check can be raced past stock by a small margin. Acceptable for now --checkout still re-validates stock before charging */
       if (nextQuantity > product.stock) {
-        throw new ApiError(409, `Only ${product.stock} left in stock`);
+        throw new ApiError(409, `Solo quedan ${product.stock} en inventario`);
       }
       await tx
         .insert(cartItems)
@@ -288,7 +288,7 @@ export const updateCartItemsHandler = async (
     });
 
     if (!parsed.success) {
-      throw new ApiError(400, "Invalid request body");
+      throw new ApiError(400, "Datos de la solicitud no válidos");
     }
     const { cartItemId, quantity } = parsed.data;
     const cartRow = await getOrCreateCart(req.cartContext!);
@@ -299,7 +299,7 @@ export const updateCartItemsHandler = async (
       ),
     });
     if (!existingItem) {
-      throw new ApiError(404, "Cart item not found");
+      throw new ApiError(404, "Artículo del carrito no encontrado");
     }
     if (quantity === 0) {
       await db.delete(cartItems).where(eq(cartItems.id, cartItemId));
@@ -308,10 +308,10 @@ export const updateCartItemsHandler = async (
         where: eq(products.id, existingItem.productId),
       });
       if (!product || !product.active) {
-        throw new ApiError(404, "Product not found");
+        throw new ApiError(404, "Producto no encontrado");
       }
       if (quantity > product.stock) {
-        throw new ApiError(409, `Only ${product.stock} left in stock`);
+        throw new ApiError(409, `Solo quedan ${product.stock} en inventario`);
       }
       await db
         .update(cartItems)
@@ -343,7 +343,7 @@ export const deleteCartItemsHandler = async (
       .object({ cartItemId: z.string().uuid() })
       .safeParse(req.params);
     if (!parsedParams.success) {
-      throw new ApiError(400, "Invalid cart item id");
+      throw new ApiError(400, "Artículo no válido");
     }
     const { cartItemId } = parsedParams.data;
 
@@ -357,7 +357,7 @@ export const deleteCartItemsHandler = async (
     });
 
     if (!existingItem) {
-      throw new ApiError(404, "Cart item not found");
+      throw new ApiError(404, "Artículo del carrito no encontrado");
     }
 
     await db.delete(cartItems).where(eq(cartItems.id, cartItemId));

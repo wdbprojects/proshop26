@@ -25,7 +25,7 @@ export const columns: ColumnDef<ProductType>[] = [
         null
       );
     },
-    header: "Preview",
+    header: "Vista previa",
     cell: ({ getValue }) => {
       const url = getValue<string | null>();
       return (
@@ -50,7 +50,7 @@ export const columns: ColumnDef<ProductType>[] = [
 
   {
     accessorKey: "name",
-    header: "Name",
+    header: "Nombre",
     cell: ({ row }) => {
       const name: string = row.getValue("name") ?? "";
       return <div className="w-full max-w-56 text-wrap">{name}</div>;
@@ -59,10 +59,10 @@ export const columns: ColumnDef<ProductType>[] = [
   {
     id: "category",
     accessorFn: (row) => {
-      return row.category?.name ?? "Uncategorized";
+      return row.category?.name ?? "Sin categoría";
     },
     header: () => {
-      return <div className="text-center">Category</div>;
+      return <div className="text-center">Categoría</div>;
     },
     cell: ({ getValue }) => {
       const categoryName = getValue<string>();
@@ -78,7 +78,7 @@ export const columns: ColumnDef<ProductType>[] = [
   {
     accessorKey: "stock",
     header: () => {
-      return <div className="text-right">Stock</div>;
+      return <div className="text-right">Existencias</div>;
     },
     cell: ({ row }) => {
       return (
@@ -99,7 +99,7 @@ export const columns: ColumnDef<ProductType>[] = [
   {
     accessorKey: "active",
     header: () => {
-      return <div className="text-center">Active</div>;
+      return <div className="text-center">Activo</div>;
     },
     cell: ({ row }) => {
       const active: boolean = row.getValue("active");
@@ -109,7 +109,7 @@ export const columns: ColumnDef<ProductType>[] = [
             variant={active === true ? "default" : "destructive"}
             className="rounded-lg p-3 text-xs"
           >
-            {active === true ? "Yes" : "No"}
+            {active === true ? "Si" : "No"}
           </Badge>
         </div>
       );
@@ -118,7 +118,7 @@ export const columns: ColumnDef<ProductType>[] = [
   {
     accessorKey: "priceCents",
     header: () => {
-      return <div className="text-right">List price</div>;
+      return <div className="text-right">Precio de lista</div>;
     },
     cell: ({ row }) => {
       const amount: number = row.getValue("priceCents");

@@ -36,17 +36,17 @@ const PASSWORD_FIELDS: {
 }[] = [
   {
     name: "currentPassword",
-    label: "Current password",
+    label: "Contraseña actual",
     autoComplete: "current-password",
   },
   {
     name: "newPassword",
-    label: "New password",
+    label: "Nueva contraseña",
     autoComplete: "new-password",
   },
   {
     name: "confirmPassword",
-    label: "Confirm new password",
+    label: "Confirmar nueva contraseña",
     autoComplete: "new-password",
   },
 ];
@@ -66,12 +66,12 @@ const PasswordForm = ({ hasPassword }: { hasPassword: boolean }) => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Password</CardTitle>
+          <CardTitle>Contraseña</CardTitle>
           <CardDescription>
-            Your account signs in with Google, so it has no password yet. To add
-            one,{" "}
+            Su cuenta inicia sesión con Google, por lo que aún no tiene
+            contraseña. Para agregar una,
             <Link href={routes.forgotPassword} className="underline">
-              request a password reset link
+              solicite un enlace para restablecerla
             </Link>
             .
           </CardDescription>
@@ -94,10 +94,10 @@ const PasswordForm = ({ hasPassword }: { hasPassword: boolean }) => {
     <Card>
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardHeader>
-          <CardTitle>Change password</CardTitle>
+          <CardTitle>Cambiar contraseña</CardTitle>
           <CardDescription>
-            At least 8 characters, with a letter and a number. Your other
-            devices will be signed out.
+            Mínimo 8 caracteres, con al menos una letra y un número. Se cerrará
+            la sesión en sus otros dispositivos.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -137,7 +137,7 @@ const PasswordForm = ({ hasPassword }: { hasPassword: boolean }) => {
         <CardFooter className="mt-4 justify-end">
           <Button type="submit" disabled={change.isPending}>
             {change.isPending && <Spinner />}
-            <span>Update password</span>
+            <span>Actualizar contraseña</span>
           </Button>
         </CardFooter>
       </form>

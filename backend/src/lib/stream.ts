@@ -8,7 +8,7 @@ export const streamChatDisplayName = (
 ): string => {
   const base = displayName ?? email.split("@")[0];
   if (role === "admin") return `Admin - ${base}`;
-  if (role === "support") return `Support - ${base}`;
+  if (role === "support") return `Soporte - ${base}`;
   return base;
 };
 

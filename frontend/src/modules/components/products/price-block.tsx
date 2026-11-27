@@ -32,7 +32,7 @@ const PriceBlock = ({
         </span>
         {discounted && (
           <span
-            title="Price when ordering by phone and paying on delivery"
+            title="Precio al pagar a la entrega del producto o productos"
             className={cn(
               "text-muted-foreground tabular-nums line-through",
               large ? "text-base" : "text-xs",
@@ -43,10 +43,14 @@ const PriceBlock = ({
         )}
       </div>
       {discounted && note && (
-        <p className="mt-1 text-sm text-green-700 dark:text-green-400">
-          Pay online with QR or card and save{" "}
-          {formatPrice(listCents - online, currency)} ({ONLINE_DISCOUNT_PERCENT}
-          %). Ordering by phone: {formatPrice(listCents, currency)}
+        <p className="mt-1 text-sm font-bold text-green-700 dark:text-green-400">
+          Pague en linea y ahorre {formatPrice(listCents - online, currency)} (
+          {ONLINE_DISCOUNT_PERCENT}
+          %).{" "}
+          <span className="font-normal">
+            Precio del producto con pago contra entrega:{" "}
+            {formatPrice(listCents, currency)}
+          </span>
         </p>
       )}
     </div>

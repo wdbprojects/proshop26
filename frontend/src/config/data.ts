@@ -5,7 +5,6 @@ import { routes } from "@/config/routes";
 import {
   CreditCardIcon,
   HeadphonesIcon,
-  ShieldCheckIcon,
   TruckIcon,
   BoxesIcon,
   Gauge,
@@ -38,39 +37,39 @@ const All_ROLES: UserRole[] = ["customer", "support", "admin"];
 export const dashboardNav: DashboardNavGroup[] = [
   {
     id: "account",
-    title: "Account",
+    title: "Cuenta",
     items: [
       {
         id: "overview",
-        title: "Overview",
+        title: "Resumen",
         url: routes.dashboard,
         icon: Gauge,
         roles: All_ROLES,
       },
       {
         id: "orders",
-        title: "Orders",
+        title: "Pedidos",
         url: routes.orders,
         icon: PackageIcon,
         roles: All_ROLES,
       },
       {
         id: "profile",
-        title: "Profile",
+        title: "Perfil",
         url: routes.profile,
         icon: UserIcon,
         roles: All_ROLES,
       },
       {
         id: "addresses",
-        title: "Addresses",
+        title: "Direcciones",
         url: routes.addresses,
         icon: MapPinIcon,
         roles: All_ROLES,
       },
       {
         id: "wishlist",
-        title: "Wishlist",
+        title: "Favoritos",
         url: routes.wishlist,
         icon: HeartIcon,
         roles: All_ROLES,
@@ -79,25 +78,25 @@ export const dashboardNav: DashboardNavGroup[] = [
   },
   {
     id: "management",
-    title: "Management",
+    title: "Administración",
     items: [
       {
         id: "products",
-        title: "Products",
+        title: "Productos",
         url: routes.admin,
         icon: BoxesIcon,
         roles: ["admin"],
       },
       {
         id: "categories",
-        title: "Categories",
+        title: "Categorías",
         url: routes.adminCategories,
         icon: TagsIcon,
         roles: ["admin"],
       },
       {
         id: "users",
-        title: "Users",
+        title: "Usuarios",
         url: routes.adminUsers,
         icon: UsersIcon,
         roles: ["admin"],
@@ -124,53 +123,61 @@ export const getNavForRole = (role: UserRole) => {
 export const homeTrustStrip = [
   {
     icon: BadgePercentIcon,
-    title: `${ONLINE_DISCOUNT_PERCENT}% off line`,
-    desc: "Pay by QR or card and the discount applies automatically",
+    title: `${ONLINE_DISCOUNT_PERCENT}% de descuento en linea`,
+    desc: "Pague en línea y el descuento se aplica automáticamente",
   },
   {
     icon: TruckIcon,
-    title: "Door-to-door delivery",
-    desc: "Pin your location and a courier brings it to you",
+    title: "Entrega puerta a puerta",
+    desc: 'Marque su ubicación y un "delivery" le lleva el pedido',
   },
   {
     icon: CreditCardIcon,
-    title: "Pay your way",
-    desc: "Bank QR or card, with a confirmation by email",
+    title: "Pago en línea seguro",
+    desc: "Confirmación de su pedido por correo electrónico",
   },
   {
     icon: HeadphonesIcon,
-    title: "Order support",
-    desc: "Chat with us from your order page",
+    title: "Atención de pedidos",
+    desc: "Escríbanos desde la página de su pedido",
   },
 ];
 
 export const HIGHLIGHTS = [
-  "Secure checkout",
-  "Support from order after payment",
-  "QR and credit/debit cards payment methods accepted",
+  "Pago seguro",
+  "Soporte desde su pedido después del pago",
+  "Entrega puerta a puerta",
 ];
 
 export const USER_ROLES: { value: UserRole; label: string }[] = [
-  { value: "customer", label: "Customer" },
-  { value: "support", label: "Support" },
-  { value: "admin", label: "Admin" },
+  { value: "customer", label: "Cliente" },
+  { value: "support", label: "Soporte" },
+  { value: "admin", label: "Administrador" },
 ];
 
 export const accountLinks = [
-  { id: "dashboard", title: "Dashboard", url: routes.dashboard, icon: Gauge },
-  { id: "orders", title: "Orders", url: routes.orders, icon: PackageIcon },
-  { id: "profile", title: "Profile", url: routes.profile, icon: UserIcon },
+  { id: "dashboard", title: "Panel", url: routes.dashboard, icon: Gauge },
+  { id: "orders", title: "Pedidos", url: routes.orders, icon: PackageIcon },
+  { id: "profile", title: "Perfil", url: routes.profile, icon: UserIcon },
   {
     id: "addresses",
-    title: "Addresses",
+    title: "Direcciones",
     url: routes.addresses,
     icon: MapPinIcon,
   },
   {
     id: "wishlist",
-    title: "Wishlist",
+    title: "Favoritos",
     url: routes.wishlist,
     icon: HeartIcon,
     roles: All_ROLES,
   },
 ];
+
+export const roleLabel = (role: string) => {
+  return (
+    USER_ROLES.find((item) => {
+      return item.value === role;
+    })?.label ?? role
+  );
+};

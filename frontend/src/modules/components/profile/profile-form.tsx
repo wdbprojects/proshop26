@@ -45,9 +45,9 @@ const ProfileForm = ({ profile }: { profile: ProfileResponse["profile"] }) => {
     <Card>
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardHeader>
-          <CardTitle>Profile</CardTitle>
+          <CardTitle>Perfil</CardTitle>
           <CardDescription>
-            How your name appears on your orders
+            Cómo aparece su nombre en sus pedidos
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -58,7 +58,7 @@ const ProfileForm = ({ profile }: { profile: ProfileResponse["profile"] }) => {
               render={({ field, fieldState }) => {
                 return (
                   <Field className="gap-2" data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="profile-name">Name</FieldLabel>
+                    <FieldLabel htmlFor="profile-name">Nombre</FieldLabel>
                     <Input
                       id="profile-name"
                       autoComplete="name"
@@ -74,7 +74,9 @@ const ProfileForm = ({ profile }: { profile: ProfileResponse["profile"] }) => {
               }}
             />
             <Field className="gap-2">
-              <FieldLabel htmlFor="profile-email">Email</FieldLabel>
+              <FieldLabel htmlFor="profile-email">
+                Correo electrónico
+              </FieldLabel>
               <Input
                 id="profile-email"
                 value={profile.email}
@@ -82,7 +84,7 @@ const ProfileForm = ({ profile }: { profile: ProfileResponse["profile"] }) => {
                 readOnly
               />
               <FieldDescription>
-                Your email can&apos;t be changed
+                Su correo electrónico no se puede cambiar
               </FieldDescription>
             </Field>
           </FieldGroup>
@@ -90,7 +92,7 @@ const ProfileForm = ({ profile }: { profile: ProfileResponse["profile"] }) => {
         <CardFooter className="mt-4 justify-end">
           <Button type="submit" disabled={!isDirty || update.isPending}>
             {update.isPending && <Spinner />}
-            <span>Save changes</span>
+            <span>Guardar cambios</span>
           </Button>
         </CardFooter>
       </form>

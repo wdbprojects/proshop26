@@ -57,8 +57,8 @@ const AddressForm = ({
         <TextField
           control={control}
           name="label"
-          label="Label (optional)"
-          placeholder="Home, Work, Mom's house"
+          label="Etiqueta (optional)"
+          placeholder="Casa, Trabajo, Casa papás"
         />
         <AddressFields form={form} />
         <Controller
@@ -71,9 +71,9 @@ const AddressForm = ({
                 className="flex items-center justify-between"
               >
                 <div className="flex flex-col">
-                  <FieldTitle>Default address</FieldTitle>
+                  <FieldTitle>Dirección predeterminada</FieldTitle>
                   <FieldDescription>
-                    Selected first at checkout
+                    Se selecciona primero al finalizar la compra
                   </FieldDescription>
                 </div>
                 <Switch
@@ -88,11 +88,11 @@ const AddressForm = ({
       </FieldGroup>
       <div className="mt-6 flex justify-end gap-2">
         <Button type="button" variant="secondary" onClick={onDone}>
-          Cancel
+          Cancelar
         </Button>
         <Button type="submit" disabled={pending}>
           {pending && <Spinner />}
-          <span>{address ? "Save changes" : "Save address"}</span>
+          <span>{address ? "Guardar cambios" : "Guardar dirección"}</span>
         </Button>
       </div>
     </form>

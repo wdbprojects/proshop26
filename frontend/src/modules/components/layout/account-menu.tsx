@@ -16,7 +16,7 @@ import LoginButton from "@/modules/components/auth/login-button";
 import { initials } from "@/lib/utils";
 import { ChevronDownIcon, LogOutIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { accountLinks } from "@/config/data";
+import { accountLinks, roleLabel } from "@/config/data";
 import Link from "next/link";
 
 const AccountMenu = () => {
@@ -24,7 +24,7 @@ const AccountMenu = () => {
   const signOut = useSignOut();
 
   if (isLoading) return <Skeleton className="h-7 w-24" />;
-  if (!user) return <LoginButton variant="default" text="Log in" />;
+  if (!user) return <LoginButton variant="default" text="Iniciar sesión" />;
 
   return (
     <DropdownMenu>
@@ -50,7 +50,7 @@ const AccountMenu = () => {
                 <span className="truncate text-xs">{user.email}</span>
               </div>
               <Badge variant="secondary" className="capitalize">
-                {user.role}
+                {roleLabel(user.role)}
               </Badge>
             </div>
           </DropdownMenuLabel>
@@ -79,7 +79,7 @@ const AccountMenu = () => {
             onClick={() => signOut.mutate()}
           >
             <LogOutIcon />
-            Log out
+            Cerrar sesión
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

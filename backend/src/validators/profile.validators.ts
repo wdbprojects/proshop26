@@ -2,19 +2,19 @@ import z from "zod";
 import { passwordSchema } from "./auth.validators";
 
 export const updateProfileSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100),
+  name: z.string().trim().min(1, "El nombre es obligatorio").max(100),
 });
 
 export const changePasswordSchema = z
   .object({
-    currentPassword: z.string().min(1, "Current password is required"),
+    currentPassword: z.string().min(1, "La contraseña actual es obligatoria"),
     newPassword: passwordSchema,
   })
   .refine((data) => {
     return (
       data.newPassword !== data.currentPassword,
       {
-        message: "The new password must be different from the current one",
+        message: "La nueva contraseña debe ser distinta de la actual",
         path: ["newPassword"],
       }
     );

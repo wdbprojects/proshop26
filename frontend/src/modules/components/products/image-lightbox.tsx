@@ -53,7 +53,7 @@ const ImageLightbox = ({
       <DialogContent className="h-[90svh] max-w-[calc(100%-1rem)] gap-0 bg-black/95 p-0 text-white sm:max-w-5xl">
         <DialogTitle className="sr-only">{name}</DialogTitle>
         <DialogDescription className="sr-only">
-          Image {index + 1} of {count}
+          Imagen {index + 1} de {count}
         </DialogDescription>
 
         <div
@@ -81,7 +81,7 @@ const ImageLightbox = ({
             <Button
               variant="secondary"
               size="icon-lg"
-              aria-label="Previous image"
+              aria-label="Imagen anterior"
               className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full"
               onClick={() => go(-1)}
             >
@@ -90,7 +90,7 @@ const ImageLightbox = ({
             <Button
               variant="secondary"
               size="icon-lg"
-              aria-label="Next image"
+              aria-label="Imagen siguiente"
               className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full"
               onClick={() => go(1)}
             >

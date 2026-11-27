@@ -25,9 +25,10 @@ const labelOf = (role: UserRole) => {
 };
 
 const ROLE_HELP: Record<UserRole, string> = {
-  customer: "",
-  support: "",
-  admin: "",
+  customer: "Perderá el acceso a las páginas de administración de panel.",
+  support: "Podrá ver y despachar todos los pedidos.",
+  admin:
+    "Tendrá control total: productos, categorías, usuarios y todos los pedidos.",
 };
 
 const UserActions = ({ user }: { user: IAdminUser }) => {
@@ -38,7 +39,7 @@ const UserActions = ({ user }: { user: IAdminUser }) => {
   const [reason, setReason] = useState("");
 
   if (me?.id === user.id) {
-    return <span className="text-muted-foreground text-xs">You</span>;
+    return <span className="text-muted-foreground text-xs">Tú</span>;
   }
 
   return (
@@ -71,7 +72,7 @@ const UserActions = ({ user }: { user: IAdminUser }) => {
           disabled={unban.isPending}
           onClick={() => unban.mutate(user.id)}
         >
-          Unban
+          Reactivar
         </Button>
       ) : (
         <Button
@@ -79,7 +80,7 @@ const UserActions = ({ user }: { user: IAdminUser }) => {
           variant="destructive"
           onClick={() => setBanOpen(true)}
         >
-          Ban
+          Suspender
         </Button>
       )}
       <ConfirmDialog
@@ -87,9 +88,9 @@ const UserActions = ({ user }: { user: IAdminUser }) => {
         onOpenChange={(open) => {
           if (!open) setPendingRole(null);
         }}
-        title={`Change role to ${pendingRole ? labelOf(pendingRole) : ""}`}
+        title={`Cambiar el rol a ${pendingRole ? labelOf(pendingRole) : ""}`}
         description={`${user.name} (${user.email}). ${pendingRole ? ROLE_HELP[pendingRole] : ""}`}
-        confirmLabel="Change role"
+        confirmLabel="Cambiar rol"
         pending={setRole.isPending}
         onConfirm={() => {
           if (!pendingRole) return;
@@ -103,9 +104,9 @@ const UserActions = ({ user }: { user: IAdminUser }) => {
       <ConfirmDialog
         open={banOpen}
         onOpenChange={setBanOpen}
-        title="Ban this user?"
-        description={`${user.name} (${user.email}) will be signed out everywhere and won't be able to log in. Their orders are kept.`}
-        confirmLabel="Ban user"
+        title="¿Suspender a este usuario?"
+        description={`${user.name} (${user.email}) cerrará sesión en todos los dispositivos y no podrá ingresar. Sus pedidos se conservan.`}
+        confirmLabel="Suspender usuario"
         destructive
         pending={ban.isPending}
         onConfirm={() => {
@@ -126,7 +127,7 @@ const UserActions = ({ user }: { user: IAdminUser }) => {
         <Input
           value={reason}
           onChange={(event) => setReason(event.target.value)}
-          placeholder="Reason (optional, only staff see it)"
+          placeholder="Motivo (opcional, solo lo ve el personal)"
         />
       </ConfirmDialog>
     </div>

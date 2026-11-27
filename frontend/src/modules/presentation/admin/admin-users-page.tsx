@@ -19,11 +19,14 @@ import { DataTable } from "@/modules/components/admin/products-table";
 import { userColumns } from "@/modules/components/admin/users.columns";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const ROLE_OPTIONS = [{ value: "all", label: "All roles" }, ...USER_ROLES];
+const ROLE_OPTIONS = [
+  { value: "all", label: "Todos los roles" },
+  ...USER_ROLES,
+];
 const STATUS_OPTIONS = [
-  { value: "all", label: "All statuses" },
-  { value: "active", label: "Active" },
-  { value: "banned", label: "Banned" },
+  { value: "all", label: "Todos los estados" },
+  { value: "active", label: "Activo" },
+  { value: "banned", label: "Suspendido" },
 ];
 
 const AdminUsersPage = () => {
@@ -47,7 +50,7 @@ const AdminUsersPage = () => {
     <div className="space-y-4">
       <h1 className="flex items-center gap-2 text-2xl font-bold">
         <UsersIcon className="text-primary size-7" />
-        <span>Users</span>
+        <span>Usuarios</span>
         {data && (
           <span className="text-muted-foreground text-sm font-normal">
             ({data.pagination.total})
@@ -63,7 +66,7 @@ const AdminUsersPage = () => {
               setSearch(event.target.value);
               setPage(1);
             }}
-            placeholder="Search name or email..."
+            placeholder="Buscar por nombre o correo..."
             className="pl-8"
           />
         </div>

@@ -23,8 +23,8 @@ const saveAddressQuietly = async (address: ShippingAddressValues) => {
 const onCheckoutError = (err: Error) => {
   toast.add({
     type: "error",
-    title: "Checkout failed",
-    description: err.message || "Please try again",
+    title: "No se pudo iniciar el pago",
+    description: err.message || "Inténtelo de nuevo",
   });
 };
 

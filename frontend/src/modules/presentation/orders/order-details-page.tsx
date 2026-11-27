@@ -38,7 +38,7 @@ const OrderDetailsPage = ({ orderId }: { orderId: string }) => {
             <HeadphonesIcon className="text-primary size-5" aria-hidden />
           </div>
           <h2 className="text-foreground text-sm font-semibold tracking-wide uppercase">
-            Customer Support
+            Soporte al cliente
           </h2>
         </div>
 
@@ -52,7 +52,7 @@ const OrderDetailsPage = ({ orderId }: { orderId: string }) => {
               }}
             >
               <LayoutListIcon className="size-4 shrink-0" aria-hidden />
-              <span>Summary</span>
+              <span>Resumen</span>
             </TabsTrigger>
             <TabsTrigger
               value="chat"
@@ -68,7 +68,7 @@ const OrderDetailsPage = ({ orderId }: { orderId: string }) => {
                     className="size-4 shrink-0 text-amber-400 dark:text-amber-800"
                     aria-hidden
                   />
-                  <span>Support Chat</span>
+                  <span>Chat de soporte</span>
                 </>
               ) : (
                 <>
@@ -76,7 +76,7 @@ const OrderDetailsPage = ({ orderId }: { orderId: string }) => {
                     className="text-primary size-3.5 shrink-0"
                     aria-hidden
                   />
-                  <span>Support Chat</span>
+                  <span>Chat de soporte</span>
                 </>
               )}
             </TabsTrigger>

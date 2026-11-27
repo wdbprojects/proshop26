@@ -34,18 +34,18 @@ const CheckoutReturnPage = () => {
             <CheckCircle2Icon className="size-9 text-lime-300/90" aria-hidden />
           </div>
           <h1 className="text-foreground text-2xl font-bold">
-            Thanks for your order
+            Gracias por su compra
           </h1>
           <p className="text-muted-foreground leading-normal">
-            Your order is created after payment is confirmed. Open it from your
-            orders list for{" "}
-            <strong className="text-foreground">support chat</strong> (it
-            appears there as <strong className="text-foreground">paid</strong>).
-            We&apos;ll send video invites in that thread when needed.
+            Su pedido se crea cuando se confirma el pago. Ábralo desde su lista
+            de pedidos para usar el{" "}
+            <strong className="text-foreground">chat de soporte</strong>{" "}
+            (aparecerá como <strong className="text-foreground">pagado</strong>
+            ). Le enviaremos invitaciones de video llamada cuando sea necesario.
           </p>
           {checkoutId ? (
             <p className="text-muted-foreground/50 mt-2 font-mono text-xs">
-              Checkout: {checkoutId}
+              Referencia: {checkoutId}
             </p>
           ) : null}
           <Link
@@ -55,7 +55,7 @@ const CheckoutReturnPage = () => {
               "mt-2",
             )}
           >
-            View Orders
+            Ver pedidos
           </Link>
         </CardContent>
       </Card>

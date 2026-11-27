@@ -13,13 +13,13 @@ import { buttonVariants } from "@/components/ui/button";
 const BENEFITS = [
   {
     icon: BadgePercentIcon,
-    title: `${ONLINE_DISCOUNT_PERCENT}% off line`,
-    text: "Pay online and it applies automatically",
+    title: `${ONLINE_DISCOUNT_PERCENT}% de descuento en línea`,
+    text: "Pague en línea y se aplica directamente",
   },
   {
     icon: TruckIcon,
     title: DELIVERY_TITLE,
-    text: "A courier brings it to your pinned location",
+    text: 'Un "delivery" le llevará el pedido a la ubicación que Ud. marque',
   },
 ];
 
@@ -38,11 +38,13 @@ const HomeHero = () => {
       </div>
       <div className="relative p-5 sm:p-8 lg:w-[60%] lg:py-7 lg:pl-10">
         <p className="text-primary text-xs font-semibold tracking-wider uppercase sm:text-sm">
-          Welcome to {BRAND_NAME}
+          Bienvenido a {BRAND_NAME}
         </p>
         <h1 className="text-foreground mt-0 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Order online,{" "}
-          <span className="text-primary">save {ONLINE_DISCOUNT_PERCENT}%</span>
+          Compre en línea,{" "}
+          <span className="text-primary">
+            ahorre {ONLINE_DISCOUNT_PERCENT}%
+          </span>
         </h1>
 
         <div className="mt-5 grid grid-cols-2 gap-3">
@@ -76,7 +78,7 @@ const HomeHero = () => {
               "flex-1 font-semibold",
             )}
           >
-            <span>Shop all products</span>
+            <span>Ver todos los productos</span>
             <ArrowRightIcon className="size-4" aria-hidden />
           </Link>
           <a
@@ -86,7 +88,7 @@ const HomeHero = () => {
               "flex-1",
             )}
           >
-            Browse categories
+            Ver categorías
           </a>
         </div>
       </div>

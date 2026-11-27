@@ -38,10 +38,10 @@ const SavedAddressPicker = ({
             <div className="flex-1 space-y-1">
               <div className="flex items-center gap-2">
                 <span className="font-medium">
-                  {address.label || "Saved address"}
+                  {address.label || "Dirección guardada"}
                 </span>
                 {address.isDefault && (
-                  <Badge variant="secondary">Default</Badge>
+                  <Badge variant="secondary">Predeterminada</Badge>
                 )}
               </div>
               <AddressSummary address={address} />
@@ -54,7 +54,7 @@ const SavedAddressPicker = ({
         onClick={() => onSelect("new")}
       >
         <RadioGroupItem value="new" className="mt-1" />
-        <span className="font-medium">Use a different address</span>
+        <span className="font-medium">Usar otra dirección</span>
       </div>
     </RadioGroup>
   );

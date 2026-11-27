@@ -8,10 +8,9 @@ import { useCheckoutMethods } from "@/hooks/use-checkout-method";
 import { useCheckout, useQrCheckout } from "@/hooks/use-checkout";
 import { PaymentMethod } from "@/config/type-schemas";
 
-import Link from "next/link";
 import { routes } from "@/config/routes";
 import ErrorCard from "@/components/shared/error-card";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/utils";
 import EmptyCart from "@/modules/components/cart/empty-cart";
 import SavedAddressPicker from "@/modules/components/checkout/saved-address-picker";
@@ -26,6 +25,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import QrPayment from "@/modules/components/checkout/qr-payment";
 import PaymentMethodPicker from "@/modules/components/checkout/payment-method-picker";
+import PageSpinner from "@/components/shared/page-spinner";
 
 const CheckoutPage = () => {
   const router = useRouter();
@@ -52,11 +52,7 @@ const CheckoutPage = () => {
   }
 
   if (isLoading || loadingAddresses || loadingMethods) {
-    return (
-      <div className="flex h-full w-full items-center justify-center py-24">
-        <Spinner className="text-primary size-12" />
-      </div>
-    );
+    return <PageSpinner />;
   }
 
   if (isError) {
@@ -124,13 +120,13 @@ const CheckoutPage = () => {
     <div className="space-y-8 p-4">
       <h1 className="text-foreground flex items-center gap-2 text-3xl font-semibold">
         <TruckIcon className="text-primary size-8" />
-        <span>Checkout</span>
+        <span>Finalizar compra</span>
       </h1>
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Where should we deliver?</CardTitle>
+              <CardTitle>¿Dónde debemos entregar su pedido?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               {saved.length > 0 && (
@@ -155,7 +151,7 @@ const CheckoutPage = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>Payment method</CardTitle>
+              <CardTitle>Método de pago</CardTitle>
             </CardHeader>
             <CardContent>
               {method && methods ? (
@@ -166,7 +162,8 @@ const CheckoutPage = () => {
                 />
               ) : (
                 <p className="text-muted-foreground text-sm">
-                  Payments are temporarily unavailable. Please try again later.
+                  Los pagos no están disponibles por el momento. Inténtelo más
+                  tarde.
                 </p>
               )}
             </CardContent>
@@ -175,7 +172,7 @@ const CheckoutPage = () => {
 
         <Card className="h-fit">
           <CardHeader>
-            <CardTitle>Order summary</CardTitle>
+            <CardTitle>Resumen del pedido</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <ul className="space-y-2">
@@ -216,19 +213,19 @@ const CheckoutPage = () => {
                   <Spinner />
                   <span>
                     {method === "qr"
-                      ? "Generating QR..."
-                      : "Opening secure payment..."}
+                      ? "Generando QR..."
+                      : "Abriendo pago seguro..."}
                   </span>
                 </>
               ) : method === "qr" ? (
                 <>
                   <QrCodeIcon className="size-4" />
-                  <span>Generate QR pay</span>
+                  <span>Generar QR para pagar</span>
                 </>
               ) : (
                 <>
                   <LockIcon className="size-4" />
-                  <span>Continue to card payment</span>
+                  <span>Continúe al pago con tarjeta</span>
                 </>
               )}
             </Button>

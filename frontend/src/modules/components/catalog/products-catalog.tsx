@@ -61,20 +61,20 @@ const ProductsCatalog = ({
       <div className="mb-6 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-foreground text-2xl font-bold uppercase md:text-3xl">
-            {q ? "Search results" : "All Products"}
+            {q ? "Resultados de búsqueda" : "Todos los productos"}
           </h1>
           <p className="text-muted-foreground mt-1 flex items-center gap-2 text-sm">
             {q && (
               <>
                 <span>for &quot;{q}&quot;</span>
                 <Button variant="link" size="xs" onClick={clearSearch}>
-                  Clear search
+                  Limpiar búsqueda
                 </Button>
               </>
             )}
             {!loadingProducts && (
               <span>
-                {total} {total === 1 ? "product" : "products"}
+                {total} {total === 1 ? "producto" : "productos"}
               </span>
             )}
           </p>

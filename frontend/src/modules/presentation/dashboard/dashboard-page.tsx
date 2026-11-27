@@ -2,7 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { getNavForRole } from "@/config/data";
+import { getNavForRole, roleLabel } from "@/config/data";
 import { routes } from "@/config/routes";
 import { UserRole } from "@/config/type-schemas";
 import { useUser } from "@/hooks/use-session";
@@ -24,12 +24,13 @@ const DashboardPage = () => {
     <div className="space-y-6">
       <div className="space-y-1">
         <h1 className="text-2xl font-bold">
-          Welcome back{user?.name ? `, ${user.name}` : ""}
+          Bienvenido de nuevo {user?.name ? `, ${user.name}` : ""}
         </h1>
         <p className="text-muted-foreground flex items-center gap-2 text-sm">
-          <span>Signed in as</span>
-          <Badge variant="secondary" className="capitalize">
-            {role}
+          <span>Sesión iniciada como</span>
+          {"  "}
+          <Badge variant="secondary" className="">
+            {roleLabel(role)}
           </Badge>
         </p>
       </div>

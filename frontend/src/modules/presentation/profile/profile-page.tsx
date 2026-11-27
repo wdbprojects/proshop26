@@ -25,7 +25,7 @@ const ProfilePage = () => {
 
   return (
     <div className="max-w-2xl space-y-6">
-      <h1 className="text-2xl font-bold">My profile</h1>
+      <h1 className="text-2xl font-bold">Mi perfil</h1>
       <ProfileForm profile={data.profile} />
       <PasswordForm hasPassword={data.providers.includes("credential")} />
       <ConnectedAccounts profile={data.profile} providers={data.providers} />

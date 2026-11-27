@@ -17,7 +17,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { accountLinks } from "@/config/data";
+import { accountLinks, roleLabel } from "@/config/data";
 import { routes } from "@/config/routes";
 import { useUser } from "@/hooks/use-session";
 import { useSignOut } from "@/hooks/use-sign-out";
@@ -86,7 +86,7 @@ const NavUser = () => {
                     <span className="truncate text-xs">{user.email}</span>
                   </div>
                   <Badge variant="secondary" className="capitalize">
-                    {user.role}
+                    {roleLabel(user.role)}
                   </Badge>
                 </div>
               </DropdownMenuLabel>
@@ -110,14 +110,14 @@ const NavUser = () => {
                 render={<Link href={routes.catalog} />}
               >
                 <ShoppingBagIcon />
-                Products
+                Catálogo
               </DropdownMenuItem>
               <DropdownMenuItem
                 className="cursor-pointer"
                 render={<Link href={routes.home} />}
               >
                 <StoreIcon />
-                Home
+                Inicio
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />

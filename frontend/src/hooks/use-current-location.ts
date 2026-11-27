@@ -10,7 +10,7 @@ export const useCurrentLocation = () => {
 
   const request = (onSuccess: (coords: Coords) => void) => {
     if (!("geolocation" in navigator)) {
-      setError("Your browser doesn't support location.");
+      setError("Su navegador no admite geolocalización.");
       return;
     }
     setLoading(true);
@@ -28,8 +28,8 @@ export const useCurrentLocation = () => {
         setLoading(false);
         setError(
           err.code === err.PERMISSION_DENIED
-            ? "Location permission was denied. Allow it in your browser settings, or describe how to find you below."
-            : "Couldn't get your location. Try again, or describe how to find you below.",
+            ? "Se denegó el permiso de ubicación. Permítalo en la configuración de su navegador, o describa abajo cómo encontrarle."
+            : "No se pudo obtener su ubicación. Inténtelo de nuevo, o describa abajo cómo encontrarle.",
         );
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },

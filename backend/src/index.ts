@@ -78,7 +78,10 @@ const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   skip: (req) => req.method === "GET",
-  message: { success: false, message: "Too many attempts. Try again later." },
+  message: {
+    success: false,
+    message: "Demasiados intentos. Inténtelo más tarde.",
+  },
 });
 app.use("/api/auth", authLimiter);
 app.use("/api/profile/change-password", authLimiter);

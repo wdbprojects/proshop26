@@ -14,7 +14,11 @@ const CartLink = () => {
   return (
     <Link
       href={routes.cart}
-      aria-label={total > 0 ? `Cart, ${total} items` : "Cart"}
+      aria-label={
+        total > 0
+          ? `Carrito, ${total} ${total === 1 ? "artículo" : "artículos"}`
+          : "Carrito"
+      }
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon-lg" }),
         "relative",

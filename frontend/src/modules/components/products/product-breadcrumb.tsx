@@ -13,11 +13,11 @@ const ProductBreadcrumb = ({ productName }: { productName: string }) => {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href={routes.home}>Home</BreadcrumbLink>
+          <BreadcrumbLink href={routes.home}>Inicio</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbLink href={routes.catalog}>Catalog</BreadcrumbLink>
+          <BreadcrumbLink href={routes.catalog}>Catálogo</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

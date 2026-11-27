@@ -5,18 +5,19 @@ import { IAdminUser } from "@/config/type-schemas";
 import { formatOrderWhen } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import UserActions from "@/modules/components/admin/user-actions";
+import { roleLabel } from "@/config/data";
 
 export const userColumns: ColumnDef<IAdminUser>[] = [
   {
     id: "user",
-    header: "User",
+    header: "Usuario",
     cell: ({ row }) => (
       <div>
         <div className="flex items-center gap-2 font-medium">
           <span>{row.original.name}</span>
           {!row.original.emailVerified && (
             <Badge variant="outline" className="text-[10px]">
-              Unverified
+              Sin verificar
             </Badge>
           )}
         </div>
@@ -28,35 +29,35 @@ export const userColumns: ColumnDef<IAdminUser>[] = [
   },
   {
     accessorKey: "role",
-    header: "Role",
+    header: "Rol",
     cell: ({ row }) => {
       return (
         <Badge
           variant={row.original.role === "admin" ? "default" : "secondary"}
           className="capitalize"
         >
-          {row.original.role}
+          {roleLabel(row.original.role)}
         </Badge>
       );
     },
   },
   {
     id: "status",
-    header: "Status",
+    header: "Estado",
     cell: ({ row }) => {
       return row.original.banned ? (
         <Badge variant="destructive" title={row.original.banReason ?? ""}>
-          Banned
+          Suspendido
         </Badge>
       ) : (
-        <span className="text-muted-foreground text-xs">Active</span>
+        <span className="text-muted-foreground text-xs">Activo</span>
       );
     },
   },
-  { accessorKey: "orderCount", header: "Orders" },
+  { accessorKey: "orderCount", header: "Pedidos" },
   {
     accessorKey: "createdAt",
-    header: "Joined",
+    header: "Registro",
     cell: ({ row }) => {
       return (
         <span className="text-muted-foreground text-xs">

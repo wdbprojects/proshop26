@@ -29,10 +29,10 @@ const WishlistButton = ({
     if (!isAuthenticated) {
       toast.add({
         type: "info",
-        title: "Log in to save products",
-        description: "Your wishlist is kept in your account",
+        title: "Inicie sesión para guardar productos",
+        description: "Sus favoritos se guardan en su cuenta",
         actionProps: {
-          children: "Log in",
+          children: "Iniciar sesión",
           onClick() {
             router.push(routes.login);
           },
@@ -42,7 +42,7 @@ const WishlistButton = ({
     }
     toggle.mutate({ productId: productId, save: !saved });
   };
-  const label = saved ? "Remove from wishlist" : "Add to wishlist";
+  const label = saved ? "Quitar de favoritos" : "Agregar a favoritos";
 
   if (variant === "full") {
     return (
@@ -56,7 +56,7 @@ const WishlistButton = ({
         <HeartIcon
           className={cn("size-4", saved && "fill-red-600 text-red-600")}
         />
-        <span>{saved ? "Saved to wishlist" : "Save to wishlist"}</span>
+        <span>{saved ? "Guardado en favoritos" : "Guardar en favoritos"}</span>
       </Button>
     );
   }

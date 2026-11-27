@@ -72,7 +72,7 @@ export const deleteProductImageUpload = async (
   try {
     const imageKitFileId = req.params.fileId;
     if (typeof imageKitFileId !== "string" || !imageKitFileId) {
-      throw new ApiError(400, "Missing ImageKit file id");
+      throw new ApiError(400, "Falta el identificador de la imagen");
     }
     await deleteImageKitAsset(ENV, imageKitFileId);
     res.json({ success: true });
@@ -184,10 +184,10 @@ export const createAdminProduct = async (
     res.status(201).json({ product: productWithRelations });
   } catch (err) {
     if (isUniqueViolation(err)) {
-      return next(new ApiError(409, "A product with this slug already exists"));
+      return next(new ApiError(409, "Un producto con ese slug ya existe"));
     }
     if (isForeignKeyViolation(err)) {
-      return next(new ApiError(400, "Invalid category"));
+      return next(new ApiError(400, "Categoría no válida"));
     }
     next(err);
   }
@@ -206,7 +206,7 @@ export const updateAdminProduct = async (
     const data = buildProductUpdateSet(scalarFields);
 
     if (Object.keys(data).length === 0 && images === undefined) {
-      throw new ApiError(400, "No fields to update");
+      throw new ApiError(400, "No hay campos para actualizar");
     }
 
     let removedImageKitFileIds: string[] = [];
@@ -220,7 +220,7 @@ export const updateAdminProduct = async (
           .returning({ id: products.id });
 
         if (!row) {
-          throw new ApiError(404, "Product not found");
+          throw new ApiError(404, "Producto no encontrado");
         }
       } else {
         const [existing] = await tx
@@ -229,7 +229,7 @@ export const updateAdminProduct = async (
           .where(eq(products.id, id))
           .limit(1);
         if (!existing) {
-          throw new ApiError(404, "Product not found");
+          throw new ApiError(404, "Producto no encontrado");
         }
       }
 
@@ -313,7 +313,7 @@ export const updateAdminProduct = async (
     });
 
     res.status(200).json({
-      message: "Product updated successfully",
+      message: "Producto actualizado",
       product: updated,
     });
 
@@ -329,20 +329,23 @@ export const updateAdminProduct = async (
       return next(
         new ApiError(
           503,
-          "This product is being modified by another request. Please try again in a moment",
+          "Otro proceso está modificando este producto. Inténtelo de nuevo en un momento.",
         ),
       );
     }
     if (isUniqueViolation(err, "product_images_one_primary_idx")) {
       return next(
-        new ApiError(409, "Could not update product images. Please try again"),
+        new ApiError(
+          409,
+          "No se pudieron actualizar las imágenes del producto. Inténtelo de nuevo.",
+        ),
       );
     }
     if (isUniqueViolation(err)) {
-      return next(new ApiError(409, "A product with this slug already exists"));
+      return next(new ApiError(409, "Un producto con ese slug ya existe."));
     }
     if (isForeignKeyViolation(err)) {
-      return next(new ApiError(400, "Invalid category"));
+      return next(new ApiError(400, "Categoría no válida"));
     }
     next(err);
   }
@@ -363,7 +366,7 @@ export const deleteAdminProduct = async (
       .where(eq(products.id, id))
       .limit(1);
     if (!existing) {
-      throw new ApiError(404, "Product not found");
+      throw new ApiError(404, "Producto no encontrado");
     }
 
     const [{ orderCount }] = await db
@@ -373,7 +376,7 @@ export const deleteAdminProduct = async (
     if (Number(orderCount) > 0) {
       throw new ApiError(
         409,
-        "This product is on one or more orders and cannot be deleted. Deactivate it instead",
+        "Este producto está en uno o más pedidos y no puede se puede eliminar. Desactívelo en su lugar.",
       );
     }
 
@@ -398,7 +401,7 @@ export const deleteAdminProduct = async (
 
     res.status(200).json({
       success: true,
-      message: "Product deleted successfully",
+      message: "Producto eliminado",
     });
   } catch (err) {
     next(err);
@@ -421,7 +424,7 @@ export const getProductById = async (
       },
     });
     if (!row) {
-      throw new ApiError(404, "Product not found");
+      throw new ApiError(404, "Producto no encontrado");
     }
     res.json({ product: row });
   } catch (err) {

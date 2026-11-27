@@ -41,7 +41,7 @@ export const useCategoryActions = () => {
     toast.add({
       type: "error",
       title: "Error",
-      description: err.message || "Something went wrong",
+      description: err.message || "Algo salió mal",
     });
   };
 
@@ -54,7 +54,7 @@ export const useCategoryActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "Category created" });
+      toast.add({ type: "success", title: "Categoría creada" });
     },
     onError,
   });
@@ -74,7 +74,7 @@ export const useCategoryActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "Category updated" });
+      toast.add({ type: "success", title: "Categoría actualizada" });
     },
     onError,
   });
@@ -85,7 +85,7 @@ export const useCategoryActions = () => {
     },
     onSuccess: () => {
       refresh();
-      toast.add({ type: "success", title: "Category deleted" });
+      toast.add({ type: "success", title: "Categoría eliminada" });
     },
     onError,
   });

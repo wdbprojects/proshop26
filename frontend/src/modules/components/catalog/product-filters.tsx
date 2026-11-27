@@ -51,10 +51,10 @@ const ProductFilters = ({
   return (
     <aside className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Filters</h2>
+        <h2 className="text-lg font-semibold">Filtros</h2>
         {hasActiveFilters && (
           <Button variant="link" size="sm" onClick={clearFilters}>
-            Clear all
+            Limpiar todo
           </Button>
         )}
       </div>
@@ -71,7 +71,7 @@ const ProductFilters = ({
 
       {brands.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-sm font-semibold">Brand</h3>
+          <h3 className="text-sm font-semibold">Marca</h3>
           <ul className="space-y-2">
             {brands.map(({ brand, count }) => {
               const name = brand as string;

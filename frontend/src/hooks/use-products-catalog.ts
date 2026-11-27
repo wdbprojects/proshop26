@@ -24,11 +24,11 @@ type ProductsResponse = {
 };
 
 export const SORT_OPTIONS = [
-  { value: "relevance", label: "Most relevant" },
-  { value: "newest", label: "Newest" },
-  { value: "price_asc", label: "Price: low to high" },
-  { value: "price_desc", label: "Price: high to low" },
-  { value: "rating", label: "Top rated" },
+  { value: "relevance", label: "Más relevantes" },
+  { value: "newest", label: "Más recientes" },
+  { value: "price_asc", label: "Precio: de menor a mayor" },
+  { value: "price_desc", label: "Precio: de mayor a menor" },
+  { value: "rating", label: "Mejor calificados" },
 ] as const;
 
 export type SortValue = (typeof SORT_OPTIONS)[number]["value"];

@@ -58,12 +58,12 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
 
         {discounted && !outOfStock && (
           <span className="absolute top-2 left-2 rounded-md bg-red-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
-            -{ONLINE_DISCOUNT_PERCENT}% online
+            -{ONLINE_DISCOUNT_PERCENT}% en línea
           </span>
         )}
         {outOfStock && (
           <span className="bg-background/90 absolute inset-x-0 top-1/2 -translate-y-1 py-1 text-center text-sm font-semibold">
-            Sold out
+            Agotado
           </span>
         )}
         <WishlistButton
@@ -90,7 +90,9 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
             </span>
           </div>
         ) : (
-          <span className="text-muted-foreground text-xs">No ratings yet</span>
+          <span className="text-muted-foreground text-xs">
+            Sin calificaciones
+          </span>
         )}
 
         <PriceBlock
@@ -105,7 +107,7 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
 
         {lowStock && (
           <p className="text-xs font-medium text-orange-600 dark:text-orange-400">
-            Only {product.stock} left
+            Quedan solo {product.stock}
           </p>
         )}
 
@@ -121,12 +123,12 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
             {outOfStock ? (
               <>
                 <Spinner className="size-3" />
-                <span>Adding...</span>
+                <span>Agregando...</span>
               </>
             ) : (
               <>
                 <PlusIcon className="size-3.5" />
-                <span>Add to cart</span>
+                <span>Agregar al carrito</span>
               </>
             )}
           </Button>
