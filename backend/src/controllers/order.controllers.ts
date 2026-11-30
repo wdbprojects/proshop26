@@ -52,7 +52,11 @@ export const getAllOrders = async (
 
     const rows = isStaff(user?.role as UserRole)
       ? await db.select().from(orders).orderBy(desc(orders.createdAt))
-      : await db.select().from(orders).where(eq(orders.userId, user.id));
+      : await db
+          .select()
+          .from(orders)
+          .where(eq(orders.userId, user.id))
+          .orderBy(desc(orders.createdAt), desc(orders.id));
 
     const orderIds = rows.map((order) => {
       return order.id;
