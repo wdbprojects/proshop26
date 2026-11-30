@@ -35,6 +35,7 @@ export const products = pgTable(
     numReviews: integer("num_reviews").notNull().default(0),
     isFeatured: boolean("is_featured").notNull().default(false),
     active: boolean("active").notNull().default(true),
+    onlineDiscountPercent: integer("online_discount_percent"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),

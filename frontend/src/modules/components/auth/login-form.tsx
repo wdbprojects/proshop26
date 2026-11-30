@@ -29,6 +29,7 @@ import { toast } from "@/components/ui/toast";
 import { API_BASE, apiFetch } from "@/lib/api";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import GoogleButton from "@/modules/components/auth/google-button";
+import PasswordInput from "@/components/ui/password-input";
 
 /* Login Mutation Function */
 const loginUser = async (data: LoginSchemaType) => {
@@ -158,9 +159,8 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
                   return (
                     <Field className="gap-2">
                       <FieldLabel htmlFor="password">Contraseña</FieldLabel>
-                      <Input
+                      <PasswordInput
                         id="password"
-                        type="password"
                         placeholder="Su contraseña"
                         autoComplete="off"
                         aria-invalid={fieldState.invalid}

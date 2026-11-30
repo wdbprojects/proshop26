@@ -1,22 +1,24 @@
 import { ONLINE_DISCOUNT_PERCENT } from "@/config/store";
 import { onlinePriceCents } from "@/lib/pricing";
 import { cn, formatPrice } from "@/lib/utils";
-import React from "react";
 
 const PriceBlock = ({
   listCents,
   currency,
+  discountPercent,
   large = false,
   note = false,
   className,
 }: {
   listCents: number;
   currency: string;
+  discountPercent?: number | null;
   large?: boolean;
   note?: boolean;
   className?: string;
 }) => {
-  const online = onlinePriceCents(listCents);
+  const online = onlinePriceCents(listCents, discountPercent);
+  const percent = discountPercent ?? ONLINE_DISCOUNT_PERCENT;
   const discounted = online < listCents;
 
   return (
@@ -45,8 +47,7 @@ const PriceBlock = ({
       {discounted && note && (
         <p className="mt-1 text-sm font-bold text-green-700 dark:text-green-400">
           Pague en linea y ahorre {formatPrice(listCents - online, currency)} (
-          {ONLINE_DISCOUNT_PERCENT}
-          %).{" "}
+          {percent}%).
           <span className="font-normal">
             Precio del producto con pago contra entrega:{" "}
             {formatPrice(listCents, currency)}

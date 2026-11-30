@@ -1,6 +1,7 @@
 import z from "zod";
 import { ChannelData } from "stream-chat";
 import { formatNumberWithDecimal } from "../lib/utils";
+import { richTextLength } from "@/lib/rich-text";
 
 export const currency = z
   .string()
@@ -58,21 +59,17 @@ export const productCreateSchema = z.object({
   description: z
     .string()
     .min(10, { message: "La descripción debe tener al menos 10 caracteres" }),
-  longDescription: z
-    .string()
-    .min(10, {
-      message: "La descripción completa debe tener al menos 10 caracteres",
-    }),
-  stock: z.coerce
-    .number()
-    .int()
-    .nonnegative({
-      message: "Las existencias deben ser 0 ó un número entero positivo",
-    }),
+  longDescription: z.string().refine((value) => richTextLength(value) >= 10, {
+    message: "La descripción completa debe tener al menos 10 caracteres",
+  }),
+  stock: z.coerce.number().int().nonnegative({
+    message: "Las existencias deben ser 0 ó un número entero positivo",
+  }),
   isFeatured: z.boolean(),
   priceCents: z.number().int().positive(),
   currency: z.string().min(1).default("bob"),
   active: z.boolean(),
+  onlineDiscountPercent: z.number().int().min(0).max(80).nullable(),
   images: z
     .array(newProductImageSchema)
     .min(1, { message: "Se require al menos una imagen" }),

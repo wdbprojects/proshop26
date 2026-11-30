@@ -60,3 +60,7 @@ export const initials = (name?: string | null) => {
 export const plural = (count: number, one: string, many: string) => {
   return `${count} ${count === 1 ? one : many}`;
 };
+
+export const shorten = (text: string, max: number) => {
+  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}...` : text;
+};

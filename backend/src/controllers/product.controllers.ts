@@ -324,6 +324,7 @@ export const suggestProducts = async (
         description: products.description,
         priceCents: products.priceCents,
         currency: products.currency,
+        onlineDiscountPercent: products.onlineDiscountPercent,
         thumbnail: sql<string | null>`(
         select pi.url from product_images pi
         where pi.product_id = "products"."id"
@@ -357,6 +358,7 @@ export const suggestProducts = async (
         thumbnail: row.thumbnail,
         priceCents: row.priceCents,
         currency: row.currency,
+        onlineDiscountPercent: row.onlineDiscountPercent,
       };
     });
 

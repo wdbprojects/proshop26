@@ -60,6 +60,7 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
           <PriceBlock
             listCents={product.priceCents}
             currency={product.currency}
+            discountPercent={product.onlineDiscountPercent}
             large
             note
           />
@@ -86,6 +87,7 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
           <PriceBlock
             listCents={product.priceCents}
             currency={product.currency}
+            discountPercent={product.onlineDiscountPercent}
             large
             className="mt-3"
           />

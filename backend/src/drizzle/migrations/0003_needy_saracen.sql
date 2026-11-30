@@ -1,0 +1,1 @@
+ALTER TABLE "products" ADD COLUMN "online_discount_percent" integer;

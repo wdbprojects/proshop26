@@ -44,7 +44,8 @@ const ShippingAddressCard = ({
               latitude={order.shipLatitude}
               longitude={order.shipLongitude}
               readOnly
-              className="mt-3 h-56"
+              shape="wide"
+              className="mt-3"
             />
             <a
               href={mapsUrl}

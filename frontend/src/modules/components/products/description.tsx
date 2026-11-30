@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/collapsible";
 
 import { ChevronsUpDown } from "lucide-react";
+import RichText from "@/components/shared/rich-text";
 
 const LongDescription = ({ longDescription }: { longDescription: string }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,7 +30,10 @@ const LongDescription = ({ longDescription }: { longDescription: string }) => {
           </CollapsibleTrigger>
         </div>
         <CollapsibleContent className="px-2 pb-2">
-          <p className="text-muted-foreground text-sm">{longDescription}</p>
+          <RichText
+            html={longDescription}
+            className="text-muted-foreground text-sm"
+          />
         </CollapsibleContent>
       </Collapsible>
     </div>

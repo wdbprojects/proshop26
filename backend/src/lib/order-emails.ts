@@ -11,7 +11,7 @@ import { sendEmail } from "./email";
 const ENV = getEnv();
 
 const orderUrl = (orderId: string) => {
-  return `${ENV.FRONTEND_URL.replace(/\/+$/, "")}/dasboard/orders/${orderId}`;
+  return `${ENV.FRONTEND_URL.replace(/\/+$/, "")}/dashboard/orders/${orderId}`;
 };
 
 const loadOrder = async (orderId: string) => {

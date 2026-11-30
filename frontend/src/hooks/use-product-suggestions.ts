@@ -12,6 +12,7 @@ export type ProductSuggestion = {
   thumbnail: string | null;
   priceCents: number;
   currency: string;
+  onlineDiscountPercent: number | null;
 };
 
 export const useProductSuggestions = (query: string) => {

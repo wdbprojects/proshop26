@@ -37,6 +37,7 @@ export type Product = {
   images: ProductImage[];
   ratings: string;
   numReviews: number;
+  onlineDiscountPercent: number | null;
 };
 
 export type Pagination = {

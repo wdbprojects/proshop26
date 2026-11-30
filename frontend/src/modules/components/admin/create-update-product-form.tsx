@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { FileRejection, useDropzone } from "react-dropzone";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useAdminProduct } from "@/hooks/use-admin-product";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { routes } from "@/config/routes";
@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";
 import { apiFetch } from "@/lib/api";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import Link from "next/link";
 import {
   ImageKitAuthenticatorType,
@@ -18,6 +18,7 @@ import {
   ProductType,
 } from "@/config/type-schemas";
 import z from "zod";
+import RichTextEditor from "@/modules/components/admin/rich-text-editor";
 
 /* IMAGEKIT */
 import {
@@ -53,6 +54,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Spinner } from "@/components/ui/spinner";
 import { ONLINE_DISCOUNT_PERCENT } from "@/config/store";
+import { onlinePriceCents } from "@/lib/pricing";
 
 const MAX_IMAGES = 6;
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; //5MB
@@ -62,11 +64,18 @@ const productFormSchema = productCreateSchema
   .omit({
     priceCents: true,
     images: true,
+    onlineDiscountPercent: true,
   })
   .extend({
     priceDollars: z.coerce
       .number({ message: "Ingrese un precio" })
       .positive({ message: "El precio debe ser mayor a 0" }),
+    discountPercent: z.string().refine((value) => {
+      return (
+        value === "" || (/^\d{1,2}$/.test(value) && Number(value) <= 80),
+        { message: "Ingrese un entero de 0 a 80, o déjelo vacío" }
+      );
+    }),
   });
 type ProductFormValues = z.input<typeof productFormSchema>;
 
@@ -145,6 +154,10 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
           priceDollars: product.priceCents / 100,
           currency: product.currency,
           active: product.active,
+          discountPercent:
+            product.onlineDiscountPercent === null
+              ? ""
+              : String(product.onlineDiscountPercent),
         }
       : {
           name: "",
@@ -158,6 +171,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
           priceDollars: undefined,
           currency: "bob",
           active: true,
+          discountPercent: "",
         },
   });
 
@@ -169,6 +183,16 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
     setValue,
     formState: { isValid, isDirty },
   } = form;
+
+  const [priceWatch, discountWatch] = useWatch({
+    control,
+    name: ["priceDollars", "discountPercent"],
+  });
+  const previewList = Math.round(Number(priceWatch ?? 0) * 100);
+  const previewCents = onlinePriceCents(
+    previewList,
+    !discountWatch ? null : Number(discountWatch),
+  );
 
   useEffect(() => {
     if (!product) return;
@@ -184,6 +208,10 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
       priceDollars: product.priceCents / 100,
       currency: product.currency,
       active: product.active,
+      discountPercent:
+        product.onlineDiscountPercent === null
+          ? ""
+          : String(product.onlineDiscountPercent),
     });
     setImages(
       product.images.map((img) => {
@@ -368,11 +396,13 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
       toast.add({ type: "error", title: "Espere a que terminen las cargas" });
       return;
     }
-    const { priceDollars, ...rest } = data;
+    const { priceDollars, discountPercent, ...rest } = data;
 
     const body = {
       ...rest,
       priceCents: Math.round((priceDollars as number) * 100),
+      onlineDiscountPercent:
+        discountPercent === "" ? null : Number(discountPercent),
       images: readyImages.map(({ id, url, imageKitFileId, alt }) => {
         return {
           ...(id ? { id } : {}),
@@ -619,15 +649,15 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                         <span className="text-destructive">*</span>
                       </FieldLabel>
                       <FieldDescription>
-                        Obligatoria. Se muestra en la página del producto
-                        (mínimo 10 caracteres).
+                        Obligatoria. Admite negrilla, cursiva, y listas (mínimo
+                        10 caracteres).
                       </FieldDescription>
-                      <Textarea
-                        {...field}
+                      <RichTextEditor
                         id="long-description-product-admin"
-                        placeholder="Se muestra en la página del producto"
-                        autoComplete="off"
-                        rows={5}
+                        value={field.value ?? ""}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        invalid={fieldState.invalid}
                       />
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
@@ -638,7 +668,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
               />
 
               {/* PRICE & CURRENCY */}
-              <FieldGroup className="mt-0 flex flex-row gap-0 space-y-4">
+              <FieldGroup className="mt-0 mb-0 flex flex-row gap-0 space-y-4">
                 <Field className="flex-2">
                   <Controller
                     name="priceDollars"
@@ -761,6 +791,48 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                   />
                 </Field>
               </FieldGroup>
+              <Field className="mb-4">
+                <Controller
+                  name="discountPercent"
+                  control={control}
+                  render={({ field, fieldState }) => {
+                    return (
+                      <Field
+                        data-invalid={fieldState.invalid}
+                        className="gap-1"
+                      >
+                        <FieldLabel
+                          htmlFor="discount-product-admin"
+                          className="text-foreground"
+                        >
+                          Descuento en línea (%)
+                        </FieldLabel>
+                        <Input
+                          {...field}
+                          id="discount-product-admin"
+                          type="number"
+                          min="0"
+                          max="80"
+                          step="1"
+                          inputMode="numeric"
+                          aria-invalid={fieldState.invalid}
+                          placeholder={`${ONLINE_DISCOUNT_PERCENT}% (el de la tienda)`}
+                        />
+                        <FieldDescription>
+                          Vacío usa el descuento de la tienda (
+                          {ONLINE_DISCOUNT_PERCENT}%). Escriba 0 para que este
+                          producto no tenga descuento.{" "}
+                          {previewList > 0 &&
+                            ` Precio en línea: ${formatPrice(previewCents, "bob")}.`}
+                        </FieldDescription>
+                        {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                        )}
+                      </Field>
+                    );
+                  }}
+                />
+              </Field>
             </FieldGroup>
 
             {/* IMAGES */}

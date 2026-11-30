@@ -1,8 +1,19 @@
 import z from "zod";
 import { getEnv } from "../config/env";
 import { STORE_CURRENCY } from "../config/store";
+import { richTextLength, sanitizeRichText } from "../lib/rich-text";
 
 const ENV = getEnv();
+
+const richText = z
+  .string()
+  .transform(sanitizeRichText)
+  .refine((value) => {
+    return (
+      richTextLength(value) >= 10,
+      { message: "La descripción completa debe tener al menos 10 caracteres. " }
+    );
+  });
 
 /* Only accept image URLs actually hosted on this project's ImageKit endpoint - otherwise nothing stops a client pointing a product at an arbitrary (or malicious) URL. */
 const imageKitUrl = z
@@ -48,9 +59,7 @@ export const productCreateSchema = z.object({
     .min(10, { message: "La descripción debe tener al menos 10 caracteres" })
     .optional()
     .default(""),
-  longDescription: z.string().trim().min(10, {
-    message: "La descripción completa debe tener al menos 10 caracteres",
-  }),
+  longDescription: richText,
   stock: z.coerce
     .number()
     .int()
@@ -62,6 +71,13 @@ export const productCreateSchema = z.object({
   currency: z.literal(STORE_CURRENCY).default(STORE_CURRENCY),
   isFeatured: z.boolean().default(false),
   active: z.boolean().default(true),
+  onlineDiscountPercent: z
+    .number()
+    .int()
+    .min(0)
+    .max(80)
+    .nullable()
+    .default(null),
   images: z
     .array(newProductImageSchema)
     .min(1, { message: "Se require al menos una imagen" }),
@@ -81,6 +97,7 @@ export const productUpdateSchema = z.object({
   currency: z.literal(STORE_CURRENCY).optional(),
   isFeatured: z.boolean().optional(),
   active: z.boolean().optional(),
+  onlineDiscountPercent: z.number().int().min(0).max(80).nullable().optional(),
   images: z.array(existingProductImageSchema).min(1).optional(),
 });
 export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;

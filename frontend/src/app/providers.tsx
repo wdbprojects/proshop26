@@ -16,7 +16,6 @@ const Providers = ({ children }: LayoutPropsMain) => {
       <div>
         <NextTopLoader showSpinner={false} color="#FF6A00" />
         <TanstackProvider>{children}</TanstackProvider>
-
         <Toaster />
       </div>
     </ThemeProvider>

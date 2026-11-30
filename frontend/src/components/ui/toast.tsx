@@ -167,7 +167,9 @@ function ToastIcon({ type }: { type: string | undefined }) {
   return (
     <span
       data-slot="toast-icon"
-      className="shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+      className={cn(
+        "shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+      )}
     >
       {icon}
     </span>
@@ -176,34 +178,54 @@ function ToastIcon({ type }: { type: string | undefined }) {
 
 const TYPE_STYLES: Record<string, string> = {
   success:
-    "border-green-200, bg-green-50 text-green-900 dark:border-green-900 dark:bg-green-950 dark:text-green-100",
+    "border-green-300/700 bg-green-50/90 text-green-700 backdrop-blur-md dark:bg-green-950/90 dark:border-green-800/70 dark:text-green-300",
   error:
-    "border-red-200, bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100",
+    "border-red-300/70 bg-red-50/90 text-red-700 backdrop-blur-md dark-border-red-800/70 dark:bg-red-950/90 dark:text-red-300",
   warning:
-    "border-yellow-200, bg-yellow-50 text-yellow-900 dark:border-yellow-900 dark:bg-yellow-950 dark:text-yellow-100",
-  info: "border-cyan-200, bg-cyan-50 text-cyan-900 dark:border-cyan-900 dark:bg-cyan-950 dark:text-cyan-100",
+    "border-yellow-300/70 bg-yellow-50/90 text-yellow-800 backdrop-blur-md dark:border-yellow-800/70 dark:bg-yellow-950/90 dark:text-yellow-300",
+  info: "border-cyan-300/70 bg-cyan-50/90 text-cyan-700 backdrop-blur-md dark:border-cyan-800/70 dark:bg-cyan-950/90 dark:text-cyan-300",
 };
 
 function ToastList() {
   const { toasts } = ToastPrimitive.useToastManager();
 
-  return toasts.map((toastItem) => (
-    <Toast
-      key={toastItem.id}
-      toast={toastItem}
-      className={TYPE_STYLES[toastItem.type ?? ""]}
-    >
-      <ToastContent className="flex flex-row items-center">
-        <ToastIcon type={toastItem.type} />
-        <div className="flex h-full min-w-0 flex-1 flex-col items-start justify-center gap-1">
-          <ToastTitle />
-          <ToastDescription className="text-current opacity-80" />
-        </div>
-        <ToastAction className="mt-2 w-fit" />
-        <ToastClose />
-      </ToastContent>
-    </Toast>
-  ));
+  return toasts.map((toastItem) => {
+    const duration = toastItem.timeout ?? 5000;
+    const timed = duration > 0 && toastItem.type !== "loading";
+    const compact = !toastItem.description && !toastItem.actionProps;
+    return (
+      <Toast
+        key={toastItem.id}
+        toast={toastItem}
+        className={cn(TYPE_STYLES[toastItem.type ?? ""], "rounded-2xl!")}
+      >
+        <ToastContent
+          className={cn(
+            "relative gap-2.5 overflow-hidden rounded-[inherit] px-3 py-2.5",
+            compact ? "items-center" : "items-start",
+          )}
+        >
+          <span className={cn("flex shrink-0", !compact && "mt-0.5")}>
+            <ToastIcon type={toastItem.type} />
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <ToastTitle className="text-sm leading-5 font-semibold text-current" />
+            <ToastDescription className="line-clamp-2 text-xs leading-4 text-current opacity-90" />
+            <ToastAction className="mt-1.5 h-7! w-fit rounded-full border-current/30! bg-transparent! px-3! text-xs! text-current! hover:bg-current/10!" />
+          </div>
+          <ToastClose />
+          {timed && (
+            <span
+              aria-hidden
+              className="absolute inset-x-0 bottom-0 h-0.5 bg-current/10"
+            >
+              <span className="toast-progress block h-full bg-current opacity-50" />
+            </span>
+          )}
+        </ToastContent>
+      </Toast>
+    );
+  });
 }
 
 function Toaster({

@@ -7,6 +7,7 @@ import { apiFetch } from "@/lib/api";
 import { routes } from "@/config/routes";
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";
+import { shorten } from "@/lib/utils";
 
 /* Used by every add-to-cart button (catalog cards, product details, and anywhere else you add one later) so the mutation logic, cache sync, and toast feedback all stay in one place instead of being re-emplemented slightly differently per component */
 
@@ -36,9 +37,9 @@ export const useAddToCart = () => {
         return item.productId === variables.productId;
       });
       toast.add({
-        type: "success",
-        title: "Listo!",
-        description: `Se agregó al carrito ${qty} × "${addedItem?.name}"`,
+        type: "info",
+        title: "Agregado al carrito",
+        description: `${qty} × "${shorten(addedItem?.name ?? "Producto", 38)}"`,
         actionProps: {
           children: "Ver carrito",
           onClick() {
