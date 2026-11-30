@@ -9,6 +9,7 @@ import { ArrowRightIcon, BadgePercentIcon, TruckIcon } from "lucide-react";
 import Link from "next/link";
 import HeroArt from "@/modules/components/home/hero-art";
 import { buttonVariants } from "@/components/ui/button";
+import { ripple } from "@/lib/ripple";
 
 const BENEFITS = [
   {
@@ -73,6 +74,7 @@ const HomeHero = () => {
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
             href={routes.catalog}
+            onPointerDown={ripple}
             className={cn(
               buttonVariants({ size: "default", variant: "default" }),
               "flex-1 font-semibold",
@@ -83,6 +85,7 @@ const HomeHero = () => {
           </Link>
           <a
             href="#categories"
+            onPointerDown={ripple}
             className={cn(
               buttonVariants({ size: "default", variant: "secondary" }),
               "flex-1",

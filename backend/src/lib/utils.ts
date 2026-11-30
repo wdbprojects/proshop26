@@ -24,6 +24,8 @@ export const buildProductUpdateSet = (
   if (body.currency !== undefined) data.currency = body.currency;
   if (body.isFeatured !== undefined) data.isFeatured = body.isFeatured;
   if (body.active !== undefined) data.active = body.active;
+  if (body.onlineDiscountPercent !== undefined)
+    data.onlineDiscountPercent = body.onlineDiscountPercent;
   return data;
 };
 

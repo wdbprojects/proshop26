@@ -31,12 +31,19 @@ export const apiFetch = async <T = unknown>(
           : typeof data?.message === "string"
             ? data.message
             : response.statusText;
-      const err = new Error(typeof msg === "string" ? msg : "Request failed");
+      const err = new Error(
+        typeof msg === "string" ? msg : "La solicitud falló",
+      );
       throw err;
     }
     return data;
   } catch (err) {
     console.log(`Error from apiFetch catch(): ${err}`);
+    if (err instanceof TypeError) {
+      throw new Error(
+        "No se pudo conectar con el servidor. Revise su conexión e inténtelo de nuevo.",
+      );
+    }
     throw err;
   }
 };

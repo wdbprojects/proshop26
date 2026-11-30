@@ -28,7 +28,9 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
   const outOfStock = product.stock <= 0;
   const lowStock = product.stock > 0 && product.stock <= LOW_STOCK;
   const rating = Number(product.rating);
-  const discounted = onlinePriceCents(product.priceCents) < product.priceCents;
+  const discounted =
+    onlinePriceCents(product.priceCents, product.onlineDiscountPercent) <
+    product.priceCents;
   const href = routes.productDetails(product.slug);
 
   return (
@@ -58,7 +60,8 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
 
         {discounted && !outOfStock && (
           <span className="absolute top-2 left-2 rounded-md bg-red-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
-            -{ONLINE_DISCOUNT_PERCENT}% en línea
+            -{product.onlineDiscountPercent ?? ONLINE_DISCOUNT_PERCENT}% en
+            línea
           </span>
         )}
         {outOfStock && (
@@ -98,6 +101,7 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
         <PriceBlock
           listCents={product.priceCents}
           currency={product.currency}
+          discountPercent={product.onlineDiscountPercent}
         />
 
         <p className="text-muted-foreground flex items-center gap-1 text-[11px]">

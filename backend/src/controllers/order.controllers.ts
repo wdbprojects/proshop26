@@ -312,7 +312,7 @@ export const updateFulfillmentHandler = async (
         .where(eq(orders.id, id))
         .for("update");
       if (!current) {
-        throw new ApiError(409, "Order not found");
+        throw new ApiError(409, "Pedido no encontrado");
       }
       if (current.status !== "paid") {
         throw new ApiError(409, "Solo se pueden despachar pedidos pagados");

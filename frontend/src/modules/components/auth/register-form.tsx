@@ -26,6 +26,7 @@ import { FilePen, Loader2, MailCheckIcon } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { API_BASE, apiFetch } from "@/lib/api";
 import GoogleButton from "./google-button";
+import PasswordInput from "@/components/ui/password-input";
 
 /* Register Mutation Function */
 const registerUser = async (data: RegisterSchemaType) => {
@@ -200,9 +201,8 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                       return (
                         <Field className="gap-2">
                           <FieldLabel htmlFor="password">Contraseña</FieldLabel>
-                          <Input
+                          <PasswordInput
                             id="password"
-                            type="password"
                             placeholder="Su contraseña"
                             autoComplete="off"
                             aria-invalid={fieldState.invalid}
@@ -226,9 +226,8 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                           <FieldLabel htmlFor="confirmPassword">
                             Confirmar contraseña
                           </FieldLabel>
-                          <Input
+                          <PasswordInput
                             id="confirmPassword"
-                            type="password"
                             placeholder="Repita su contraseña"
                             autoComplete="off"
                             aria-invalid={fieldState.invalid}

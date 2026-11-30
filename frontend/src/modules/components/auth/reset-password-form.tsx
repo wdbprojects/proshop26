@@ -17,6 +17,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "@/components/ui/toast";
+import PasswordInput from "@/components/ui/password-input";
 
 const ResetPasswordForm = () => {
   const router = useRouter();
@@ -85,9 +86,8 @@ const ResetPasswordForm = () => {
                   <FieldLabel htmlFor="rp-password">
                     Nueva contraseña
                   </FieldLabel>
-                  <Input
+                  <PasswordInput
                     id="rp-password"
-                    type="password"
                     autoComplete="new-password"
                     aria-invalid={fieldState.invalid}
                     {...field}
@@ -109,9 +109,8 @@ const ResetPasswordForm = () => {
                   <FieldLabel htmlFor="rp-password">
                     Confirmar contraseña
                   </FieldLabel>
-                  <Input
+                  <PasswordInput
                     id="rp-confirm"
-                    type="password"
                     autoComplete="confirm-password"
                     aria-invalid={fieldState.invalid}
                     {...field}

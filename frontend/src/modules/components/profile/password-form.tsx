@@ -15,7 +15,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/ui/password-input";
 import { Spinner } from "@/components/ui/spinner";
 import { routes } from "@/config/routes";
 import { useChangePassword } from "@/hooks/use-profile";
@@ -115,9 +115,8 @@ const PasswordForm = ({ hasPassword }: { hasPassword: boolean }) => {
                         data-invalid={fieldState.invalid}
                       >
                         <FieldLabel htmlFor={`pw-${name}`}>{label}</FieldLabel>
-                        <Input
+                        <PasswordInput
                           id={`pw-${name}`}
-                          type="password"
                           autoComplete={autoComplete}
                           aria-invalid={fieldState.invalid}
                           {...field}

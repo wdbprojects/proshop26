@@ -25,11 +25,22 @@ const pinIcon = L.divIcon({
   iconAnchor: [16, 42],
 });
 
+export type MapFocus = {
+  lat: number;
+  lng: number;
+  // meters: draws a dashed circle for an approximate position
+  radius?: number;
+  // [south, west, north, east]: fits a place's bounding box
+  bounds?: [number, number, number, number];
+};
+
 export type LocationMapProps = {
   latitude: number | null;
   longitude: number | null;
   onChange?: (latitude: number, longitude: number) => void;
   readOnly?: boolean;
+  focus?: MapFocus | null;
+  shape?: "square" | "wide";
   className?: string;
 };
 
@@ -38,6 +49,8 @@ const LocationMapClient = ({
   longitude,
   onChange,
   readOnly = false,
+  focus = null,
+  shape = "square",
   className,
 }: LocationMapProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,6 +59,7 @@ const LocationMapClient = ({
   const onChangeRef = useRef(onChange);
   // the last position the map itself reported, so we don't "fly" to a spot the user just clicked or dragged to
   const emittedRef = useRef<string | null>(null);
+  const areaRef = useRef<L.Circle | null>(null);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -66,6 +80,14 @@ const LocationMapClient = ({
     });
     L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 19 }).addTo(map);
     mapRef.current = map;
+    // the wheel zooms only while the map has focus, so it doesn't hijack page scrolling
+    map.on("focus", () => {
+      return map.scrollWheelZoom.enable();
+    });
+    map.on("blur", () => {
+      return map.scrollWheelZoom.disable();
+    });
+
     emittedRef.current = start ? keyOf(start[0], start[1]) : null;
 
     if (!readOnly) {
@@ -86,6 +108,7 @@ const LocationMapClient = ({
       map.remove();
       mapRef.current = null;
       markerRef.current = null;
+      areaRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -132,11 +155,47 @@ const LocationMapClient = ({
     }
   }, [latitude, longitude, readOnly]);
 
+  // recenter for a search result or an approximate position
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    areaRef.current?.remove();
+    areaRef.current = null;
+
+    if (!focus) return;
+
+    if (focus.radius) {
+      const circle = L.circle([focus.lat, focus.lng], {
+        radius: focus.radius,
+        color: "#FF6A00",
+        weight: 2,
+        dashArray: "6 6",
+        fillOpacity: 0.08,
+        interactive: false,
+      }).addTo(map);
+      areaRef.current = circle;
+      map.fitBounds(circle.getBounds(), { maxZoom: 16, animate: false });
+    } else if (focus.bounds) {
+      const [south, west, north, east] = focus.bounds;
+      map.fitBounds(
+        [
+          [south, west],
+          [north, east],
+        ],
+        { maxZoom: 17, animate: false },
+      );
+    } else {
+      map.setView([focus.lat, focus.lng], 16, { animate: false });
+    }
+  }, [focus]);
+
   return (
     <div
       ref={containerRef}
       className={cn(
-        "isolate z-0 h-64 w-full overflow-hidden rounded-2xl border",
+        "isolate z-0 w-full overflow-hidden rounded-2xl border",
+        shape === "square" ? "mx-auto aspect-square max-w-120" : "h-56",
         className,
       )}
     />

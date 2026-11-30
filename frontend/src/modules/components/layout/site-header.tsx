@@ -14,6 +14,7 @@ import DarkMode from "@/components/shared/dark-mode";
 import MobileMenu from "@/modules/components/layout/mobile-menu";
 import Link from "next/link";
 import { routes } from "@/config/routes";
+import { ripple } from "@/lib/ripple";
 
 const SiteHeader = ({ sidebar }: { sidebar?: "dashboard" | "catalog" }) => {
   const pathname = usePathname();
@@ -60,11 +61,12 @@ const SiteHeader = ({ sidebar }: { sidebar?: "dashboard" | "catalog" }) => {
             <nav className="hidden md:block">
               <Link
                 href={routes.catalog}
+                onPointerDown={ripple}
                 className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  (pathname.startsWith(routes.catalog) ||
-                    pathname.startsWith(routes.products)) &&
-                    "bg-muted",
+                  buttonVariants({ variant: "default", size: "sm" }),
+                  // (pathname.startsWith(routes.catalog) ||
+                  //   pathname.startsWith(routes.products)) &&
+                  //   "bg-muted",
                 )}
               >
                 Catálogo

@@ -40,12 +40,13 @@ const recalculateCartTotals = async (cartId: string) => {
     .select({
       quantity: cartItems.quantity,
       priceCents: products.priceCents,
+      discount: products.onlineDiscountPercent,
     })
     .from(cartItems)
     .innerJoin(products, eq(cartItems.productId, products.id))
     .where(eq(cartItems.cartId, cartId));
   const itemsPriceCents = rows.reduce((sum, row) => {
-    return sum + row.quantity * onlinePriceCents(row.priceCents);
+    return sum + row.quantity * onlinePriceCents(row.priceCents, row.discount);
   }, 0);
   // shipping/tax belong to checkout, not the cart --left at 0 here
   const totalPriceCents = itemsPriceCents;
@@ -80,20 +81,30 @@ const getHydratedCart = async (cartId: string) => {
       id: row.id,
       productId: row.productId,
       quantity: row.quantity,
-      priceCentsAtAdd: onlinePriceCents(row.priceCentsAtAdd),
+      priceCentsAtAdd: onlinePriceCents(
+        row.priceCentsAtAdd,
+        row.product.onlineDiscountPercent,
+      ),
       name: row.product.name,
       slug: row.product.slug,
-      priceCents: onlinePriceCents(row.product.priceCents),
+      priceCents: onlinePriceCents(
+        row.product.priceCents,
+        row.product.onlineDiscountPercent,
+      ),
       currency: row.product.currency,
       stock: row.product.stock,
       image: row.product.images[0]?.url ?? null,
     };
   });
 
+  const itemsPriceCents = items.reduce((sum, item) => {
+    return sum + item.priceCents * item.quantity;
+  }, 0);
+
   return {
     id: cartRow.id,
-    itemsPriceCents: cartRow.itemsPriceCents,
-    totalPriceCents: cartRow.totalPriceCents,
+    itemsPriceCents: itemsPriceCents,
+    totalPriceCents: itemsPriceCents,
     shippingPriceCents: cartRow.shippingPriceCents,
     taxPriceCents: cartRow.taxPriceCents,
     items: items,
@@ -112,12 +123,16 @@ export const getCartItemsForCheckout = async (cartId: string) => {
       stock: products.stock,
       active: products.active,
       name: products.name,
+      discount: products.onlineDiscountPercent,
     })
     .from(cartItems)
     .innerJoin(products, eq(cartItems.productId, products.id))
     .where(eq(cartItems.cartId, cartId));
   return rows.map((row) => {
-    return { ...row, priceCents: onlinePriceCents(row.priceCents) };
+    return {
+      ...row,
+      priceCents: onlinePriceCents(row.priceCents, row.discount),
+    };
   });
 };
 

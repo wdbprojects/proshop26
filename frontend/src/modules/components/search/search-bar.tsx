@@ -144,7 +144,10 @@ const SearchBar = ({ autoFocus = false }: { autoFocus?: boolean }) => {
                       </div>
                       <span className="text-sm font-semibold tabular-nums">
                         {formatPrice(
-                          onlinePriceCents(item.priceCents),
+                          onlinePriceCents(
+                            item.priceCents,
+                            item.onlineDiscountPercent,
+                          ),
                           item.currency,
                         )}
                       </span>

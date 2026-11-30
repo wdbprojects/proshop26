@@ -25,8 +25,18 @@ import LocationMap from "@/modules/components/address/location-map";
 import { CheckCircle2Icon, LocateFixedIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 import { Control, Controller, UseFormReturn } from "react-hook-form";
+import { MapFocus } from "@/modules/components/address/location-map-client";
+import { PlaceResult } from "@/lib/geocode";
+import PlaceSearch from "@/modules/components/address/place-search";
 
 type TextName = "label" | "fullName" | "phone" | "zone" | "street";
+
+// phones outdoors report 5 to 50m. Anything above this is a network or IP guess.
+const MAX_PIN_ACCURACY_M = 500;
+
+const formatMeters = (meters: number) => {
+  return meters >= 1000 ? `${Math.round(meters / 1000)}` : `${meters} m`;
+};
 
 export const TextField = ({
   control,
@@ -81,6 +91,8 @@ const AddressFields = ({
 }) => {
   const { control, setValue, trigger, watch } = form;
   const [accuracy, setAccuracy] = useState<number | null>(null);
+  const [focus, setFocus] = useState<MapFocus | null>(null);
+  const [approx, setApprox] = useState<number | null>(null);
   const location = useCurrentLocation();
 
   // const hasLocation = watch("latitude") !== null && watch("longitude") !== null;
@@ -92,11 +104,25 @@ const AddressFields = ({
     setValue("latitude", lat, { shouldDirty: true });
     setValue("longitude", lng, { shouldDirty: true });
     setAccuracy(null);
+    setApprox(null);
+    setFocus(null);
     void trigger("reference");
   };
 
   const handleLocate = () => {
     location.request((coords) => {
+      if (coords.accuracy > MAX_PIN_ACCURACY_M) {
+        // too imprecise to trust as a pin: show the area and let the customer place it
+        setApprox(Math.round(coords.accuracy));
+        setFocus({
+          lat: coords.latitude,
+          lng: coords.longitude,
+          radius: coords.accuracy,
+        });
+        return;
+      }
+      setApprox(null);
+      setFocus(null);
       setValue("latitude", round6(coords.latitude), { shouldDirty: true });
       setValue("longitude", round6(coords.longitude), { shouldDirty: true });
       setAccuracy(Math.round(coords.accuracy));
@@ -105,10 +131,21 @@ const AddressFields = ({
     });
   };
 
+  const handleSelectPlace = (place: PlaceResult) => {
+    setApprox(null);
+    setFocus({
+      lat: place.lat,
+      lng: place.lng,
+      bounds: place.bounds ?? undefined,
+    });
+  };
+
   const clearLocation = () => {
     setValue("latitude", null, { shouldDirty: true });
     setValue("longitude", null, { shouldDirty: true });
     setAccuracy(null);
+    setApprox(null);
+    setFocus(null);
   };
 
   return (
@@ -231,14 +268,29 @@ const AddressFields = ({
         {location.error && (
           <p className="text-destructive text-xs">{location.error}</p>
         )}
+
+        {approx !== null && (
+          <p
+            role="status"
+            className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200"
+          >
+            Su dispositivo solo pudo estimar su ubicación en un radio de unos{" "}
+            {formatMeters(approx)}. Los computadores suelen usar la red de
+            Internet y no GPS, por eso puede mostrar otra zona o ciudad. Busque
+            su calle o zona, o toque el mapa para colocar el marcador.
+          </p>
+        )}
+        <PlaceSearch onSelect={handleSelectPlace} />
         <LocationMap
           latitude={latitude}
           longitude={longitude}
           onChange={handlePinChange}
+          focus={focus}
         />
         <FieldDescription>
           Toque el mapa para colocar el marcador, o arrastrelo hasta su puerta
-          de forma exacta. Use el botón de arriba para ir a su posición actual.
+          de forma exacta. En un computador la ubicación puede ser imprecisa:
+          use la búsqueda. Desde el celular el botón de arriba es más exacto.
         </FieldDescription>
       </Field>
 
