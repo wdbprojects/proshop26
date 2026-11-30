@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { useCart } from "@/store/cart";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2Icon } from "lucide-react";
@@ -10,6 +9,8 @@ import Link from "next/link";
 import { routes } from "@/config/routes";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import CenteredPage from "@/components/shared/centered-page";
+import { CART_QUERY_KEY } from "@/hooks/use-cart-query";
 
 const CheckoutReturnPage = () => {
   const params = useSearchParams();
@@ -17,17 +18,13 @@ const CheckoutReturnPage = () => {
 
   const queryClient = useQueryClient();
 
-  const clearCart = useCart((state) => {
-    return state.clearCart;
-  });
-
   useEffect(() => {
-    clearCart();
+    queryClient.invalidateQueries({ queryKey: CART_QUERY_KEY });
     queryClient.invalidateQueries({ queryKey: ["orders"] });
-  }, [queryClient, clearCart]);
+  }, [queryClient]);
 
   return (
-    <div className="flex h-full w-full items-center justify-center">
+    <CenteredPage className="flex w-full items-center justify-center">
       <Card className="mx-auto max-w-lg min-w-sm px-0 py-6">
         <CardContent className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="flex h-13 w-13 items-center justify-center rounded-full bg-lime-700/30">
@@ -59,7 +56,7 @@ const CheckoutReturnPage = () => {
           </Link>
         </CardContent>
       </Card>
-    </div>
+    </CenteredPage>
   );
 };
 

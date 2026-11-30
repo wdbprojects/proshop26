@@ -26,6 +26,7 @@ import { Spinner } from "@/components/ui/spinner";
 import QrPayment from "@/modules/components/checkout/qr-payment";
 import PaymentMethodPicker from "@/modules/components/checkout/payment-method-picker";
 import PageSpinner from "@/components/shared/page-spinner";
+import CenteredPage from "@/components/shared/centered-page";
 
 const CheckoutPage = () => {
   const router = useRouter();
@@ -42,12 +43,12 @@ const CheckoutPage = () => {
   // once a QR exists, this page is just the QR screen (the cart empties when it is paid)
   if (qrId) {
     return (
-      <div className="p-4">
+      <CenteredPage>
         <QrPayment
           qrId={qrId}
           onRestart={() => router.replace(routes.checkout)}
         />
-      </div>
+      </CenteredPage>
     );
   }
 
@@ -62,9 +63,9 @@ const CheckoutPage = () => {
   const items = data?.cart.items ?? [];
   if (items.length === 0) {
     return (
-      <div className="flex h-full w-full items-center justify-center p-4">
+      <CenteredPage className="border border-red-400">
         <EmptyCart />
-      </div>
+      </CenteredPage>
     );
   }
 

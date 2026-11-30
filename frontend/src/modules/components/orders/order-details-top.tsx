@@ -12,6 +12,7 @@ import { useUser } from "@/hooks/use-session";
 import FulfillmentBadge from "@/modules/components/orders/fulfillment-badge";
 import FulfillmentControls from "@/modules/components/orders/fulfillment-controls";
 import ShippingAddressCard from "./shipping-address-card";
+import { ripple } from "@/lib/ripple";
 
 const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
   const { order, isLoading, error } = useOrderDetails(orderId);
@@ -30,6 +31,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
     <div>
       <Link
         href={routes.orders}
+        onPointerDown={ripple}
         className={cn(
           buttonVariants({ variant: "outline", size: "lg" }),
           "flex max-w-fit items-center justify-center gap-2",
