@@ -24,3 +24,8 @@ export const manageOrdersQuerySchema = z.object({
     .optional(),
   q: z.string().trim().max(100).optional(),
 });
+
+export const listOrdersQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+});

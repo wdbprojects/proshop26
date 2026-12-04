@@ -128,8 +128,8 @@ export const homeTrustStrip = [
   },
   {
     icon: TruckIcon,
-    title: "Entrega puerta a puerta",
-    desc: 'Marque su ubicación y un "delivery" le lleva el pedido',
+    title: "Entrega a domicilio",
+    desc: 'Un "delivery" le lleva el pedido en La Paz y El Alto hasta la ubicación que marque. Otras ciudades: envío por flota.',
   },
   {
     icon: CreditCardIcon,
@@ -146,7 +146,7 @@ export const homeTrustStrip = [
 export const HIGHLIGHTS = [
   "Pago seguro",
   "Soporte desde su pedido después del pago",
-  "Entrega puerta a puerta",
+  "Entrega a domicilio en La Paz y El Alto",
 ];
 
 export const USER_ROLES: { value: UserRole; label: string }[] = [

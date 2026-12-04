@@ -297,8 +297,14 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
       </Card>
       <FieldDescription className="px-6 text-center">
         Al continuar, Ud. acepta nuestros{" "}
-        <Link href="#">Términos de Servicio</Link> y{" "}
-        <Link href="#">Política de Privacidad</Link>.
+        <Link href={routes.terms} target="_blank" className="underline">
+          Términos de Servicio
+        </Link>{" "}
+        y{" "}
+        <Link href={routes.privacy} target="_blank" className="underline">
+          Política de Privacidad
+        </Link>
+        .
       </FieldDescription>
     </div>
   );

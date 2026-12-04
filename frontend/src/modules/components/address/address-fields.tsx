@@ -204,6 +204,13 @@ const AddressFields = ({
           );
         }}
       />
+      {watch("city") && watch("city") !== "La Paz" && (
+        <p>
+          Por ahora, la entrega a domicilio solo está disponible en La Paz y El
+          Alto. Si su pedido es para otra ciudad, escríbanos antes de pagar para
+          coordinar el envío. Enviamos por flota a otras ciudades.
+        </p>
+      )}
       <TextField
         control={control}
         name="zone"

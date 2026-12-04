@@ -8,6 +8,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import FulfillmentBadge from "./fulfillment-badge";
 import { buttonVariants } from "@/components/ui/button";
+import OrderQuickAction from "./order-quick-action";
 
 const paymentVariant = (status: PaymentStatus) => {
   return status === "paid"
@@ -113,12 +114,15 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
     header: "Acciones",
     cell: ({ row }) => {
       return (
-        <Link
-          href={routes.orderItem(row.original.id)}
-          className={cn(buttonVariants({ size: "xs", variant: "outline" }))}
-        >
-          Abrir pedido
-        </Link>
+        <div className="flex items-center justify-end gap-2">
+          <OrderQuickAction order={row.original} />
+          <Link
+            href={routes.orderItem(row.original.id)}
+            className={cn(buttonVariants({ size: "xs", variant: "outline" }))}
+          >
+            Abrir pedido
+          </Link>
+        </div>
       );
     },
   },

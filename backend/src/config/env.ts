@@ -25,6 +25,8 @@ const envSchema = z
     IMAGEKIT_PRIVATE_KEY: z.string().min(1),
     IMAGEKIT_ID: z.string().min(1),
     IMAGEKIT_URL_ENDPOINT: z.string(),
+    /* ADDRESS */
+    PICKUP_ADDRESS: z.string().optional(),
     /* POLAR IMPLEMENTATION */
     POLAR_ACCESS_TOKEN: z.string().optional(),
     POLAR_WEBHOOK_SECRET: z.string().optional(),

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import ErrorCard from "@/components/shared/error-card";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,9 +14,14 @@ import { PackageIcon } from "lucide-react";
 import Link from "next/link";
 import ManagedOrdersView from "./managed-orders-view";
 import { useUser } from "@/hooks/use-session";
+import { useCustomerOrders } from "@/hooks/use-customer-orders";
+import PaginationControls from "@/modules/components/catalog/pagination-controls";
 
 const CustomerOrders = () => {
-  const { isLoading, error, orders, staff } = useOrdersPage();
+  const { staff } = useOrdersPage();
+  const [page, setPage] = useState(1);
+  const { data, isLoading, error } = useCustomerOrders(page);
+  const orders = data?.orders ?? [];
 
   if (isLoading) {
     return (
@@ -46,29 +52,41 @@ const CustomerOrders = () => {
         <p className="text-muted-foreground mt-4">
           Aún no tiene pedidos.{" "}
           <Link
-            href={routes.home}
+            href={routes.catalog}
             className={cn(buttonVariants({ size: "sm", variant: "link" }))}
           >
             Ir a la tienda
           </Link>
         </p>
       ) : (
-        <ul className="mt-4 space-y-4">
-          {orders.map((order: IOrder) => {
-            const previewItems = order.previewItems ?? [];
-            const totalUnits = previewItems.reduce((sum, row) => {
-              return sum + row.quantity;
-            }, 0);
-            const lineCount = previewItems.length;
-            const summary =
-              lineCount === 0
-                ? "Sin artículos"
-                : lineCount === 1
-                  ? `${totalUnits} ${totalUnits === 1 ? "artículo" : "artículos"}`
-                  : `${plural(lineCount, "producto", "productos")} · ${plural(totalUnits, "artículo", "artículos")}`;
-            return <OrderItem order={order} key={order.id} summary={summary} />;
-          })}
-        </ul>
+        <>
+          <ul className="mt-4 space-y-4">
+            {orders.map((order: IOrder) => {
+              const previewItems = order.previewItems ?? [];
+              const totalUnits = previewItems.reduce((sum, row) => {
+                return sum + row.quantity;
+              }, 0);
+              const lineCount = previewItems.length;
+              const summary =
+                lineCount === 0
+                  ? "Sin artículos"
+                  : lineCount === 1
+                    ? `${totalUnits} ${totalUnits === 1 ? "artículo" : "artículos"}`
+                    : `${plural(lineCount, "producto", "productos")} · ${plural(totalUnits, "artículo", "artículos")}`;
+              return (
+                <OrderItem order={order} key={order.id} summary={summary} />
+              );
+            })}
+          </ul>
+          <PaginationControls
+            page={page}
+            totalPages={data?.pagination.totalPages ?? 1}
+            onPageChange={(next) => {
+              setPage(next);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          />
+        </>
       )}
     </div>
   );

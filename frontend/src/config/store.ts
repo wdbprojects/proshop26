@@ -3,7 +3,7 @@ export const STORE_CURRENCY = "bob" as const;
 // keep in sync with backend/src/lib/pricing.ts
 export const ONLINE_DISCOUNT_PERCENT = 10;
 
-export const DELIVERY_SHORT = "Entrega a domicilio";
-export const DELIVERY_TITLE = "Entrega puerta a puerta";
+export const DELIVERY_SHORT = "Entrega en La Paz y El Alto";
+export const DELIVERY_TITLE = "Entrega a domicilio en La Paz y El Alto";
 export const DELIVERY_LONG =
-  "Entregamos en la ubicación que usted marque en el mapa, con servicios de transporte y movilidad urbana. El costo de envío no está incluido en el precio";
+  "Un mensajero (moto o auto) lleva su pedido a la ubicación que marque en el mapa. El costo del envío se paga directamente el mensajero al recibirlo. Para otras cuidades enviamos por flota y usted recoge en la terminal; también puede recoger en nuestra tienda sin costo.";

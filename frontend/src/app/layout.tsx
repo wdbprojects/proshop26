@@ -15,7 +15,7 @@ const oxanium = Oxanium({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   title: BRAND_NAME,
   description:
-    "Compre en línea con descuento y reciba su pedido puerta a puerta.",
+    "Compre en línea con descuento. Servicio al cliente post-venta por chat y video llamada.",
 };
 
 export default function RootLayout({

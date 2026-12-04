@@ -20,7 +20,7 @@ const BENEFITS = [
   {
     icon: TruckIcon,
     title: DELIVERY_TITLE,
-    text: 'Un "delivery" le llevará el pedido a la ubicación que Ud. marque',
+    text: 'Un "delivery" le llevará el pedido a la ubicación que Ud. marque. El costo de envío se paga al mensajero al recibir',
   },
 ];
 

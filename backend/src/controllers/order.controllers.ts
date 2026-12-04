@@ -31,8 +31,13 @@ import {
 } from "../lib/stream";
 import { ExtendedChannelData } from "../config/type-schemas";
 import { ApiError } from "../lib/api-error";
-import { canTransition } from "../lib/order-status";
 import {
+  canTransition,
+  FULFILLMENT_LABELS,
+  isBackwardMove,
+} from "../lib/order-status";
+import {
+  listOrdersQuerySchema,
   manageOrdersQuerySchema,
   orderIdParamSchema,
   updateFulfillmentSchema,
@@ -42,23 +47,118 @@ import { sendOrderShippedEmail } from "../lib/order-emails";
 const ENV = getEnv();
 
 /* GET ALL ORDERS */
+// export const getAllOrders = async (
+//   req: Request,
+//   res: Response,
+//   next: NextFunction,
+// ) => {
+//   try {
+//     const user = req.session!.user;
+//     const { page, limit } = listOrdersQuerySchema.parse(req.query);
+//     const offset = (page - 1) * limit;
+
+//     const [orderRows, [{ total }]] = await Promise.all([
+//       db
+//         .select()
+//         .from(orders)
+//         .where(eq(orders.userId, userId))
+//         .orderBy(desc(orders.createdAt), desc(orders.id))
+//         .limit(limit)
+//         .offset(offset),
+//       db
+//         .select({ total: sql<number>`count(*)::int` })
+//         .from(orders)
+//         .where(eq(orders.userId, userId)),
+//     ]);
+
+//     const pagination = {
+//       page: page,
+//       limit: limit,
+//       total: total,
+//       totalPages: Math.max(1, Math.cell(total / limit)),
+//     };
+
+//     const orderIds = rows.map((order) => {
+//       return order.id;
+//     });
+
+//     // create the order Map
+//     const previewByOrder = new Map();
+
+//     // generate inner join to get orders & product details
+//     if (orderIds.length > 0) {
+//       const itemRows = await db
+//         .select({
+//           orderId: orderItems.orderId,
+//           quantity: orderItems.quantity,
+//           name: products.name,
+//           slug: products.slug,
+//           imageUrl: sql<
+//             string | null
+//           >`(select pi.url from product_images pi where pi.product_id = ${products.id} order by pi.is_primary desc, pi."order" asc limit 1)`,
+//         })
+//         .from(orderItems)
+//         .innerJoin(products, eq(orderItems.productId, products.id))
+//         .where(inArray(orderItems.orderId, orderIds))
+//         .orderBy(asc(orderItems.id));
+
+//       // generate loop for displaying
+//       for (const row of itemRows) {
+//         const list = previewByOrder.get(row.orderId) ?? [];
+//         list.push({
+//           name: row.name,
+//           slug: row.slug,
+//           quantity: row.quantity,
+//           imageUrl: row.imageUrl,
+//         });
+//         previewByOrder.set(row.orderId, list);
+//       }
+//     }
+//     const ordersPayload = rows.map((order) => {
+//       const result = {
+//         ...order,
+//         previewItems: previewByOrder.get(order.id) ?? [],
+//       };
+//       return result;
+//     });
+//     res.status(200).json({ orders: ordersPayload, pagination: pagination });
+//   } catch (err) {
+//     next(err);
+//   }
+// };
+
 export const getAllOrders = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
   try {
-    const user = req.session!.user;
+    const userId = req.session!.user.id;
+    const { page, limit } = listOrdersQuerySchema.parse(req.query);
+    const offset = (page - 1) * limit;
 
-    const rows = isStaff(user?.role as UserRole)
-      ? await db.select().from(orders).orderBy(desc(orders.createdAt))
-      : await db
-          .select()
-          .from(orders)
-          .where(eq(orders.userId, user.id))
-          .orderBy(desc(orders.createdAt), desc(orders.id));
+    const [orderRows, [{ total }]] = await Promise.all([
+      db
+        .select()
+        .from(orders)
+        .where(eq(orders.userId, userId))
+        .orderBy(desc(orders.createdAt), desc(orders.id))
+        .limit(limit)
+        .offset(offset),
+      db
+        .select({ total: sql<number>`count(*)::int` })
+        .from(orders)
+        .where(eq(orders.userId, userId)),
+    ]);
 
-    const orderIds = rows.map((order) => {
+    const pagination = {
+      page: page,
+      limit: limit,
+      total: total,
+      totalPages: Math.max(1, Math.ceil(total / limit)),
+    };
+
+    const orderIds = orderRows.map((order) => {
       return order.id;
     });
 
@@ -94,14 +194,12 @@ export const getAllOrders = async (
         previewByOrder.set(row.orderId, list);
       }
     }
-    const ordersPayload = rows.map((order) => {
-      const result = {
-        ...order,
-        previewItems: previewByOrder.get(order.id) ?? [],
-      };
-      return result;
+
+    const ordersPayload = orderRows.map((order) => {
+      return { ...order, previewItems: previewByOrder.get(order.id) ?? [] };
     });
-    res.status(200).json({ orders: ordersPayload });
+
+    res.status(200).json({ orders: ordersPayload, pagination: pagination });
   } catch (err) {
     next(err);
   }
@@ -308,15 +406,75 @@ export const updateFulfillmentHandler = async (
   try {
     const { id } = orderIdParamSchema.parse(req.params);
     const { status, trackingNumber } = updateFulfillmentSchema.parse(req.body);
-    const updated = await db.transaction(async (tx) => {
-      // Lock the order row so two staff clicking at once can't both pass the transition check
+    // const updated = await db.transaction(async (tx) => {
+    //   // Lock the order row so two staff clicking at once can't both pass the transition check
+    //   const [current] = await tx
+    //     .select()
+    //     .from(orders)
+    //     .where(eq(orders.id, id))
+    //     .for("update");
+    //   if (!current) {
+    //     throw new ApiError(409, "Pedido no encontrado");
+    //   }
+    //   if (current.status !== "paid") {
+    //     throw new ApiError(409, "Solo se pueden despachar pedidos pagados");
+    //   }
+    //   if (!canTransition(current.fulfillmentStatus, status)) {
+    //     throw new ApiError(
+    //       409,
+    //       `No se puede pasar el pedido de ${current.fulfillmentStatus} a ${status}`,
+    //     );
+    //   }
+    //   // Cancelling puts the units back on the shelf
+    //   if (status === "cancelled") {
+    //     const lines = await tx
+    //       .select({
+    //         producetId: orderItems.productId,
+    //         quantity: orderItems.quantity,
+    //       })
+    //       .from(orderItems)
+    //       .where(eq(orderItems.orderId, id))
+    //       .orderBy(asc(orderItems.productId));
+    //     for (const line of lines) {
+    //       await tx
+    //         .update(products)
+    //         .set({ stock: sql`${products.stock} + ${line.quantity}` })
+    //         .where(eq(products.id, line.producetId));
+    //     }
+    //   }
+    //   const now = new Date();
+    //   const shippingNow =
+    //     status === "shipped" && current.fulfillmentStatus === "processing";
+
+    //   const [row] = await tx
+    //     .update(orders)
+    //     .set({
+    //       fulfillmentStatus: status,
+    //       updatedAt: now,
+    //       ...(status === "shipped"
+    //         ? { shippedAt: now, trackingNumber: trackingNumber ?? null }
+    //         : {}),
+    //       ...(status === "delivered" ? { deliveredAt: now } : {}),
+    //       // stepping back clears what the later steps recorded
+    //       ...(status === "unfulfilled" || status === "processing"
+    //         ? { shipped: null, trackingNumber: null }
+    //         : {}),
+    //       ...(status !== "delivered" ? { deliveredAt: null } : {}),
+    //     })
+    //     .where(eq(orders.id, id))
+    //     .returning();
+    //   return row;
+    // });
+
+    const result = await db.transaction(async (tx) => {
+      // lock the order row so two staff clicking at once can't both pass the transition check
       const [current] = await tx
         .select()
         .from(orders)
         .where(eq(orders.id, id))
         .for("update");
       if (!current) {
-        throw new ApiError(409, "Pedido no encontrado");
+        throw new ApiError(404, "Pedido no encontrado");
       }
       if (current.status !== "paid") {
         throw new ApiError(409, "Solo se pueden despachar pedidos pagados");
@@ -324,14 +482,24 @@ export const updateFulfillmentHandler = async (
       if (!canTransition(current.fulfillmentStatus, status)) {
         throw new ApiError(
           409,
-          `No se puede pasar el pedido de ${current.fulfillmentStatus} a ${status}`,
+          `No se puede pasar el pedido de «${FULFILLMENT_LABELS[current.fulfillmentStatus]}» a «${FULFILLMENT_LABELS[status]}»`,
         );
       }
-      // Cancelling puts the units back on the shelf
+
+      if (
+        isBackwardMove(current.fulfillmentStatus, status) &&
+        req.session!.user.role !== "admin"
+      ) {
+        throw new ApiError(
+          403,
+          "Solo un administrador puede revertir el estado de un pedido",
+        );
+      }
       if (status === "cancelled") {
+        // cancelling puts the units back on the shelf
         const lines = await tx
           .select({
-            producetId: orderItems.productId,
+            productId: orderItems.productId,
             quantity: orderItems.quantity,
           })
           .from(orderItems)
@@ -341,10 +509,12 @@ export const updateFulfillmentHandler = async (
           await tx
             .update(products)
             .set({ stock: sql`${products.stock} + ${line.quantity}` })
-            .where(eq(products.id, line.producetId));
+            .where(eq(products.id, line.productId));
         }
       }
+
       const now = new Date();
+      // only a real forward step to "shipped" records a date and a tracking number
       const shippingNow =
         status === "shipped" && current.fulfillmentStatus === "processing";
 
@@ -353,22 +523,24 @@ export const updateFulfillmentHandler = async (
         .set({
           fulfillmentStatus: status,
           updatedAt: now,
-          ...(status === "shipped"
+          ...(shippingNow
             ? { shippedAt: now, trackingNumber: trackingNumber ?? null }
             : {}),
           ...(status === "delivered" ? { deliveredAt: now } : {}),
           // stepping back clears what the later steps recorded
           ...(status === "unfulfilled" || status === "processing"
-            ? { shipped: null, trackingNumber: null }
+            ? { shippedAt: null, trackingNumber: null }
             : {}),
           ...(status !== "delivered" ? { deliveredAt: null } : {}),
         })
         .where(eq(orders.id, id))
         .returning();
-      return row;
+      return { row: row, previous: current.fulfillmentStatus };
     });
-    res.json({ order: updated });
-    if (status === "shipped") {
+
+    res.json({ order: result.row });
+
+    if (status === "shipped" && result.previous === "processing") {
       void sendOrderShippedEmail(id);
     }
   } catch (err) {

@@ -316,6 +316,11 @@ export interface IManagedOrder {
   customerEmail: string;
 }
 
+export type OrdersResponse = {
+  orders: IOrder[],
+  pagination: {page: number; limit: number; total: number; totalPages: number}
+}
+
 export type ManagedOrdersResponse = {
   orders: IManagedOrder[];
   pagination: {

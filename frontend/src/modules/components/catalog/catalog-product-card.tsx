@@ -15,6 +15,7 @@ import { DELIVERY_SHORT, ONLINE_DISCOUNT_PERCENT } from "@/config/store";
 import ProductRatings from "@/modules/components/products/product-ratings";
 import PriceBlock from "@/modules/components/products/price-block";
 import WishlistButton from "@/modules/components/wishlist/wishlist-button";
+import { Badge } from "@/components/ui/badge";
 
 const LOW_STOCK = 5;
 
@@ -32,6 +33,9 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
     onlinePriceCents(product.priceCents, product.onlineDiscountPercent) <
     product.priceCents;
   const href = routes.productDetails(product.slug);
+
+  const percent = product.onlineDiscountPercent ?? ONLINE_DISCOUNT_PERCENT;
+  const extraDiscount = percent > ONLINE_DISCOUNT_PERCENT;
 
   return (
     <article className="group bg-card flex h-full flex-col overflow-hidden rounded-xl border transition hover:shadow-lg">
@@ -59,10 +63,20 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
         </Link>
 
         {discounted && !outOfStock && (
-          <span className="absolute top-2 left-2 rounded-md bg-red-600 px-1.5 py-0.5 text-[11px] font-bold text-white">
-            -{product.onlineDiscountPercent ?? ONLINE_DISCOUNT_PERCENT}% en
-            línea
+          <span
+            className={cn(
+              "absolute top-2 left-2 rounded-md px-1.5 py-0.5 text-[11px] font-bold text-neutral-200",
+              extraDiscount ? "bg-red-600" : "bg-neutral-500",
+            )}
+          >
+            -{percent}% en línea
           </span>
+          // <Badge
+          //   variant={extraDiscount ? "destructive" : "secondary"}
+          //   className="absolute top-2 left-2"
+          // >
+          //   -{percent}% en línea
+          // </Badge>
         )}
         {outOfStock && (
           <span className="bg-background/90 absolute inset-x-0 top-1/2 -translate-y-1 py-1 text-center text-sm font-semibold">

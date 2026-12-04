@@ -26,7 +26,7 @@ export const FULFILLMENT_BACK: Record<
   unfulfilled: null,
   processing: "unfulfilled",
   shipped: "processing",
-  delivered: "shipped",
+  delivered: null,
   cancelled: null,
 };
 

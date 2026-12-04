@@ -21,8 +21,8 @@ const FooterMain = () => {
             </div>
             <p className="text-base-content/65 text-muted-foreground mt-3 text-sm leading-relaxed">
               Productos de tecnología, hogar, salud, mascotas, y más, con
-              entrega puerta a puerta. Los productos pagados incluyen soporte
-              por chat.
+              entrega a domicilio en La Paz y El Alto. Los productos pagados
+              incluyen soporte por chat.
             </p>
           </div>
 

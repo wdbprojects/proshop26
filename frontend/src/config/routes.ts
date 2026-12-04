@@ -1,6 +1,5 @@
 export const routes = {
   home: "/",
-  about: "/about",
   /* DASHBOARD */
   dashboard: "/dashboard",
   admin: "/dashboard/admin",
@@ -31,6 +30,9 @@ export const routes = {
     return `/products/${slug}`;
   },
   cart: "/cart",
-
   checkout: "/checkout",
+  // BUSINESS
+  terms: "/terminos",
+  privacy: "/privacidad",
+  about: "/acerca-de",
 };

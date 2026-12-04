@@ -190,18 +190,19 @@ function ToastList() {
   const { toasts } = ToastPrimitive.useToastManager();
 
   return toasts.map((toastItem) => {
-    const duration = toastItem.timeout ?? 5000;
-    const timed = duration > 0 && toastItem.type !== "loading";
     const compact = !toastItem.description && !toastItem.actionProps;
     return (
       <Toast
         key={toastItem.id}
         toast={toastItem}
-        className={cn(TYPE_STYLES[toastItem.type ?? ""], "rounded-2xl!")}
+        className={cn(
+          TYPE_STYLES[toastItem.type ?? ""],
+          "rounded-2xl! shadow-none!",
+        )}
       >
         <ToastContent
           className={cn(
-            "relative gap-2.5 overflow-hidden rounded-[inherit] px-3 py-2.5",
+            "gap-2.5 rounded-[inherit] px-3 py-2.5",
             compact ? "items-center" : "items-start",
           )}
         >
@@ -214,14 +215,6 @@ function ToastList() {
             <ToastAction className="mt-1.5 h-7! w-fit rounded-full border-current/30! bg-transparent! px-3! text-xs! text-current! hover:bg-current/10!" />
           </div>
           <ToastClose />
-          {timed && (
-            <span
-              aria-hidden
-              className="absolute inset-x-0 bottom-0 h-0.5 bg-current/10"
-            >
-              <span className="toast-progress block h-full bg-current opacity-50" />
-            </span>
-          )}
         </ToastContent>
       </Toast>
     );

@@ -23,6 +23,7 @@ const ConfirmDialog = ({
   pending = false,
   onConfirm,
   children,
+  cancelLabel = "Cancelar",
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -33,6 +34,7 @@ const ConfirmDialog = ({
   pending?: boolean;
   onConfirm: () => void;
   children?: ReactNode;
+  cancelLabel?: string;
 }) => {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -43,7 +45,7 @@ const ConfirmDialog = ({
         </AlertDialogHeader>
         {children}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
           <AlertDialogAction
             variant={destructive ? "destructive" : "default"}
             disabled={pending}

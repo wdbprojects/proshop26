@@ -6,7 +6,8 @@ import CatalogSidebar from "@/modules/sidebars/catalog-sidebar";
 
 const CatalogLayout = async ({ children }: LayoutPropsMain) => {
   const cookieStore = await cookies();
-  const defaultOpen = cookieStore.get("sidebar_state")?.value === "true";
+  const saved = cookieStore.get("sidebar_state")?.value;
+  const defaultOpen = saved === undefined ? true : saved === "true";
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
