@@ -12,7 +12,6 @@ export const updateFulfillmentSchema = z.object({
     "delivered",
     "cancelled",
   ]),
-  trackingNumber: z.string().trim().min(1).max(100).optional(),
 });
 
 export const manageOrdersQuerySchema = z.object({
@@ -28,4 +27,47 @@ export const manageOrdersQuerySchema = z.object({
 export const listOrdersQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(10),
+});
+
+const isHttpUrl = (value: string) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+const blankToNull = (value: string) => {
+  return value === "" ? null : value;
+};
+
+// omitted field = leave it alone; empty string = clear it
+export const dispatchSchema = z.object({
+  courierName: z.string().trim().max(100).transform(blankToNull).optional(),
+  courierPhone: z
+    .string()
+    .trim()
+    .refine((value) => value === "" || /^\+?[\d\s-]{1,20}$/.test(value), {
+      message: "Ingrese un teléfono válido",
+    })
+    .transform(blankToNull)
+    .optional(),
+  trackingUrl: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((value) => (value === "" ? null : new URL(value).href))
+    .optional(),
+  trackingNumber: z.string().trim().max(60).transform(blankToNull).optional(),
+  feeQuoteCents: z.number().int().min(0).max(10_000_000).nullable().optional(),
+});
+
+export const documentQuerySchema = z.object({
+  kind: z.enum(["bus_receipt", "delivery_proof"]),
+});
+
+export const documentParamsSchema = z.object({
+  id: z.uuid({ message: "Pedido no válido" }),
+  documentId: z.uuid({ message: "Foto no válida" }),
 });

@@ -33,6 +33,7 @@ const toValues = (input: AddressInput) => {
     reference: input.reference || null,
     latitude: input.latitude,
     longitude: input.longitude,
+    locality: input.locality,
   };
 };
 

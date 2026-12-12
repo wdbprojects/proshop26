@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
-import { FulfillmentStatus } from "@/config/type-schemas";
-import { FULFILLMENT_LABELS } from "@/lib/order-status";
+import { DeliveryMethod, FulfillmentStatus } from "@/config/type-schemas";
+import { fulfillmentLabel } from "@/lib/order-status";
 import { cn } from "cn";
 
 const STYLES: Record<FulfillmentStatus, string> = {
@@ -15,14 +15,16 @@ const STYLES: Record<FulfillmentStatus, string> = {
 
 const FulfillmentBadge = ({
   status,
+  method,
   className,
 }: {
   status: FulfillmentStatus;
+  method?: DeliveryMethod;
   className?: string;
 }) => {
   return (
     <Badge variant="outline" className={cn(STYLES[status], className)}>
-      {FULFILLMENT_LABELS[status]}
+      {fulfillmentLabel(status, method)}
     </Badge>
   );
 };

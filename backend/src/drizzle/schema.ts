@@ -11,3 +11,6 @@ export * from "./schemas/reviews.schema";
 export * from "./schemas/shipping.columns";
 export * from "./schemas/addresses.schema";
 export * from "./schemas/wishlist.schema";
+export * from "./schemas/delivery.schema";
+export * from "./schemas/shipping.columns";
+export * from "./schemas/order-extras.schema";

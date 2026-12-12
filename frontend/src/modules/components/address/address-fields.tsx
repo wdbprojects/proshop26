@@ -17,7 +17,9 @@ import {
 } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { DEPARTMENTS } from "@/config/departments";
+import { LOCAL_DEPARTMENT, LOCAL_LOCALITIES } from "@/config/departments";
+import { useDeliveryOptions } from "@/hooks/use-delivery-optons";
+import { distanceKm } from "@/lib/geo";
 import { useCurrentLocation } from "@/hooks/use-current-location";
 import { AddressFormValues } from "@/schemas/address-schemas";
 import LocationMap from "@/modules/components/address/location-map";
@@ -99,6 +101,20 @@ const AddressFields = ({
   const latitude = watch("latitude");
   const longitude = watch("longitude");
   const hasLocation = latitude !== null && longitude !== null;
+  const { data: options } = useDeliveryOptions();
+  const kmFromCenter =
+    latitude !== null && longitude !== null && options
+      ? distanceKm(
+          options.local.center.lat,
+          options.local.center.lng,
+          latitude,
+          longitude,
+        )
+      : null;
+  const outsideArea =
+    kmFromCenter !== null &&
+    options !== undefined &&
+    kmFromCenter > options.local.radiusKm;
 
   const handlePinChange = (lat: number, lng: number) => {
     setValue("latitude", lat, { shouldDirty: true });
@@ -165,13 +181,26 @@ const AddressFields = ({
         type="tel"
         autoComplete="tel"
       />
+      <Field className="gap-2">
+        <FieldLabel htmlFor="addr-city">Departmento</FieldLabel>
+        <Input
+          id="addr-department"
+          value={LOCAL_DEPARTMENT}
+          disabled
+          readOnly
+        />
+        <FieldDescription>
+          Por ahora, la entrega a domicilio solo está disponible en La Paz y El
+          Alto.
+        </FieldDescription>
+      </Field>
       <Controller
         control={control}
-        name="city"
+        name="locality"
         render={({ field, fieldState }) => {
           return (
             <Field className="gap-2" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="addr-city">Departmento</FieldLabel>
+              <FieldLabel htmlFor="addr-locality">Ciudad</FieldLabel>
               <Select
                 name={field.name}
                 value={field.value}
@@ -184,13 +213,13 @@ const AddressFields = ({
                   className="w-full"
                   aria-invalid={fieldState.invalid}
                 >
-                  <SelectValue placeholder="Seleccione un departamento" />
+                  <SelectValue placeholder="Seleccione la ciudad" />
                 </SelectTrigger>
                 <SelectContent>
-                  {DEPARTMENTS.map((department) => {
+                  {LOCAL_LOCALITIES.map((locality) => {
                     return (
-                      <SelectItem key={department} value={department}>
-                        {department}
+                      <SelectItem key={locality} value={locality}>
+                        {locality}
                       </SelectItem>
                     );
                   })}
@@ -204,17 +233,10 @@ const AddressFields = ({
           );
         }}
       />
-      {watch("city") && watch("city") !== "La Paz" && (
-        <p>
-          Por ahora, la entrega a domicilio solo está disponible en La Paz y El
-          Alto. Si su pedido es para otra ciudad, escríbanos antes de pagar para
-          coordinar el envío. Enviamos por flota a otras ciudades.
-        </p>
-      )}
       <TextField
         control={control}
         name="zone"
-        label="Ciudad, localidad o zona (opcional)"
+        label="Zona o barrio (opcional)"
         placeholder="Sopocachi"
       />
       <TextField
@@ -294,6 +316,17 @@ const AddressFields = ({
           onChange={handlePinChange}
           focus={focus}
         />
+        {outsideArea && kmFromCenter !== null && (
+          <p
+            role="status"
+            className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200"
+          >
+            Este punto está a unos {Math.round(kmFromCenter)} km de nuestra zona
+            de entrega habitual (La Paz y El Alto). Puede continuar, pero
+            deberemos coordinar la entrega con Ud.: le contactaremos por
+            teléfono o por el chat de su pedido.
+          </p>
+        )}
         <FieldDescription>
           Toque el mapa para colocar el marcador, o arrastrelo hasta su puerta
           de forma exacta. En un computador la ubicación puede ser imprecisa:

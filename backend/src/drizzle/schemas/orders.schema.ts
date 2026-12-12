@@ -55,6 +55,10 @@ export const orders = pgTable(
       .defaultNow()
       .notNull(),
     ...shippingColumns(),
+    shipCourierName: text("ship_courier_name"),
+    shipCourierPhone: text("ship_courier_phone"),
+    shipTrackingUrl: text("ship_tracking_url"),
+    shipFeeQuoteCents: integer("ship_fee_quote_cents"),
   },
   (table) => ({
     /* Scoped per provider so a Polar id and a future QR id can never collide, and so "has this already been processed" checks stay provider-aware. Postgres unique indexes allow multiple NULLs, so orders without a providerOrderId yet (shouldn't normally happen, but defensively) don't fight each other. */

@@ -6,9 +6,10 @@ import { IManagedOrder, PaymentStatus } from "@/config/type-schemas";
 import { cn, formatOrderWhen, formatPrice } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
-import FulfillmentBadge from "./fulfillment-badge";
+import FulfillmentBadge from "@/modules/components/orders/fulfillment-badge";
 import { buttonVariants } from "@/components/ui/button";
-import OrderQuickAction from "./order-quick-action";
+import OrderQuickAction from "@/modules/components/orders/order-quick-action";
+import DeliveryCell from "@/modules/components/orders/delivery-cell";
 
 const paymentVariant = (status: PaymentStatus) => {
   return status === "paid"
@@ -50,11 +51,9 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
     },
   },
   {
-    accessorKey: "shipCity",
-    header: "Ciudad",
-    cell: ({ row }) => {
-      return row.original.shipCity ?? "-";
-    },
+    id: "delivery",
+    header: "Entrega",
+    cell: ({ row }) => <DeliveryCell order={row.original} />,
   },
   {
     accessorKey: "totalCents",

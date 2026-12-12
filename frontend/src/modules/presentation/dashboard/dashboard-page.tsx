@@ -24,7 +24,7 @@ const DashboardPage = () => {
     <div className="space-y-6">
       <div className="space-y-1">
         <h1 className="text-2xl font-bold">
-          Bienvenido de nuevo {user?.name ? `, ${user.name}` : ""}
+          Bienvenido/a de nuevo{user?.name ? `, ${user.name}` : ""}
         </h1>
         <p className="text-muted-foreground flex items-center gap-2 text-sm">
           <span>Sesión iniciada como</span>

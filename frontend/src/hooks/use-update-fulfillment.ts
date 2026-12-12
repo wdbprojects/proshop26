@@ -1,26 +1,18 @@
 "use client";
 
-import { toast } from "@/components/ui/toast";
-import { FulfillmentStatus } from "@/config/type-schemas";
-import { apiFetch } from "@/lib/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-
-type NextStatus = FulfillmentStatus;
+import { apiFetch } from "@/lib/api";
+import { FulfillmentStatus } from "@/config/type-schemas";
+import { toast } from "@/components/ui/toast";
 
 export const useUpdateFulfillment = (orderId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({
-      status,
-      trackingNumber,
-    }: {
-      status: NextStatus;
-      trackingNumber?: string;
-    }) => {
+    mutationFn: ({ status }: { status: FulfillmentStatus }) => {
       return apiFetch(`/api/orders/${orderId}/fulfillment`, {
         method: "PATCH",
-        body: { status, trackingNumber },
+        body: { status },
       });
     },
     onSuccess: () => {

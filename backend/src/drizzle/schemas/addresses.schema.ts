@@ -22,6 +22,7 @@ export const addresses = pgTable(
     fullName: text("full_name").notNull(),
     phone: text("phone").notNull(),
     city: text("city").notNull(),
+    locality: text("locality"),
     zone: text("zone"),
     street: text("street"),
     reference: text("reference"),

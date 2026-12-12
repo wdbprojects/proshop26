@@ -11,8 +11,11 @@ import Link from "next/link";
 import { useUser } from "@/hooks/use-session";
 import FulfillmentBadge from "@/modules/components/orders/fulfillment-badge";
 import FulfillmentControls from "@/modules/components/orders/fulfillment-controls";
-import ShippingAddressCard from "./shipping-address-card";
 import { ripple } from "@/lib/ripple";
+import DeliveryCard from "@/modules/components/orders/delivery-card";
+import DispatchInfoCard from "@/modules/components/orders/dispatch-info-card";
+import OrderTimeline from "@/modules/components/orders/order-timeline";
+import StaffDispatchPanel from "./staff-dispatch-panel";
 
 const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
   const { order, isLoading, error } = useOrderDetails(orderId);
@@ -26,6 +29,8 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
   if (!order?.singleOrder) return <div>Pedido no encontrado...</div>;
 
   const { singleOrder } = order;
+  const documents = order.documents ?? [];
+  const events = order.events ?? [];
 
   return (
     <div>
@@ -107,6 +112,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
               {singleOrder.status === "paid" && (
                 <FulfillmentBadge
                   status={singleOrder.fulfillmentStatus}
+                  method={singleOrder.shipMethod}
                   className="w-fit px-6 py-3 lg:ml-auto"
                 />
               )}
@@ -133,12 +139,25 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
           </p>
         </div>
       </Card>
-      <ShippingAddressCard order={singleOrder} />
+      {/* DELIVERY, DISPATCH, TIMELINE */}
+      <DeliveryCard order={singleOrder} />
+      {!isStaff && (
+        <DispatchInfoCard order={singleOrder} documents={documents} />
+      )}
+      <OrderTimeline order={singleOrder} events={events} />
+
+      {isStaff &&
+        singleOrder.status === "paid" &&
+        singleOrder.fulfillmentStatus !== "cancelled" && (
+          <StaffDispatchPanel
+            key={singleOrder.updatedAt}
+            order={singleOrder}
+            documents={documents}
+          />
+        )}
+
       {isStaff && singleOrder.status === "paid" && (
-        <FulfillmentControls
-          orderId={singleOrder.id}
-          current={singleOrder.fulfillmentStatus}
-        />
+        <FulfillmentControls order={singleOrder} documents={documents} />
       )}
     </div>
   );

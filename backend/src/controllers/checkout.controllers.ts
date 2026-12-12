@@ -14,7 +14,8 @@ import { polarCreateCheckout } from "../lib/polar";
 import { and, eq } from "drizzle-orm";
 import { bnb, isBnbEnabled, toBoliviaDate } from "../lib/bnb";
 import { abandonQrSession, confirmQrPayment } from "../lib/bnb-payments";
-import { shippingAddressSchema } from "../validators/shipping.validators";
+import { resolveDelivery } from "../lib/delivery";
+
 import { checkoutBodySchema } from "../validators/checkout.validators";
 import { STORE_CURRENCY } from "../config/store";
 
@@ -29,19 +30,6 @@ const POLAR_MIN_CENTS = 500;
 const QR_SESSION_MINUTES = 30;
 // Short and plain: the bank documents no limits for gloss
 const QR_GLOSS_PREFIX = "Mercia";
-
-const shippingValues = (a: z.infer<typeof shippingAddressSchema>) => {
-  return {
-    shipFullName: a.fullName,
-    shipPhone: a.phone,
-    shipCity: a.city,
-    shipZone: a.zone || null,
-    shipStreet: a.street || null,
-    shipReference: a.reference || null,
-    shipLatitude: a.latitude,
-    shipLongitude: a.longitude,
-  };
-};
 
 // Checkout always works from the caller's persisted cart, never from the request body. Prices, availability and stock are re-read from the products table.
 const buildCheckoutFromCart = async (req: Request) => {
@@ -60,7 +48,7 @@ const buildCheckoutFromCart = async (req: Request) => {
     if (!row.active) {
       throw new ApiError(
         409,
-        `"${row.name}" ya no está disponible. Quitelo del carrito para continuar.`,
+        `"${row.name}" ya no está disponible. Quítelo del carrito para continuar.`,
       );
     }
     if (row.quantity > row.stock) {
@@ -99,18 +87,19 @@ export const createCheckout = async (
       throw new ApiError(503, "Los pagos no están configurados.");
     }
     const { shippingAddress } = checkoutBodySchema.parse(req.body);
+    const delivery = await resolveDelivery(shippingAddress);
     const { lines, totalCents, currencies } = await buildCheckoutFromCart(req);
     if (
       [...currencies].some((currency) => {
         return currency !== STORE_CURRENCY;
       })
     ) {
-      throw new ApiError(409, "Todos los productos deben tener precio en BOB.");
+      throw new ApiError(409, "Todos los productos deben tener precio en Bs.");
     }
     if (totalCents < POLAR_MIN_CENTS) {
       throw new ApiError(
         400,
-        "El pago con tarjeta require un total de al menos BOB 5.00",
+        "El pago con tarjeta requiere un total de al menos Bs. 5,00",
       );
     }
 
@@ -122,7 +111,7 @@ export const createCheckout = async (
         lines: lines,
         totalCents: totalCents,
         currency: STORE_CURRENCY,
-        ...shippingValues(shippingAddress),
+        ...delivery,
       })
       .returning();
 
@@ -184,6 +173,8 @@ export const createQrCheckout = async (
 
     const { shippingAddress } = checkoutBodySchema.parse(req.body);
 
+    const delivery = await resolveDelivery(shippingAddress);
+
     for (const old of previous) {
       await abandonQrSession(old);
     }
@@ -192,7 +183,7 @@ export const createQrCheckout = async (
     if (currencies.size !== 1 || !currencies.has(STORE_CURRENCY)) {
       throw new ApiError(
         409,
-        "El pago con QR require que todos los productos del carrito tengan precio en BOB.",
+        "El pago con QR requiere que todos los productos del carrito tengan precio en BOB.",
       );
     }
 
@@ -206,7 +197,7 @@ export const createQrCheckout = async (
         totalCents: totalCents,
         currency: STORE_CURRENCY,
         expiresAt: expiresAt,
-        ...shippingValues(shippingAddress),
+        ...delivery,
       })
       .returning();
 

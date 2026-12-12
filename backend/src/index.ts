@@ -28,6 +28,7 @@ import profileRouter from "./routes/profile.router";
 import addressRouter from "./routes/address.router";
 import devBnbRouter from "./routes/dev-bnb.router";
 import wishlistRouter from "./routes/wishlist.router";
+import deliveryRouter from "./routes/delivery.router";
 
 // app.set("trust proxy", 1);
 
@@ -107,6 +108,7 @@ app.use("/api/reviews", reviewRouter);
 app.use("/api/profile", profileRouter);
 app.use("/api/addresses", addressRouter);
 app.use("/api/wishlist", wishlistRouter);
+app.use("/api/delivery", deliveryRouter);
 
 // DEV ONLY: the env schema forbids BNB_MODE=fake in production
 if (ENV.BNB_MODE === "fake") {

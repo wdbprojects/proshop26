@@ -57,13 +57,24 @@ export const sendOrderShippedEmail = async (orderId: string) => {
   try {
     const row = await loadOrder(orderId);
     if (!row) return;
+    const order = row.order;
     await sendEmail({
       to: row.email,
       ...orderShippedTemplate({
         name: row.name,
         orderId: orderId,
-        trackingNumber: row.order.trackingNumber,
+        method: order.shipMethod,
         url: orderUrl(orderId),
+        courierName: order.shipCourierName,
+        courierPhone: order.shipCourierPhone,
+        trackingUrl: order.shipTrackingUrl,
+        trackingNumber: order.trackingNumber,
+        feeQuoteCents: order.shipFeeQuoteCents,
+        carrier: order.shipBusCarrier,
+        terminal: order.shipBusTerminal,
+        receiverName: order.shipReceiverName,
+        receiverCi: order.shipReceiverCi,
+        pickupAddress: ENV.PICKUP_ADDRESS ?? null,
       }),
     });
   } catch (err) {
