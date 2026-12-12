@@ -118,7 +118,7 @@ const LoginForm = ({ className, ...props }: ComponentProps<"div">) => {
           >
             <FieldGroup className="gap-4">
               <div className="flex flex-col items-center gap-2 text-center">
-                <h1 className="text-2xl font-bold">¡Bienvenido de nuevo!</h1>
+                <h1 className="text-2xl font-bold">¡Bienvenido/a de nuevo!</h1>
                 <p className="text-muted-foreground text-sm text-balance">
                   Ingrese su correo electrónico para iniciar sesión en su cuenta
                 </p>

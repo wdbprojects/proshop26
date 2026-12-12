@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { IAddress } from "@/config/type-schemas";
+import { LOCAL_DEPARTMENT } from "@/config/departments";
 
 const addressShape = {
   fullName: z
@@ -13,7 +14,8 @@ const addressShape = {
     .regex(/^\+?[\d\s-]{7,20}$/, {
       message: "Ingrese un número de teléfono válido",
     }),
-  city: z.string().min(1, { message: "Seleccione un departamento" }),
+  city: z.string(),
+  locality: z.string().min(1, { message: "Seleccione la ciudad" }),
   zone: z.string().trim().max(200),
   street: z.string().trim().max(160),
   reference: z.string().trim().max(300),
@@ -40,12 +42,9 @@ export type ShippingAddressValues = z.infer<typeof shippingAddressSchema>;
 export const addressFormSchema = z
   .object({
     ...addressShape,
-    label: z
-      .string()
-      .trim()
-      .max(40, {
-        message: "La etiqueta es demasiado larga, máximo 40 caracteres.",
-      }),
+    label: z.string().trim().max(40, {
+      message: "La etiqueta es demasiado larga, máximo 40 caracteres.",
+    }),
     isDefault: z.boolean(),
   })
   .refine(hasWayToFind, wayToFindIssue);
@@ -54,7 +53,7 @@ export type AddressFormValues = z.infer<typeof addressFormSchema>;
 export const emptyAddress: AddressFormValues = {
   fullName: "",
   phone: "",
-  city: "",
+  city: LOCAL_DEPARTMENT,
   zone: "",
   street: "",
   reference: "",
@@ -62,6 +61,7 @@ export const emptyAddress: AddressFormValues = {
   longitude: null,
   label: "",
   isDefault: false,
+  locality: "",
 };
 
 type AddressSource = {
@@ -73,6 +73,7 @@ type AddressSource = {
   reference: string | null;
   latitude: number | null;
   longitude: number | null;
+  locality: string | null;
 };
 
 // works for a saved address (null) and for form values (strings)
@@ -80,12 +81,13 @@ export const toShippingPayload = (a: AddressSource): ShippingAddressValues => {
   return {
     fullName: a.fullName,
     phone: a.phone,
-    city: a.city,
+    city: LOCAL_DEPARTMENT,
     zone: a.zone ?? "",
     street: a.street ?? "",
     reference: a.reference ?? "",
     latitude: a.latitude,
     longitude: a.longitude,
+    locality: a.locality ?? "",
   };
 };
 export const toFormValues = (a: IAddress): AddressFormValues => {

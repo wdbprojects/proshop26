@@ -39,7 +39,10 @@ const OrderItem = ({ order, summary }: { order: IOrder; summary: string }) => {
                   {order.status}
                 </Badge>
                 {order.status === "paid" && (
-                  <FulfillmentBadge status={order.fulfillmentStatus} />
+                  <FulfillmentBadge
+                    status={order.fulfillmentStatus}
+                    method={order.shipMethod}
+                  />
                 )}
               </div>
               <p className="text-muted-foreground mt-1 text-sm">

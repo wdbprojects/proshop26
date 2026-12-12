@@ -48,6 +48,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     paragraphs: ["Ofrecemos tres formas de recibir su pedido:"],
     items: [
       "Entrega a domicilio (por ahora solo en La Paz y El Alto): un mensajero lleva el pedido a la ubicación que usted marca en el mapa. El costo depende de la distancia y del tamaño del pedido; lo cotizamos con el mensajero y se lo informamos. Usted lo paga directamente al mensajero al recibir el pedido, por el medio que este acepte (efectivo, QR u otro). El pago del envío es una transacción entre usted y el mensajero, en la que no intervenimos.",
+      "Si el punto de entrega está a más de 20 km de nuestra zona habitual (La Paz y El Alto), coordinaremos con usted las condiciones de la entrega antes de despachar.",
       "Envío por flota (otras ciudades): despachamos su pedido con una empresa de transporte y le enviamos la guía de envío. Usted lo recoge en la terminal de destino y paga allí el flete («por pagar»). Debe presentar su documento de identidad.",
       "Recojo en tienda: sin costo, de [COMPLETAR: días] de 9:00 a 17:00, en [COMPLETAR: dirección]. Presente su número de pedido y su documento de identidad.",
       "Usted debe estar disponible y atender el teléfono que nos dio, porque el mensajero puede llamarle.",

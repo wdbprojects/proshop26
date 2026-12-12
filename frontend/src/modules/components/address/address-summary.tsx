@@ -2,7 +2,7 @@ import { IAddress } from "@/config/type-schemas";
 import { MapPinIcon } from "lucide-react";
 
 const AddressSummary = ({ address }: { address: IAddress }) => {
-  const line = [address.street, address.zone, address.city]
+  const line = [address.street, address.zone, address.locality ?? address.city]
     .filter(Boolean)
     .join(", ");
   return (

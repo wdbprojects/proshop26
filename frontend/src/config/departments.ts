@@ -9,3 +9,6 @@ export const DEPARTMENTS = [
   "Pando",
   "Chuquisaca",
 ];
+
+export const LOCAL_DEPARTMENT = "La Paz";
+export const LOCAL_LOCALITIES = ["La Paz", "El Alto"];

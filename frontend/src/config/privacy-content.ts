@@ -21,6 +21,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "Compras: pedidos, productos, montos, estado de pago y de envío, calificaciones y productos guardados en favoritos.",
       "Soporte: los mensajes del chat de su pedido.",
       "Datos técnicos: dirección IP y datos del navegador en los registros del servidor, con fines de seguridad.",
+      "Envío por flota: el nombre y el número de documento de identidad de quien recogerá el pedido en la terminal.",
+      "Fotos de comprobantes de envío y de entrega, que pueden mostrar datos de la entrega. Solo las vemos nosotros y Ud., y se sirven con enlaces temporales.",
     ],
   },
   {

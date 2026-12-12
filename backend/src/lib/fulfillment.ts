@@ -93,6 +93,13 @@ export const fulfillCheckoutSession = async (input: FulfillInput) => {
         shipReference: session.shipReference,
         shipLatitude: session.shipLatitude,
         shipLongitude: session.shipLongitude,
+        shipMethod: session.shipMethod,
+        shipLocality: session.shipLocality,
+        shipDistanceKm: session.shipDistanceKm,
+        shipBusCarrier: session.shipBusCarrier,
+        shipBusTerminal: session.shipBusTerminal,
+        shipReceiverName: session.shipReceiverName,
+        shipReceiverCi: session.shipReceiverCi,
       })
       .returning();
 
@@ -156,63 +163,3 @@ export const fulfillCheckoutSession = async (input: FulfillInput) => {
   }
   return true;
 };
-
-/* export const fulfillCheckoutSession = async (input: FulfillInput) => {
-  const {
-    provider,
-    sessionId,
-    providerOrderId,
-    providerCheckoutId,
-    providerReference,
-  } = input;
-
-  const fulfilledForUserId = await db.transaction(async (tx) => {
-    const [session] = await tx
-      .select()
-      .from(checkoutSession)
-      .where(eq(checkoutSession.id, sessionId))
-      .for("update");
-    // A Polar notification must never fulfill a QR session or vice versa
-    if (!session || session.paymentProvider !== provider) return null;
-
-    const [order] = await tx
-      .insert(orders)
-      .values({
-        userId: session.userId,
-        status: "paid",
-        paymentProvider: provider,
-        currency: session.currency,
-        totalCents: session.totalCents,
-        providerCheckoutId:
-          providerCheckoutId ?? session.providerCheckoutId ?? null,
-        ...(providerOrderId ? { providerOrderId } : {}),
-        ...(providerReference ? { providerReference } : {}),
-      })
-      .returning();
-
-    if (session.lines.length) {
-      await tx.insert(orderItems).values(
-        session.lines.map((line) => {
-          return {
-            orderId: order.id,
-            productId: line.productId,
-            quantity: line.quantity,
-            unitPriceCents: line.unitPriceCents,
-          };
-        }),
-      );
-    }
-    await tx.delete(checkoutSession).where(eq(checkoutSession.id, sessionId));
-    return session.userId;
-  });
-
-  if (fulfilledForUserId) {
-    //  Best effort: the order is already commited, a stale cart is smaller problem than a failed fulfillment
-    try {
-      await clearCartForUser(fulfilledForUserId);
-    } catch (err) {
-      console.error("Failed to clear cart after order fulfillment", err);
-    }
-  }
-  return fulfilledForUserId !== null;
-}; */

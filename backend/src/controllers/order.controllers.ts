@@ -9,6 +9,7 @@ import {
   UserRole,
   reviews,
   productImages,
+  orderDocuments,
 } from "../drizzle/schema";
 import { isStaff } from "../lib/roles";
 import { db } from "../drizzle/db";
@@ -23,7 +24,7 @@ import {
   sql,
   type SQL,
 } from "drizzle-orm";
-import { escapeLike } from "../lib/utils";
+import { deleteImageKitAsset, escapeLike } from "../lib/utils";
 import {
   getStreamChatServer,
   streamChatDisplayName,
@@ -41,91 +42,21 @@ import {
   manageOrdersQuerySchema,
   orderIdParamSchema,
   updateFulfillmentSchema,
+  dispatchSchema,
+  documentQuerySchema,
+  documentParamsSchema,
 } from "../validators/order.validators";
 import { sendOrderShippedEmail } from "../lib/order-emails";
+import {
+  countDocuments,
+  DOCUMENT_LABELS,
+  listOrderDocuments,
+  listOrderEvents,
+  logOrderEvent,
+} from "../lib/order-extras";
+import { detectImage, uploadPrivateFile } from "../lib/private-files";
 
 const ENV = getEnv();
-
-/* GET ALL ORDERS */
-// export const getAllOrders = async (
-//   req: Request,
-//   res: Response,
-//   next: NextFunction,
-// ) => {
-//   try {
-//     const user = req.session!.user;
-//     const { page, limit } = listOrdersQuerySchema.parse(req.query);
-//     const offset = (page - 1) * limit;
-
-//     const [orderRows, [{ total }]] = await Promise.all([
-//       db
-//         .select()
-//         .from(orders)
-//         .where(eq(orders.userId, userId))
-//         .orderBy(desc(orders.createdAt), desc(orders.id))
-//         .limit(limit)
-//         .offset(offset),
-//       db
-//         .select({ total: sql<number>`count(*)::int` })
-//         .from(orders)
-//         .where(eq(orders.userId, userId)),
-//     ]);
-
-//     const pagination = {
-//       page: page,
-//       limit: limit,
-//       total: total,
-//       totalPages: Math.max(1, Math.cell(total / limit)),
-//     };
-
-//     const orderIds = rows.map((order) => {
-//       return order.id;
-//     });
-
-//     // create the order Map
-//     const previewByOrder = new Map();
-
-//     // generate inner join to get orders & product details
-//     if (orderIds.length > 0) {
-//       const itemRows = await db
-//         .select({
-//           orderId: orderItems.orderId,
-//           quantity: orderItems.quantity,
-//           name: products.name,
-//           slug: products.slug,
-//           imageUrl: sql<
-//             string | null
-//           >`(select pi.url from product_images pi where pi.product_id = ${products.id} order by pi.is_primary desc, pi."order" asc limit 1)`,
-//         })
-//         .from(orderItems)
-//         .innerJoin(products, eq(orderItems.productId, products.id))
-//         .where(inArray(orderItems.orderId, orderIds))
-//         .orderBy(asc(orderItems.id));
-
-//       // generate loop for displaying
-//       for (const row of itemRows) {
-//         const list = previewByOrder.get(row.orderId) ?? [];
-//         list.push({
-//           name: row.name,
-//           slug: row.slug,
-//           quantity: row.quantity,
-//           imageUrl: row.imageUrl,
-//         });
-//         previewByOrder.set(row.orderId, list);
-//       }
-//     }
-//     const ordersPayload = rows.map((order) => {
-//       const result = {
-//         ...order,
-//         previewItems: previewByOrder.get(order.id) ?? [],
-//       };
-//       return result;
-//     });
-//     res.status(200).json({ orders: ordersPayload, pagination: pagination });
-//   } catch (err) {
-//     next(err);
-//   }
-// };
 
 export const getAllOrders = async (
   req: Request,
@@ -267,6 +198,11 @@ export const getSingleOrder = async (
       }),
     );
 
+    const [documents, events] = await Promise.all([
+      listOrderDocuments(singleOrder.id),
+      listOrderEvents(singleOrder.id, isStaff(user.role as UserRole)),
+    ]);
+
     res.status(200).json({
       singleOrder: singleOrder,
       canRate:
@@ -280,6 +216,8 @@ export const getSingleOrder = async (
           unitPriceCents: item.unitPriceCents,
           product: item.product,
           myRating: ratingByProduct.get(item.product.id) ?? null,
+          documents: documents,
+          events: events,
         };
       }),
     });
@@ -405,69 +343,11 @@ export const updateFulfillmentHandler = async (
 ) => {
   try {
     const { id } = orderIdParamSchema.parse(req.params);
-    const { status, trackingNumber } = updateFulfillmentSchema.parse(req.body);
-    // const updated = await db.transaction(async (tx) => {
-    //   // Lock the order row so two staff clicking at once can't both pass the transition check
-    //   const [current] = await tx
-    //     .select()
-    //     .from(orders)
-    //     .where(eq(orders.id, id))
-    //     .for("update");
-    //   if (!current) {
-    //     throw new ApiError(409, "Pedido no encontrado");
-    //   }
-    //   if (current.status !== "paid") {
-    //     throw new ApiError(409, "Solo se pueden despachar pedidos pagados");
-    //   }
-    //   if (!canTransition(current.fulfillmentStatus, status)) {
-    //     throw new ApiError(
-    //       409,
-    //       `No se puede pasar el pedido de ${current.fulfillmentStatus} a ${status}`,
-    //     );
-    //   }
-    //   // Cancelling puts the units back on the shelf
-    //   if (status === "cancelled") {
-    //     const lines = await tx
-    //       .select({
-    //         producetId: orderItems.productId,
-    //         quantity: orderItems.quantity,
-    //       })
-    //       .from(orderItems)
-    //       .where(eq(orderItems.orderId, id))
-    //       .orderBy(asc(orderItems.productId));
-    //     for (const line of lines) {
-    //       await tx
-    //         .update(products)
-    //         .set({ stock: sql`${products.stock} + ${line.quantity}` })
-    //         .where(eq(products.id, line.producetId));
-    //     }
-    //   }
-    //   const now = new Date();
-    //   const shippingNow =
-    //     status === "shipped" && current.fulfillmentStatus === "processing";
-
-    //   const [row] = await tx
-    //     .update(orders)
-    //     .set({
-    //       fulfillmentStatus: status,
-    //       updatedAt: now,
-    //       ...(status === "shipped"
-    //         ? { shippedAt: now, trackingNumber: trackingNumber ?? null }
-    //         : {}),
-    //       ...(status === "delivered" ? { deliveredAt: now } : {}),
-    //       // stepping back clears what the later steps recorded
-    //       ...(status === "unfulfilled" || status === "processing"
-    //         ? { shipped: null, trackingNumber: null }
-    //         : {}),
-    //       ...(status !== "delivered" ? { deliveredAt: null } : {}),
-    //     })
-    //     .where(eq(orders.id, id))
-    //     .returning();
-    //   return row;
-    // });
+    const { status } = updateFulfillmentSchema.parse(req.body);
+    const actor = req.session!.user;
 
     const result = await db.transaction(async (tx) => {
-      // lock the order row so two staff clicking at once can't both pass the transition check
+      // lock the order row so two staff clicking at once can't both pass the checks
       const [current] = await tx
         .select()
         .from(orders)
@@ -485,18 +365,50 @@ export const updateFulfillmentHandler = async (
           `No se puede pasar el pedido de «${FULFILLMENT_LABELS[current.fulfillmentStatus]}» a «${FULFILLMENT_LABELS[status]}»`,
         );
       }
-
-      if (
-        isBackwardMove(current.fulfillmentStatus, status) &&
-        req.session!.user.role !== "admin"
-      ) {
+      const backward = isBackwardMove(current.fulfillmentStatus, status);
+      if (backward && actor.role !== "admin") {
         throw new ApiError(
           403,
           "Solo un administrador puede revertir el estado de un pedido",
         );
       }
+      // what each delivery method needs before the next step
+      const method = current.shipMethod;
+      if (status === "shipped") {
+        if (method === "local" && !current.shipCourierName) {
+          throw new ApiError(
+            409,
+            "Ingrese el nombre del mensajero antes de marcar el pedido como enviado",
+          );
+        }
+        if (method === "bus") {
+          if (!current.trackingNumber) {
+            throw new ApiError(
+              409,
+              "Ingrese el número de guía antes de marcar el pedido como enviado",
+            );
+          }
+          if ((await countDocuments(tx, id, "bus_receipt")) === 0) {
+            throw new ApiError(
+              409,
+              "Suba la foto del comprobante de la flota antes de marcar el pedido como enviado",
+            );
+          }
+        }
+      }
+      if (
+        status === "delivered" &&
+        method === "local" &&
+        (await countDocuments(tx, id, "delivery_proof")) === 0
+      ) {
+        throw new ApiError(
+          409,
+          "Suba la foto del comprobante de entrega antes de marcar el pedido como entregado",
+        );
+      }
+
+      // Cancelling puts the units back on the shelf
       if (status === "cancelled") {
-        // cancelling puts the units back on the shelf
         const lines = await tx
           .select({
             productId: orderItems.productId,
@@ -514,32 +426,36 @@ export const updateFulfillmentHandler = async (
       }
 
       const now = new Date();
-      // only a real forward step to "shipped" records a date and a tracking number
-      const shippingNow =
-        status === "shipped" && current.fulfillmentStatus === "processing";
-
       const [row] = await tx
         .update(orders)
         .set({
           fulfillmentStatus: status,
           updatedAt: now,
-          ...(shippingNow
-            ? { shippedAt: now, trackingNumber: trackingNumber ?? null }
-            : {}),
+          ...(status === "shipped" ? { shippedAt: now } : {}),
           ...(status === "delivered" ? { deliveredAt: now } : {}),
-          // stepping back clears what the later steps recorded
+          // stepping back clears the dates only. the courier, guide number and photos stay, so nothing has to be typed again.
           ...(status === "unfulfilled" || status === "processing"
-            ? { shippedAt: null, trackingNumber: null }
+            ? { shippedAt: null }
             : {}),
           ...(status !== "delivered" ? { deliveredAt: null } : {}),
         })
         .where(eq(orders.id, id))
         .returning();
+
+      await logOrderEvent(tx, {
+        orderId: id,
+        actorId: actor.id,
+        type: "status",
+        fromStatus: current.fulfillmentStatus,
+        toStatus: status,
+        note: backward ? "Revertido por un administrador" : null,
+      });
+
       return { row: row, previous: current.fulfillmentStatus };
     });
-
     res.json({ order: result.row });
 
+    // only for a real step forward: undoing something never emails the customer again
     if (status === "shipped" && result.previous === "processing") {
       void sendOrderShippedEmail(id);
     }
@@ -593,6 +509,9 @@ export const listManagedOrdersHandler = async (
           shipCity: orders.shipCity,
           customerName: user.name,
           customerEmail: user.email,
+          shipMethod: orders.shipMethod,
+          shipLocality: orders.shipLocality,
+          shipDistanceKm: orders.shipDistanceKm,
         })
         .from(orders)
         .innerJoin(user, eq(orders.userId, user.id))
@@ -638,6 +557,217 @@ export const manageSummaryHandler = async (
       unfulfilled: row?.unfulfilled ?? 0,
       processing: row?.processing ?? 0,
     });
+  } catch (err) {
+    next(err);
+  }
+};
+
+const MAX_DOCUMENTS_PER_KIND = 5;
+
+// PATCH /api/orders/:id/dispatch - staff only. Saves courier / guide data without changing the status
+export const updateDispatchHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = orderIdParamSchema.parse(req.params);
+    const input = dispatchSchema.parse(req.body);
+    const actor = req.session!.user;
+
+    const row = await db.transaction(async (tx) => {
+      const [current] = await tx
+        .select()
+        .from(orders)
+        .where(eq(orders.id, id))
+        .for("update");
+      if (!current) {
+        throw new ApiError(404, "Pedido no encontrado");
+      }
+      if (current.status !== "paid") {
+        throw new ApiError(409, "Solo se pueden editar pedidos pagados");
+      }
+      if (current.fulfillmentStatus === "cancelled") {
+        throw new ApiError(409, "El pedido está cancelado");
+      }
+
+      const data: Partial<typeof orders.$inferInsert> = {};
+      if (input.courierName !== undefined)
+        data.shipCourierName = input.courierName;
+      if (input.courierPhone !== undefined)
+        data.shipCourierPhone = input.courierPhone;
+      if (input.trackingUrl !== undefined)
+        data.shipTrackingUrl = input.trackingUrl;
+      if (input.trackingNumber !== undefined)
+        data.trackingNumber = input.trackingNumber;
+      if (input.feeQuoteCents !== undefined)
+        data.shipFeeQuoteCents = input.feeQuoteCents;
+      if (Object.keys(data).length === 0) return current;
+
+      const [updated] = await tx
+        .update(orders)
+        .set({ ...data, updatedAt: new Date() })
+        .where(eq(orders.id, id))
+        .returning();
+      await logOrderEvent(tx, {
+        orderId: id,
+        actorId: actor.id,
+        type: "dispatch",
+        note: "Datos de despacho actializados",
+      });
+      return updated;
+    });
+    res.json({ order: row });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// POST /api/orders/:id/documents?kind=... - staff only. The body is the raw image
+export const uploadDocumentHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  let uploadedFileId: string | null = null;
+  try {
+    const { id } = orderIdParamSchema.parse(req.params);
+    const { kind } = documentQuerySchema.parse(req.query);
+    const actor = req.session!.user;
+
+    const body: unknown = req.body;
+    if (!Buffer.isBuffer(body) || body.length === 0) {
+      throw new ApiError(415, "Envíe una imagen JPG, PNG, or WebP");
+    }
+    const image = detectImage(body);
+    if (!image) {
+      throw new ApiError(
+        415,
+        "El archivo no es una imagen JPG, PNG or WebP válida",
+      );
+    }
+    const [order] = await db
+      .select({ status: orders.status })
+      .from(orders)
+      .where(eq(orders.id, id))
+      .limit(1);
+    if (!order) {
+      throw new ApiError(404, "Pedido no encontrado");
+    }
+    if (order.status !== "paid") {
+      throw new ApiError(409, "Solo se pueden subir fotos a pedidos pagados");
+    }
+    const uploaded = await uploadPrivateFile(
+      body,
+      `${kind}-${id.slice(0, 8)}.${image.ext}`,
+      image.mime,
+    );
+    uploadedFileId = uploaded.fileId;
+    const document = await db.transaction(async (tx) => {
+      await tx
+        .select({ id: orders.id })
+        .from(orders)
+        .where(eq(orders.id, id))
+        .for("update");
+      if ((await countDocuments(tx, id, kind)) >= MAX_DOCUMENTS_PER_KIND) {
+        throw new ApiError(
+          409,
+          `Puede subir hasta ${MAX_DOCUMENTS_PER_KIND} fotos de este tipo. Elimine una para subir otra.`,
+        );
+      }
+      const [row] = await tx
+        .insert(orderDocuments)
+        .values({
+          orderId: id,
+          kind: kind,
+          fileId: uploaded.fileId,
+          filePath: uploaded.filePath,
+          uploadedBy: actor.id,
+        })
+        .returning();
+      await logOrderEvent(tx, {
+        orderId: id,
+        actorId: actor.id,
+        type: "document",
+        note: `Foto subida: ${DOCUMENT_LABELS[kind]}`,
+      });
+      return row;
+    });
+
+    uploadedFileId = null; // saved: keep the file
+    res
+      .status(201)
+      .json({ document: { id: document.id, kind: document.kind } });
+  } catch (err) {
+    // the row was not saved, so don't leave an orphan file behind
+    if (uploadedFileId) {
+      try {
+        await deleteImageKitAsset(ENV, uploadedFileId);
+      } catch (cleanupErr) {
+        console.error(
+          `Failed to delete ImageKit asset ${uploadedFileId}`,
+          cleanupErr,
+        );
+      }
+    }
+    next(err);
+  }
+};
+
+// DELETE /api/orders/:id/documents/:documentId - staff only (admin only once delivered)
+export const deleteDocumentHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id, documentId } = documentParamsSchema.parse(req.params);
+    const actor = req.session!.user;
+
+    const removed = await db.transaction(async (tx) => {
+      const [order] = await tx
+        .select({ fulfillmentStatus: orders.fulfillmentStatus })
+        .from(orders)
+        .where(eq(orders.id, id))
+        .for("update");
+      if (!order) {
+        throw new ApiError(404, "Pedido no encontrado");
+      }
+      if (order.fulfillmentStatus === "delivered" && actor.role !== "admin") {
+        throw new ApiError(
+          403,
+          "Solo un administrador puede eliminar fotos de un pedido entregado",
+        );
+      }
+      const [doc] = await tx
+        .delete(orderDocuments)
+        .where(
+          and(
+            eq(orderDocuments.id, documentId),
+            eq(orderDocuments.orderId, id),
+          ),
+        )
+        .returning();
+      if (!doc) {
+        throw new ApiError(404, "Foto no encontrada");
+      }
+      await logOrderEvent(tx, {
+        orderId: id,
+        actorId: actor.id,
+        type: "document",
+        note: `Foto eliminada: ${DOCUMENT_LABELS[doc.kind]}`,
+      });
+      return doc;
+    });
+    res.json({ success: true });
+    try {
+      await deleteImageKitAsset(ENV, removed.fileId);
+    } catch (cleanupErr) {
+      console.error(
+        `Failed to delete ImageKit asset ${removed.fileId}`,
+        cleanupErr,
+      );
+    }
   } catch (err) {
     next(err);
   }

@@ -1,5 +1,5 @@
 import z from "zod";
-import { DEPARTMENTS } from "../lib/departments";
+import { LOCAL_DEPARTMENT, LOCAL_LOCALITIES } from "../config/delivery";
 
 export const shippingShape = {
   fullName: z
@@ -11,7 +11,10 @@ export const shippingShape = {
     .string()
     .trim()
     .regex(/^\+?[\d\s-]{7,20}$/, "Ingrese un número de teléfono válido"),
-  city: z.enum(DEPARTMENTS, { message: "Seleccione un departamento" }),
+  city: z.literal(LOCAL_DEPARTMENT, {
+    message: "La entrega a domicilio solo está disponible en La Paz y El Alto",
+  }),
+  locality: z.enum(LOCAL_LOCALITIES, { message: "Seleccione la ciudad" }),
   zone: z.string().trim().max(120).default(""),
   street: z.string().trim().max(160).default(""),
   reference: z.string().trim().max(300).default(""),

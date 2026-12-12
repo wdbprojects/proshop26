@@ -1,15 +1,20 @@
 "use client";
 
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiFetch } from "@/lib/api";
 import { toast } from "@/components/ui/toast";
 import { QrCheckoutData } from "@/config/type-schemas";
-import { apiFetch } from "@/lib/api";
-import { ShippingAddressValues } from "@/schemas/address-schemas";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { DeliveryPayload } from "@/schemas/delivery-schemas";
 import { ADDRESSES_QUERY_KEY } from "./use-addresses";
 
-type CheckoutInput = { address: ShippingAddressValues; save: boolean };
+type CheckoutInput = { delivery: DeliveryPayload; save: boolean };
 
-const saveAddressQuietly = async (address: ShippingAddressValues) => {
+// only door to door addresses can be saved
+
+const saveAddressQuietly = async (delivery: DeliveryPayload) => {
+  if (delivery.method !== "local") return;
+  const address: Record<string, unknown> = { ...delivery };
+  delete address.method;
   try {
     await apiFetch("/api/addresses", {
       method: "POST",
@@ -31,11 +36,11 @@ const onCheckoutError = (err: Error) => {
 // card, via Polar
 export const useCheckout = () => {
   return useMutation({
-    mutationFn: async ({ address, save }: CheckoutInput) => {
-      if (save) await saveAddressQuietly(address);
+    mutationFn: async ({ delivery, save }: CheckoutInput) => {
+      if (save) await saveAddressQuietly(delivery);
       return apiFetch<{ checkoutUrl: string }>("/api/checkout", {
         method: "POST",
-        body: { shippingAddress: address },
+        body: { shippingAddress: delivery },
       });
     },
     onSuccess: (data) => {
@@ -50,11 +55,11 @@ export const useCheckout = () => {
 export const useQrCheckout = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ address, save }: CheckoutInput) => {
-      if (save) await saveAddressQuietly(address);
+    mutationFn: async ({ delivery, save }: CheckoutInput) => {
+      if (save) await saveAddressQuietly(delivery);
       return apiFetch<QrCheckoutData>("/api/checkout/qr", {
         method: "POST",
-        body: { shippingAddress: address },
+        body: { shippingAddress: delivery },
       });
     },
     onSuccess: () => {

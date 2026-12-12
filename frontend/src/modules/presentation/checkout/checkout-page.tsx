@@ -6,11 +6,11 @@ import { useCartQuery } from "@/hooks/use-cart-query";
 import { useAddresses } from "@/hooks/use-addresses";
 import { useCheckoutMethods } from "@/hooks/use-checkout-method";
 import { useCheckout, useQrCheckout } from "@/hooks/use-checkout";
-import { PaymentMethod } from "@/config/type-schemas";
+import { DeliveryMethod, PaymentMethod } from "@/config/type-schemas";
 
 import { routes } from "@/config/routes";
 import ErrorCard from "@/components/shared/error-card";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { formatPrice } from "@/lib/utils";
 import EmptyCart from "@/modules/components/cart/empty-cart";
 import SavedAddressPicker from "@/modules/components/checkout/saved-address-picker";
@@ -27,6 +27,18 @@ import QrPayment from "@/modules/components/checkout/qr-payment";
 import PaymentMethodPicker from "@/modules/components/checkout/payment-method-picker";
 import PageSpinner from "@/components/shared/page-spinner";
 import CenteredPage from "@/components/shared/centered-page";
+import { useDeliveryOptions } from "@/hooks/use-delivery-optons";
+import { DeliveryPayload } from "@/schemas/delivery-schemas";
+import DeliveryMethodPicker from "@/modules/components/checkout/delivery-method-picker";
+import Link from "next/link";
+import BusForm from "@/modules/components/checkout/bus-form";
+import PickupForm from "@/modules/components/checkout/pickup-form";
+
+const FEE_NOTE: Record<DeliveryMethod, string> = {
+  local: "El envío se paga al mensajero al recibir el pedido.",
+  bus: "El flete se paga en la terminal al recoger.",
+  pickup: "Recoger en tienda no tiene costo.",
+};
 
 const CheckoutPage = () => {
   const router = useRouter();
@@ -34,11 +46,15 @@ const CheckoutPage = () => {
   const { data, isLoading, isError } = useCartQuery();
   const { data: addressData, isLoading: loadingAddresses } = useAddresses();
   const { data: methods, isLoading: loadingMethods } = useCheckoutMethods();
+  const { data: options, isLoading: loadingOptions } = useDeliveryOptions();
   const cardCheckout = useCheckout();
   const qrCheckout = useQrCheckout();
   // null = the customer hasn't chosen yet, so we fall back to the default
   const [choice, setChoice] = useState<string | null>(null);
   const [methodChoice, setMethodChoice] = useState<PaymentMethod | null>(null);
+  const [deliveryChoice, setDeliveryChoice] = useState<DeliveryMethod | null>(
+    null,
+  );
 
   // once a QR exists, this page is just the QR screen (the cart empties when it is paid)
   if (qrId) {
@@ -52,11 +68,11 @@ const CheckoutPage = () => {
     );
   }
 
-  if (isLoading || loadingAddresses || loadingMethods) {
+  if (isLoading || loadingAddresses || loadingMethods || loadingOptions) {
     return <PageSpinner />;
   }
 
-  if (isError) {
+  if (isError || !options) {
     return <ErrorCard />;
   }
 
@@ -69,6 +85,16 @@ const CheckoutPage = () => {
     );
   }
 
+  // delivery methods
+  const deliveryAvailable: DeliveryMethod[] = ["local"];
+  if (options.bus.destinations.length > 0) deliveryAvailable.push("bus");
+  if (options.pickup) deliveryAvailable.push("pickup");
+  const delivery: DeliveryMethod =
+    deliveryChoice && deliveryAvailable.includes(deliveryChoice)
+      ? deliveryChoice
+      : "local";
+
+  // saved door-to-door addresses (the list arrives default first)
   const saved = addressData?.addresses ?? [];
   const maxAddresses = addressData?.maxAddresses ?? 4;
   // the list arrives default first
@@ -83,6 +109,13 @@ const CheckoutPage = () => {
     return address.id === selectedId;
   });
 
+  const savedAddress =
+    delivery === "local"
+      ? saved.find((address) => address.id === selectedId)
+      : undefined;
+  const needsLocality = savedAddress !== undefined && !savedAddress.locality;
+
+  // payment methods
   const available: PaymentMethod[] = [];
   if (methods?.qr) available.push("qr");
   if (methods?.card) available.push("card");
@@ -95,10 +128,10 @@ const CheckoutPage = () => {
   const busy =
     qrCheckout.isPending || cardCheckout.isPending || cardCheckout.isSuccess;
 
-  const startPayment = (address: ShippingAddressValues, save: boolean) => {
+  const startPayment = (payload: DeliveryPayload, save: boolean) => {
     if (method === "qr") {
       qrCheckout.mutate(
-        { address, save },
+        { delivery: payload, save: save },
         {
           onSuccess: (qr) => {
             router.replace(`${routes.checkout}?qr=${qr.qrId}`);
@@ -106,14 +139,18 @@ const CheckoutPage = () => {
         },
       );
     } else if (method === "card") {
-      cardCheckout.mutate({ address, save });
+      cardCheckout.mutate({ delivery: payload, save: save });
     }
   };
 
-  const submitProps = selectedAddress
+  const submitProps = savedAddress
     ? {
         type: "button" as const,
-        onClick: () => startPayment(toShippingPayload(selectedAddress), false),
+        onClick: () =>
+          startPayment(
+            { method: "local", ...toShippingPayload(savedAddress) },
+            false,
+          ),
       }
     : { type: "submit" as const, form: "shipping-form" };
 
@@ -127,33 +164,98 @@ const CheckoutPage = () => {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>¿Dónde debemos entregar su pedido?</CardTitle>
+              <CardTitle>Forma de entrega</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <DeliveryMethodPicker
+                options={options}
+                available={deliveryAvailable}
+                selected={delivery}
+                onSelect={setDeliveryChoice}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                {delivery === "local"
+                  ? "¿Dónde debemos entregar su pedido?"
+                  : delivery === "bus"
+                    ? "Datos del envío por flota"
+                    : "Datos para el recojo"}
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              {saved.length > 0 && (
+              {delivery === "local" && (
                 <>
-                  <SavedAddressPicker
-                    addresses={saved}
-                    selectedId={selectedId}
-                    onSelect={setChoice}
-                  />
+                  {saved.length > 0 && (
+                    <>
+                      <SavedAddressPicker
+                        addresses={saved}
+                        selectedId={selectedId}
+                        onSelect={setChoice}
+                      />
+                      {needsLocality && (
+                        <p
+                          role="status"
+                          className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950 dark:text-amber-200"
+                        >
+                          Esta dirección no indica la ciudad (La Paz o El Alto).
+                          Edítela en{" "}
+                          <Link href={routes.addresses} className="underline">
+                            Direcciones
+                          </Link>{" "}
+                          o elija «Usar otra dirección».
+                        </p>
+                      )}
+                      <div className="flex justify-end">
+                        <Link
+                          href={routes.addresses}
+                          className={buttonVariants({
+                            variant: "link",
+                            size: "sm",
+                          })}
+                        >
+                          Administrar direcciones guardadas
+                        </Link>
+                      </div>
+                    </>
+                  )}
+                  {!savedAddress && (
+                    <ShippingForm
+                      canSave={saved.length < maxAddresses}
+                      onSubmit={(values, save) =>
+                        startPayment(
+                          { method: "local", ...toShippingPayload(values) },
+                          save,
+                        )
+                      }
+                    />
+                  )}
                 </>
               )}
-              {!selectedAddress && (
-                <ShippingForm
-                  canSave={saved.length < maxAddresses}
-                  onSubmit={(values, save) => {
-                    return startPayment(toShippingPayload(values), save);
-                  }}
+              {delivery === "bus" && (
+                <BusForm
+                  destinations={options.bus.destinations}
+                  onSubmit={(values) =>
+                    startPayment({ method: "bus", ...values }, false)
+                  }
+                />
+              )}
+              {delivery === "pickup" && options.pickup && (
+                <PickupForm
+                  pickup={options.pickup}
+                  onSubmit={(values) =>
+                    startPayment({ method: "pickup", ...values }, false)
+                  }
                 />
               )}
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>Método de pago</CardTitle>
-            </CardHeader>
+            <CardHeader>Método de pago</CardHeader>
             <CardContent>
               {method && methods ? (
                 <PaymentMethodPicker
@@ -203,10 +305,13 @@ const CheckoutPage = () => {
                 )}
               </span>
             </div>
+            <p className="text-muted-foreground text-xs">
+              {FEE_NOTE[delivery]}
+            </p>
             <Button
               size="lg"
               className="w-full"
-              disabled={busy || !method}
+              disabled={busy || !method || needsLocality}
               {...submitProps}
             >
               {busy ? (
@@ -230,6 +335,12 @@ const CheckoutPage = () => {
                 </>
               )}
             </Button>
+            <p>
+              Al continuar, Ud. acepta los{" "}
+              <Link href={routes.terms} target="_blank" className="underline">
+                Términos y condiciones
+              </Link>
+            </p>
           </CardContent>
         </Card>
       </div>

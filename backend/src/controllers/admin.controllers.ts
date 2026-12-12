@@ -17,7 +17,6 @@ import {
   productIdParamSchema,
   productUpdateSchema,
 } from "../validators/product.validators";
-import { isPrimary } from "node:cluster";
 
 const ENV = getEnv();
 const DEFAULT_LIMIT = 20;
@@ -376,7 +375,7 @@ export const deleteAdminProduct = async (
     if (Number(orderCount) > 0) {
       throw new ApiError(
         409,
-        "Este producto está en uno o más pedidos y no puede se puede eliminar. Desactívelo en su lugar.",
+        "Este producto está en uno o más pedidos y no se puede eliminar. Desactívelo en su lugar.",
       );
     }
 

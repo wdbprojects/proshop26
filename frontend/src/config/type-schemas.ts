@@ -169,6 +169,8 @@ export type OrderDetailsResponse = {
   items: IOrderItem[];
   singleOrder: Omit<IOrder, "previewItems">;
   canRate: boolean;
+  documents: IOrderDocument[];
+  events: IOrderEvent[];
 };
 
 export type ImageKitAuthResponse = {
@@ -214,6 +216,17 @@ export interface IOrder {
   shipReference: string | null;
   shipLatitude: number | null;
   shipLongitude: number | null;
+  shipMethod: DeliveryMethod;
+  shipLocality: string | null;
+  shipDistanceKm: number | null;
+  shipBusCarrier: string | null;
+  shipBusTerminal: string | null;
+  shipReceiveName: string | null;
+  shipReceiverCi: string | null;
+  shipCourierName: string | null;
+  shipCourierPhone: string | null;
+  shipTrackingUrl: string | null;
+  shipFeeQuoteCents: number | null;
 }
 
 export type IOrderProducts = Pick<
@@ -294,6 +307,7 @@ export interface IAddress {
   isDefault: boolean;
   createdAt: string;
   updatedAt: string;
+  locality: string | null;
 }
 
 export type AddressesResponse = {
@@ -314,12 +328,20 @@ export interface IManagedOrder {
   shipCity: string | null;
   customerName: string;
   customerEmail: string;
+  shipMethod: DeliveryMethod;
+  shipLocality: string | null;
+  shipDistanceKm: number | null;
 }
 
 export type OrdersResponse = {
-  orders: IOrder[],
-  pagination: {page: number; limit: number; total: number; totalPages: number}
-}
+  orders: IOrder[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+};
 
 export type ManagedOrdersResponse = {
   orders: IManagedOrder[];
@@ -393,3 +415,42 @@ export type QrStatusResponse =
 // WISHLIST
 export type WishlistResponse = { products: ProductType[] };
 export type WishlistIdsResponse = { ids: string[] };
+
+export type DeliveryMethod = "local" | "bus" | "pickup";
+
+export interface IBusDestination {
+  id: string;
+  carrier: string;
+  department: string;
+  city: string;
+  terminal: string;
+  notes: string | null;
+}
+
+export type DeliveryOptions = {
+  local: {
+    department: string;
+    localities: string[];
+    center: { lat: number; lng: number };
+    radiusKm: number;
+  };
+  pickup: { days: string; hours: string; address: string } | null;
+  bus: { destinations: IBusDestination[] };
+};
+
+export type OrderDocumentKind = "bus_receipt" | "delivery_proof";
+
+export interface IOrderDocument {
+  id: string;
+  kind: OrderDocumentKind;
+  createdAt: string;
+  url: string | null;
+}
+export interface IOrderEvent {
+  id: string;
+  type: "status" | "dispatch" | "document";
+  toStatus: FulfillmentStatus | null;
+  note: string | null;
+  actorName: string | null;
+  createdAt: string;
+}
