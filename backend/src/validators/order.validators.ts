@@ -29,12 +29,17 @@ export const listOrdersQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
-const isHttpUrl = (value: string) => {
+const normalizeUrl = (value: string): string | null => {
+  const withScheme = /^[a-z][a-z0-9+.-]/i.test(value)
+    ? value
+    : `https://${value}`;
   try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
+    const url = new URL(withScheme);
+    return url.protocol === "http" || url.protocol === "https:"
+      ? url.href
+      : null;
   } catch {
-    return false;
+    return null;
   }
 };
 
@@ -56,8 +61,11 @@ export const dispatchSchema = z.object({
   trackingUrl: z
     .string()
     .trim()
-    .max(300)
-    .refine((value) => (value === "" ? null : new URL(value).href))
+    .max(300, "El enlace es demasiado largo")
+    .refine((value) => value === "" || normalizeUrl(value) !== null, {
+      message: "Ingrese un enlace válido, por ejemplo https://...",
+    })
+    .transform((value) => (value === "" ? null : normalizeUrl(value)))
     .optional(),
   trackingNumber: z.string().trim().max(60).transform(blankToNull).optional(),
   feeQuoteCents: z.number().int().min(0).max(10_000_000).nullable().optional(),

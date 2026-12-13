@@ -15,7 +15,8 @@ import { ripple } from "@/lib/ripple";
 import DeliveryCard from "@/modules/components/orders/delivery-card";
 import DispatchInfoCard from "@/modules/components/orders/dispatch-info-card";
 import OrderTimeline from "@/modules/components/orders/order-timeline";
-import StaffDispatchPanel from "./staff-dispatch-panel";
+import StaffDispatchPanel from "@/modules/components/orders/staff-dispatch-panel";
+import { paymentLabel } from "@/lib/order-status";
 
 const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
   const { order, isLoading, error } = useOrderDetails(orderId);
@@ -30,6 +31,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
 
   const { singleOrder } = order;
   const documents = order.documents ?? [];
+
   const events = order.events ?? [];
 
   return (
@@ -64,14 +66,6 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
                   : "Fecha no disponible"}
               </p>
 
-              {singleOrder.trackingNumber && (
-                <p className="text-foreground/70 mt-1 text-sm">
-                  Seguimiento:{" "}
-                  <span className="font-mono font-semibold">
-                    {singleOrder.trackingNumber}
-                  </span>
-                </p>
-              )}
               {singleOrder.shippedAt && (
                 <p className="text-foreground/70 mt-1 text-sm">
                   Enviado el{" "}
@@ -96,7 +90,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
             <div className="border-card/40 flex flex-col gap-3 border-t pt-4 lg:border-t-0 lg:pt-0 lg:text-right">
               <Badge
                 className={cn(
-                  "w-fit px-6 py-3 capitalize lg:ml-auto",
+                  "w-fit px-6 py-3 lg:ml-auto",
                   order.singleOrder.status === "paid"
                     ? "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300"
                     : order.singleOrder.status === "pending"
@@ -107,7 +101,7 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
                 )}
                 variant="outline"
               >
-                {order?.singleOrder?.status}
+                {paymentLabel(singleOrder.status)}
               </Badge>
               {singleOrder.status === "paid" && (
                 <FulfillmentBadge

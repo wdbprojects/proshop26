@@ -1,6 +1,7 @@
 import ImageKit, { toFile } from "@imagekit/nodejs";
 import { getEnv } from "../config/env";
 import { Buffer } from "node:buffer";
+import { createHmac } from "node:crypto";
 
 const ENV = getEnv();
 const client = new ImageKit({ privateKey: ENV.IMAGEKIT_PRIVATE_KEY });
@@ -55,10 +56,11 @@ export const uploadPrivateFile = async (
 
 // a link that stops working after `expiresInSeconds`
 export const signedFileUrl = (filePath: string, expiresInSeconds = 3600) => {
-  return client.helper.buildSrc({
-    urlEndpoint: ENV.IMAGEKIT_URL_ENDPOINT,
-    src: filePath,
-    signed: true,
-    expiresIn: expiresInSeconds,
-  });
+  const endpoint = `${ENV.IMAGEKIT_URL_ENDPOINT.replace(/\/+$/, "")}/`;
+  const relative = filePath.replace(/^\/+/, "");
+  const expires = Math.floor(Date.now() / 1000) + expiresInSeconds;
+  const signature = createHmac("sha1", ENV.IMAGEKIT_PRIVATE_KEY)
+    .update(`${relative}${expires}`)
+    .digest("hex");
+  return `${endpoint}${relative}?ik-t=${expires}&ik-s=${signature}`;
 };

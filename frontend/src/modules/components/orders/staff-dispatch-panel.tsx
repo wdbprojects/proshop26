@@ -44,7 +44,7 @@ const CopyRow = ({ label, value }: { label: string; value: string }) => {
   return (
     <div className="flex items-center justify-between gap-2">
       <span>
-        <span className="font-medium">{label}</span> {value}
+        <span className="font-medium">{label}:</span> {value}
       </span>
       <Button
         type="button"
@@ -169,7 +169,7 @@ const StaffDispatchPanel = ({
                   Teléfono del mensajero
                 </FieldLabel>
                 <Input
-                  id="d-courier"
+                  id="d-phone"
                   type="tel"
                   value={values.courierPhone}
                   onChange={(event) => set("courierPhone", event.target.value)}
@@ -214,20 +214,20 @@ const StaffDispatchPanel = ({
               {order.shipBusTerminal && (
                 <CopyRow label="Terminal" value={order.shipBusTerminal} />
               )}
-              {order.shipReceiveName && (
-                <CopyRow label="Recoge" value={order.shipReceiveName} />
+              {order.shipReceiverName && (
+                <CopyRow label="Recoge" value={order.shipReceiverName} />
               )}
               {order.shipReceiverCi && (
                 <CopyRow label="CI" value={order.shipReceiverCi} />
               )}
             </div>
-            <p>
+            <p className="text-muted-foreground text-xs">
               Para marcar «Enviado por flota» ingrese el número de guía,
               guárdelo y suba la foto del comprobante.
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field className="gap-2">
-                <FieldLabel htmlFor="d-guide">Múmero de guía *</FieldLabel>
+                <FieldLabel htmlFor="d-guide">Número de guía *</FieldLabel>
                 <Input
                   id="d-guide"
                   value={values.trackingNumber}
@@ -301,6 +301,7 @@ const StaffDispatchPanel = ({
                       variant="destructive"
                       aria-label="Eliminar foto"
                       className="absolute -top-2 -right-2 size-6"
+                      onClick={() => setDeleting(doc)}
                     >
                       <Trash2Icon className="size-3" />
                     </Button>

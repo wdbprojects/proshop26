@@ -216,10 +216,10 @@ export const getSingleOrder = async (
           unitPriceCents: item.unitPriceCents,
           product: item.product,
           myRating: ratingByProduct.get(item.product.id) ?? null,
-          documents: documents,
-          events: events,
         };
       }),
+      documents: documents,
+      events: events,
     });
   } catch (error) {
     next(error);
@@ -613,7 +613,7 @@ export const updateDispatchHandler = async (
         orderId: id,
         actorId: actor.id,
         type: "dispatch",
-        note: "Datos de despacho actializados",
+        note: "Datos de despacho actualizados",
       });
       return updated;
     });

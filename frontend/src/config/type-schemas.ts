@@ -221,7 +221,7 @@ export interface IOrder {
   shipDistanceKm: number | null;
   shipBusCarrier: string | null;
   shipBusTerminal: string | null;
-  shipReceiveName: string | null;
+  shipReceiverName: string | null;
   shipReceiverCi: string | null;
   shipCourierName: string | null;
   shipCourierPhone: string | null;

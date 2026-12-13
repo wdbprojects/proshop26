@@ -118,7 +118,7 @@ const DeliveryCard = ({ order }: { order: Omit<IOrder, "previewItems"> }) => {
             </p>
             <p>
               <span className="font-medium">Recoge:</span>{" "}
-              {order.shipReceiveName} (CI {order.shipReceiverCi})
+              {order.shipReceiverName} (CI {order.shipReceiverCi})
             </p>
             <p className="text-muted-foreground pt-2 text-xs">
               El flete se paga en la terminal al recoger el pedido. Quien recoja
