@@ -30,7 +30,7 @@ export const listOrdersQuerySchema = z.object({
 });
 
 const normalizeUrl = (value: string): string | null => {
-  const withScheme = /^[a-z][a-z0-9+.-]/i.test(value)
+  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(value)
     ? value
     : `https://${value}`;
   try {
