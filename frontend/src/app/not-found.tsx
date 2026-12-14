@@ -20,7 +20,7 @@ const LoadingPage = async () => {
         </EmptyMedia>
         <EmptyTitle className="text-2xl">404: Página no encontrada</EmptyTitle>
         <EmptyDescription className="text-base">
-          Esta página no existe o fue movida. Volvamos al inicio
+          Esta página no existe o fue movida. Volvamos al inicio.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent className="mt-4 flex-row justify-center gap-2">
