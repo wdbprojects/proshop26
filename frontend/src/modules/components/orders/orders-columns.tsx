@@ -10,6 +10,7 @@ import FulfillmentBadge from "@/modules/components/orders/fulfillment-badge";
 import { buttonVariants } from "@/components/ui/button";
 import OrderQuickAction from "@/modules/components/orders/order-quick-action";
 import DeliveryCell from "@/modules/components/orders/delivery-cell";
+import { paymentLabel } from "@/lib/order-status";
 
 const paymentVariant = (status: PaymentStatus) => {
   return status === "paid"
@@ -80,7 +81,7 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
             className="capitalize"
             variant={paymentVariant(row.original.status)}
           >
-            {row.original.status}
+            {paymentLabel(row.original.status)}
           </Badge>
         </div>
       );
