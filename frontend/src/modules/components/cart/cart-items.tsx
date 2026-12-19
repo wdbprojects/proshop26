@@ -22,7 +22,7 @@ import {
   Trash2Icon,
 } from "lucide-react";
 import SummaryTotals from "@/modules/components/cart/summary-totals";
-import { useToggleWishlist } from "@/hooks/use-wishlist";
+import { useToggleWishlist, useWishlistIds } from "@/hooks/use-wishlist";
 import { toast } from "@/components/ui/toast";
 import { cartSavingsCents } from "@/lib/cart-savings";
 import { Badge } from "@/components/ui/badge";
@@ -78,11 +78,14 @@ const QuantityStepper = ({
   item: ICartItemHydrated;
   setQuantity: (cartItemId: string, quantity: number) => void;
 }) => {
+  const atMax = item.quantity >= 99 || item.quantity >= item.stock;
+
   return (
-    <div className="inline-flex items-center rounded-2xl border">
+    <div className="inline-grid grid-cols-[2.25rem_2rem_2.25rem] items-center rounded-2xl border">
       <Button
         variant="ghost"
         size="icon-sm"
+        className="justify-self-center"
         aria-label={
           item.quantity <= 1 ? "Quitar del carrito" : "Disminuir cantidad"
         }
@@ -95,13 +98,16 @@ const QuantityStepper = ({
         )}
       </Button>
       <span
-        className="min-w-8 text-center text-sm font-medium tabular-nums"
+        className="text-center text-sm font-medium tabular-nums"
         aria-live="polite"
       >
         {item.quantity}
       </span>
       <Button
         variant="ghost"
+        size="icon-sm"
+        className="justify-self-center"
+        aria-label="Aumentar cantidad"
         onClick={() => {
           setQuantity(item.id, Math.min(item.stock, item.quantity + 1));
         }}
@@ -112,34 +118,67 @@ const QuantityStepper = ({
   );
 };
 
-const MoveToWishList = ({
+const WishlistAction = ({
   item,
   removeItem,
-  textSize = "sm",
 }: {
   item: ICartItemHydrated;
   removeItem: (cartItemId: string) => void;
-  textSize: ButtonSize;
 }) => {
+  const { has } = useWishlistIds();
   const toggle = useToggleWishlist();
+  const saved = has(item.productId);
+  const soldOut = item.stock <= 0;
+
+  if (soldOut) {
+    return (
+      <Button
+        variant="outline"
+        size="xs"
+        disabled={toggle.isPending}
+        onClick={() => {
+          // already a favorite: nothing to save, just take it out of the cart
+          if (saved) {
+            removeItem(item.id);
+            toast.add({ type: "success", title: "Movido a favoritos" });
+            return;
+          }
+          toggle.mutate(
+            { productId: item.productId, save: true },
+            {
+              onSuccess: () => {
+                removeItem(item.id);
+                toast.add({ type: "success", title: "Movido a favoritos" });
+              },
+            },
+          );
+        }}
+      >
+        Mover a favoritos
+      </Button>
+    );
+  }
+
   return (
     <Button
-      variant="secondary"
-      size={textSize}
+      variant="outline"
+      size="xs"
       disabled={toggle.isPending}
       onClick={() => {
         toggle.mutate(
-          { productId: item.productId, save: true },
+          { productId: item.productId, save: !saved },
           {
             onSuccess: () => {
-              removeItem(item.id);
-              toast.add({ type: "success", title: "Movido a favoritos" });
+              toast.add({
+                type: "success",
+                title: saved ? "Quitado de favoritos" : "Guardado en favoritos",
+              });
             },
           },
         );
       }}
     >
-      Mover a favoritos
+      {saved ? "Quitar de favoritos" : "Guardar en favoritos"}
     </Button>
   );
 };
@@ -282,11 +321,7 @@ const CartItems = ({
                           Eliminar
                         </Button>
                         {data?.session && (
-                          <MoveToWishList
-                            item={item}
-                            removeItem={removeItem}
-                            textSize="xs"
-                          />
+                          <WishlistAction item={item} removeItem={removeItem} />
                         )}
                       </div>
                     </div>

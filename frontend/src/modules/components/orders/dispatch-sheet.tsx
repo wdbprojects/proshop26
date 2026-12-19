@@ -8,6 +8,7 @@ import { formatOrderWhen, formatPrice } from "@/lib/utils";
 import { createPortal } from "react-dom";
 import { BRAND_NAME } from "@/config/brand";
 import { DELIVERY_METHOD_LABELS } from "@/lib/order-status";
+import { addressLine } from "@/lib/address-line";
 
 const Line = ({
   label,
@@ -46,14 +47,13 @@ const DispatchSheet = ({
     order.shipLatitude !== null && order.shipLongitude !== null
       ? `https://www.google.com/maps/search/?api=1&query=${order.shipLatitude},${order.shipLongitude}`
       : null;
-  const address = [
+  const address = addressLine([
     order.shipStreet,
     order.shipZone,
     order.shipLocality,
     order.shipCity,
-  ]
-    .filter(Boolean)
-    .join(", ");
+  ]);
+
   const fee =
     order.shipFeeQuoteCents !== null
       ? formatPrice(order.shipFeeQuoteCents, order.currency)

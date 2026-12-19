@@ -29,7 +29,7 @@ const OrderDetailsPage = ({ orderId }: { orderId: string }) => {
   }
 
   return (
-    <div className="space-y-4 p-4 text-left">
+    <div className="space-y-4 text-left">
       <OrderDetailsTop orderId={orderId} />
       {/* SECOND PART - TABS */}
       <div>

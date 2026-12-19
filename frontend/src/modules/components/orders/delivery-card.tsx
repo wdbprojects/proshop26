@@ -10,6 +10,7 @@ import { BusIcon, MapPinIcon, NavigationIcon, StoreIcon } from "lucide-react";
 import LocationMap from "../address/location-map";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
+import { addressLine } from "@/lib/address-line";
 
 const ICONS = { local: MapPinIcon, bus: BusIcon, pickup: StoreIcon };
 
@@ -48,14 +49,12 @@ const DeliveryCard = ({ order }: { order: Omit<IOrder, "previewItems"> }) => {
         {order.shipMethod === "local" && (
           <>
             <p>
-              {[
+              {addressLine([
                 order.shipStreet,
                 order.shipZone,
                 order.shipLocality,
                 order.shipCity,
-              ]
-                .filter(Boolean)
-                .join(", ")}
+              ])}
             </p>
             {order.shipReference && (
               <p className="text-muted-foreground italic">

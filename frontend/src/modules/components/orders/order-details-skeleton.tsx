@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const OrderDetailsSkeleton = () => {
   return (
-    <div className="space-y-4 p-4">
+    <div className="space-y-4">
       <Skeleton className="h-9 w-40" />
       <Card className="overflow-hidden">
         <div className="px-5 py-6 sm:px-8 sm:py-8">
