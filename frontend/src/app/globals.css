@@ -238,3 +238,23 @@ input::-ms-clear {
     margin-bottom: 0px;
   }
 }
+
+/* WHATSAPP */
+@page {
+  margin: 12mm;
+}
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .print-sheet,
+  .print-sheet * {
+    visibility: visible !important;
+  }
+  .print-sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

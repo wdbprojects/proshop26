@@ -15,7 +15,6 @@ import { DELIVERY_SHORT, ONLINE_DISCOUNT_PERCENT } from "@/config/store";
 import ProductRatings from "@/modules/components/products/product-ratings";
 import PriceBlock from "@/modules/components/products/price-block";
 import WishlistButton from "@/modules/components/wishlist/wishlist-button";
-import { Badge } from "@/components/ui/badge";
 
 const LOW_STOCK = 5;
 
@@ -79,7 +78,7 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
           // </Badge>
         )}
         {outOfStock && (
-          <span className="bg-background/90 absolute inset-x-0 top-1/2 -translate-y-1 py-1 text-center text-sm font-semibold">
+          <span className="bg-background/75 absolute inset-x-0 top-1/2 -translate-y-1 py-1 text-center text-sm font-semibold">
             Agotado
           </span>
         )}
@@ -139,6 +138,8 @@ const CatalogProductCard = ({ product }: { product: ProductType }) => {
             }}
           >
             {outOfStock ? (
+              <span>Agotado</span>
+            ) : addToCart.isPending ? (
               <>
                 <Spinner className="size-3" />
                 <span>Agregando...</span>

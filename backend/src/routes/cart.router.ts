@@ -9,6 +9,11 @@ import {
 
 const router = Router();
 
+router.use((_req, res, next) => {
+  res.setHeader("Cache-Control", "no-store");
+  next();
+});
+
 // every cart needs to know "whose cart is this" first
 router.use(resolveCart);
 

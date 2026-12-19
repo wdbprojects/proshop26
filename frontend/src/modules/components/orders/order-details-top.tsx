@@ -17,6 +17,8 @@ import DispatchInfoCard from "@/modules/components/orders/dispatch-info-card";
 import OrderTimeline from "@/modules/components/orders/order-timeline";
 import StaffDispatchPanel from "@/modules/components/orders/staff-dispatch-panel";
 import { paymentLabel } from "@/lib/order-status";
+import StaffShareActions from "@/modules/components/orders/staff-share-actions";
+import DispatchSheet from "@/modules/components/orders/dispatch-sheet";
 
 const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
   const { order, isLoading, error } = useOrderDetails(orderId);
@@ -139,6 +141,15 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
         <DispatchInfoCard order={singleOrder} documents={documents} />
       )}
       <OrderTimeline order={singleOrder} events={events} />
+
+      {isStaff &&
+        singleOrder.status === "paid" &&
+        singleOrder.fulfillmentStatus !== "cancelled" && (
+          <>
+            <StaffShareActions order={singleOrder} items={order.items} />
+            <DispatchSheet order={singleOrder} items={order.items} />
+          </>
+        )}
 
       {isStaff &&
         singleOrder.status === "paid" &&

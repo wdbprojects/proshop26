@@ -27,6 +27,9 @@ export interface ICartItemHydrated {
   currency: string;
   stock: number;
   image: string | null;
+  brand: string | null;
+  listPriceCents: number;
+  discountPercent: number;
 }
 
 export interface ICart {

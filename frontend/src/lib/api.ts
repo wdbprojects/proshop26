@@ -23,20 +23,24 @@ export const apiFetch = async <T = unknown>(
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
-    const data = await response.json();
+    const text = await response.text();
+    let data: { error?: unknown } | null = null;
+    if (text) {
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = null;
+      }
+    }
+
     if (!response.ok) {
       const msg =
         typeof data?.error === "string"
           ? data.error
-          : typeof data?.message === "string"
-            ? data.message
-            : response.statusText;
-      const err = new Error(
-        typeof msg === "string" ? msg : "La solicitud falló",
-      );
-      throw err;
+          : "No se pudo completar la solicitud. Intente de nuevo. ";
+      throw new Error(msg);
     }
-    return data;
+    return data as T;
   } catch (err) {
     console.log(`Error from apiFetch catch(): ${err}`);
     if (err instanceof TypeError) {

@@ -55,9 +55,13 @@ const MobileMenu = () => {
         </SheetHeader>
 
         <nav className="flex flex-col px-3">
-          <Link href={routes.catalog} onClick={close} className="linkClass">
+          <Link
+            href={routes.catalog}
+            onClick={close}
+            className="linkClass mb-3 flex items-center justify-start gap-2.5 pl-3"
+          >
             <ShoppingBagIcon className="size-5" />
-            <span>Catálogo</span>
+            <span className="text-[16px]">Catálogo</span>
           </Link>
           {user &&
             accountLinks.map((item) => {
@@ -77,7 +81,7 @@ const MobileMenu = () => {
 
         <div className="mt-auto space-y-3 border-t p-4">
           <div className="flex items-center justify-between px-1 text-sm">
-            <span>Modo obscuro</span>
+            <span>Modo oscuro</span>
             <DarkMode />
           </div>
           {user ? (

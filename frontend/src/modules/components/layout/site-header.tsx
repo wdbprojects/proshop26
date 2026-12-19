@@ -64,9 +64,6 @@ const SiteHeader = ({ sidebar }: { sidebar?: "dashboard" | "catalog" }) => {
                 onPointerDown={ripple}
                 className={cn(
                   buttonVariants({ variant: "default", size: "sm" }),
-                  // (pathname.startsWith(routes.catalog) ||
-                  //   pathname.startsWith(routes.products)) &&
-                  //   "bg-muted",
                 )}
               >
                 Catálogo

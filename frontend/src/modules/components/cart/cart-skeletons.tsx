@@ -5,7 +5,7 @@ const CartSkeleton = ({ lines = 3 }: { lines: number }) => {
   const n = Math.min(Math.max(lines, 3), 8);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
       <ul className="space-y-4">
         {Array.from({ length: n }).map((_, index) => {
           return (

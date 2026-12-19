@@ -11,6 +11,9 @@ import {
   useCartQuery,
 } from "@/hooks/use-cart-query";
 import { routes } from "@/config/routes";
+import { toast } from "@/components/ui/toast";
+import { cartHasIssues } from "@/lib/cart-issues";
+import { fetchCart } from "@/hooks/use-cart-query";
 
 export const useCartPage = () => {
   const [checkoutLoading, startCheckoutTransition] = useTransition();
@@ -21,7 +24,7 @@ export const useCartPage = () => {
     data: cartData,
     isLoading: cartLoading,
     isError: cartError,
-  } = useCartQuery();
+  } = useCartQuery({ poll: true });
 
   const items = cartData?.cart.items ?? [];
 
@@ -65,7 +68,15 @@ export const useCartPage = () => {
                 item.id === cartItemId ? { ...item, quantity: quantity } : item,
               ),
       })),
-    onError: (_err, _vars, context) => rollback(context?.previous),
+    onError: (err: Error, _vars, context) => {
+      rollback(context?.previous);
+      queryClient.invalidateQueries({ queryKey: CART_QUERY_KEY });
+      toast.add({
+        type: "error",
+        title: "Error",
+        description: err.message || "No se pudo actualizar el carrito",
+      });
+    },
     onSuccess: (data) => queryClient.setQueryData(CART_QUERY_KEY, data),
   });
 
@@ -96,35 +107,35 @@ export const useCartPage = () => {
   const subTotal = cartData?.cart.itemsPriceCents ?? 0;
 
   const checkout = () => {
-    startCheckoutTransition(() => {
+    startCheckoutTransition(async () => {
+      // always look at the real stock first, never at what is on screen
+      let fresh;
+      try {
+        fresh = await queryClient.fetchQuery({
+          queryKey: CART_QUERY_KEY,
+          queryFn: fetchCart,
+          staleTime: 0,
+        });
+      } catch {
+        toast.add({
+          type: "error",
+          title: "Error",
+          description: "No se pudo verificar el inventario. Itente de nuevo.",
+        });
+        return;
+      }
+      if (cartHasIssues(fresh.cart.items)) {
+        toast.add({
+          type: "error",
+          title: "Su carrito cambió",
+          description:
+            "El inventario cambió. Revise los productos marcados antes de continuar.",
+        });
+        return;
+      }
       router.push(routes.checkout);
     });
   };
-
-  /* const checkout = () => {
-    startCheckoutTransition(async () => {
-      try {
-        const body = {
-          items: items.map((item) => {
-            return { productId: item.productId, quantity: item.quantity };
-          }),
-        };
-        const response = (await apiFetch("/api/checkout", {
-          method: "POST",
-          body: body,
-        })) as { checkoutUrl?: string } | undefined;
-        if (response?.checkoutUrl) {
-          router.push(response.checkoutUrl);
-        }
-      } catch (err) {
-        toast.add({
-          type: "error",
-          title: "Checkout failed",
-          description: err instanceof Error ? err.message : "Please try again",
-        });
-      }
-    });
-  }; */
 
   return {
     items: items,

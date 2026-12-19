@@ -15,11 +15,8 @@ import { formatPrice } from "@/lib/utils";
 import EmptyCart from "@/modules/components/cart/empty-cart";
 import SavedAddressPicker from "@/modules/components/checkout/saved-address-picker";
 import ShippingForm from "@/modules/components/checkout/shipping-form";
-import {
-  ShippingAddressValues,
-  toShippingPayload,
-} from "@/schemas/address-schemas";
-import { LockIcon, QrCodeIcon, TruckIcon } from "lucide-react";
+import { toShippingPayload } from "@/schemas/address-schemas";
+import { ChevronDownIcon, LockIcon, QrCodeIcon, TruckIcon } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
@@ -33,6 +30,10 @@ import DeliveryMethodPicker from "@/modules/components/checkout/delivery-method-
 import Link from "next/link";
 import BusForm from "@/modules/components/checkout/bus-form";
 import PickupForm from "@/modules/components/checkout/pickup-form";
+import SummaryItem from "@/modules/components/cart/summary-item";
+import SummaryTotals from "@/modules/components/cart/summary-totals";
+import { cartSavingsCents } from "@/lib/cart-savings";
+import { cartHasIssues } from "@/lib/cart-issues";
 
 const FEE_NOTE: Record<DeliveryMethod, string> = {
   local: "El envío se paga al mensajero al recibir el pedido.",
@@ -43,7 +44,7 @@ const FEE_NOTE: Record<DeliveryMethod, string> = {
 const CheckoutPage = () => {
   const router = useRouter();
   const qrId = useSearchParams().get("qr");
-  const { data, isLoading, isError } = useCartQuery();
+  const { data, isLoading, isError } = useCartQuery({ poll: true });
   const { data: addressData, isLoading: loadingAddresses } = useAddresses();
   const { data: methods, isLoading: loadingMethods } = useCheckoutMethods();
   const { data: options, isLoading: loadingOptions } = useDeliveryOptions();
@@ -79,11 +80,19 @@ const CheckoutPage = () => {
   const items = data?.cart.items ?? [];
   if (items.length === 0) {
     return (
-      <CenteredPage className="border border-red-400">
+      <CenteredPage>
         <EmptyCart />
       </CenteredPage>
     );
   }
+
+  const itemCount = items.reduce((sum, item) => {
+    return sum + item.quantity;
+  }, 0);
+  const savingsCents = cartSavingsCents(items);
+  const subtotalCents = data?.cart.itemsPriceCents ?? 0;
+  const currency = items[0]?.currency ?? "bob";
+  const hasStockIssues = cartHasIssues(items);
 
   // delivery methods
   const deliveryAvailable: DeliveryMethod[] = ["local"];
@@ -128,6 +137,8 @@ const CheckoutPage = () => {
   const busy =
     qrCheckout.isPending || cardCheckout.isPending || cardCheckout.isSuccess;
 
+  if (hasStockIssues) return;
+
   const startPayment = (payload: DeliveryPayload, save: boolean) => {
     if (method === "qr") {
       qrCheckout.mutate(
@@ -160,11 +171,59 @@ const CheckoutPage = () => {
         <TruckIcon className="text-primary size-8" />
         <span>Finalizar compra</span>
       </h1>
-      <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-        <div className="space-y-6">
+      <details className="group bg-card rounded-2xl border lg:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2">
+            <span className="group-open:hidden">
+              Mostrar resumen del pedido
+            </span>
+            <span className="hidden group-open:inline">
+              Ocultar resumen del pedido
+            </span>
+            <ChevronDownIcon
+              className="size-4 transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </span>
+          <span className="font-bold tabular-nums sm:text-base">
+            {formatPrice(subtotalCents, currency)}
+          </span>
+        </summary>
+        <ul className="space-y-4 border-t px-4 py-4">
+          {items.map((item) => {
+            return <SummaryItem key={item.id} item={item} />;
+          })}
+        </ul>
+      </details>
+      {hasStockIssues && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-amber-700/40 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-300/40 dark:bg-amber-950 dark:text-amber-200"
+        >
+          <p className="font-medium">
+            Algunos productos cambiaron de disponibilidad.
+          </p>
+          <p>
+            Vuelva al carrito para ajustar las cantidades o quitarlos antes de
+            pagar.
+          </p>
+          <Link
+            href={routes.cart}
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "mt-2",
+            })}
+          >
+            Volver al carrito
+          </Link>
+        </div>
+      )}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-10">
+        <div className="min-w-0 space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Forma de entrega</CardTitle>
+              <CardTitle>Método de pago</CardTitle>
             </CardHeader>
             <CardContent>
               <DeliveryMethodPicker
@@ -186,7 +245,7 @@ const CheckoutPage = () => {
                     : "Datos para el recojo"}
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="min-w-0 space-y-6">
               {delivery === "local" && (
                 <>
                   {saved.length > 0 && (
@@ -273,45 +332,30 @@ const CheckoutPage = () => {
           </Card>
         </div>
 
-        <Card className="h-fit">
+        <Card className="min-w-0 lg:sticky lg:top-20">
           <CardHeader>
             <CardTitle>Resumen del pedido</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            <ul className="space-y-2">
+          <CardContent className="space-y-4 text-sm">
+            <ul className="hidden space-y-5 lg:block">
               {items.map((item) => {
-                return (
-                  <li key={item.id} className="flex justify-between gap-3">
-                    <span className="line-clamp-2">
-                      {item.quantity} x {item.name}
-                    </span>
-                    <span className="tabular-nums">
-                      {formatPrice(
-                        item.priceCents * item.quantity,
-                        item.currency,
-                      )}
-                    </span>
-                  </li>
-                );
+                return <SummaryItem key={item.id} item={item} />;
               })}
             </ul>
-            <hr />
-            <div className="flex justify-between text-base font-semibold">
-              <span>Subtotal</span>
-              <span className="tabular-nums">
-                {formatPrice(
-                  data?.cart.itemsPriceCents ?? 0,
-                  items[0]?.currency,
-                )}
-              </span>
-            </div>
+            <hr className="hidden lg:block" />
+            <SummaryTotals
+              itemCount={itemCount}
+              subtotalCents={subtotalCents}
+              currency={currency}
+              savingsCents={savingsCents}
+            />
             <p className="text-muted-foreground text-xs">
               {FEE_NOTE[delivery]}
             </p>
             <Button
               size="lg"
               className="w-full"
-              disabled={busy || !method || needsLocality}
+              disabled={busy || !method || needsLocality || hasStockIssues}
               {...submitProps}
             >
               {busy ? (
@@ -331,11 +375,11 @@ const CheckoutPage = () => {
               ) : (
                 <>
                   <LockIcon className="size-4" />
-                  <span>Continúe al pago con tarjeta</span>
+                  <span>Continuar al pago con tarjeta</span>
                 </>
               )}
             </Button>
-            <p>
+            <p className="text-muted-foreground text-xs">
               Al continuar, Ud. acepta los{" "}
               <Link href={routes.terms} target="_blank" className="underline">
                 Términos y condiciones

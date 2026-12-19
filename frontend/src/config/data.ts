@@ -15,6 +15,7 @@ import {
   UsersIcon,
   HeartIcon,
   BadgePercentIcon,
+  BusIcon,
 } from "lucide-react";
 import { ONLINE_DISCOUNT_PERCENT } from "./store";
 
@@ -99,6 +100,13 @@ export const dashboardNav: DashboardNavGroup[] = [
         title: "Usuarios",
         url: routes.adminUsers,
         icon: UsersIcon,
+        roles: ["admin"],
+      },
+      {
+        id: "bus-destinations",
+        title: "Destinos de flota",
+        url: routes.adminBusDestinations,
+        icon: BusIcon,
         roles: ["admin"],
       },
     ],

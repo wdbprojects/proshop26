@@ -24,6 +24,12 @@ import {
   setUserRole,
   unbanUser,
 } from "../controllers/admin-users.controllers";
+import {
+  listBusDestinations,
+  createBusDestination,
+  updateBusDestination,
+  deleteBusDestination,
+} from "../controllers/admin-bus-destinations.controllers";
 
 const router = Router();
 
@@ -49,5 +55,9 @@ router.get("/users", listUsers);
 router.patch("/users/:id/role", setUserRole);
 router.post("/users/:id/ban", banUser);
 router.post("/users/:id/unban", unbanUser);
+router.get("/bus-destinations", listBusDestinations);
+router.post("/bus-destinations", createBusDestination);
+router.patch("/bus-destinations/:id", updateBusDestination);
+router.delete("/bus-destinations/:id", deleteBusDestination);
 
 export default router;

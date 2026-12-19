@@ -39,7 +39,7 @@ const SearchBar = ({ autoFocus = false }: { autoFocus?: boolean }) => {
     const q = value.trim();
     if (!q) return;
     setOpen(false);
-    router.push(`${routes.products}?q=${encodeURIComponent(q)}`);
+    router.push(`${routes.catalog}?q=${encodeURIComponent(q)}`);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

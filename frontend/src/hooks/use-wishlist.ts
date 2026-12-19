@@ -61,7 +61,7 @@ export const useToggleWishlist = () => {
       toast.add({
         type: "error",
         title: "Error",
-        description: err.message || "Couldn't update your wishlist",
+        description: err.message || "No se pudo actualizar sus favoritos",
       });
     },
     onSettled: () => {

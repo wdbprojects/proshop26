@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import type { CartContext } from "../middlewares/resolve-cart";
-import { and, asc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { cart, cartItems, productImages, products } from "../drizzle/schema";
 import { db } from "../drizzle/db";
 import { ApiError } from "../lib/api-error";
@@ -8,7 +8,7 @@ import {
   addCartItemsSchema,
   updateCartItemsSchema,
 } from "../validators/cart.validators";
-import { onlinePriceCents } from "../lib/pricing";
+import { ONLINE_DISCOUNT_PERCENT, onlinePriceCents } from "../lib/pricing";
 
 import z from "zod";
 
@@ -67,6 +67,7 @@ const getHydratedCart = async (cartId: string) => {
 
   const rows = await db.query.cartItems.findMany({
     where: eq(cartItems.cartId, cartId),
+    orderBy: [desc(cartItems.createdAt), desc(cartItems.id)],
     with: {
       product: {
         with: {
@@ -87,6 +88,9 @@ const getHydratedCart = async (cartId: string) => {
       ),
       name: row.product.name,
       slug: row.product.slug,
+      listPriceCents: row.product.priceCents,
+      discountPercent:
+        row.product.onlineDiscountPercent ?? ONLINE_DISCOUNT_PERCENT,
       priceCents: onlinePriceCents(
         row.product.priceCents,
         row.product.onlineDiscountPercent,
@@ -325,7 +329,7 @@ export const updateCartItemsHandler = async (
       if (!product || !product.active) {
         throw new ApiError(404, "Producto no encontrado");
       }
-      if (quantity > product.stock) {
+      if (quantity > product.stock && quantity > existingItem.quantity) {
         throw new ApiError(409, `Solo quedan ${product.stock} en inventario`);
       }
       await db

@@ -27,10 +27,10 @@ const BENEFITS = [
 const HomeHero = () => {
   return (
     <section className="dark:from-card dark:via-card dark:to-background relative overflow-hidden rounded-2xl border bg-linear-to-br from-orange-50 via-white to-amber-50 lg:max-h-90">
-      <div
+      {/* <div
         aria-hidden
         className="bg-brand-orange/80 dark:bg-brand-orange/50 absolute -top-16 -right-16 size-40 rounded-full lg:hidden"
-      />
+      /> */}
       <div
         aria-hidden
         className="absolute inset-y-[-50] top-[-50] right-5 hidden w-full lg:block"

@@ -8,19 +8,26 @@ import LoginButton from "@/modules/components/auth/login-button";
 import { routes } from "@/config/routes";
 import Image from "next/image";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 
 import { ICartItemHydrated } from "@/types/cart";
 import { Spinner } from "@/components/ui/spinner";
 import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
+  ArrowLeftIcon,
   HeadphonesIcon,
   MinusIcon,
   PlusIcon,
   ShoppingCartIcon,
   Trash2Icon,
 } from "lucide-react";
+import SummaryTotals from "@/modules/components/cart/summary-totals";
+import { useToggleWishlist } from "@/hooks/use-wishlist";
+import { toast } from "@/components/ui/toast";
+import { cartSavingsCents } from "@/lib/cart-savings";
+import { Badge } from "@/components/ui/badge";
+import { VariantProps } from "class-variance-authority";
+import { cartHasIssues, cartItemIssue } from "@/lib/cart-issues";
 
 interface ICartItemProps {
   items: ICartItemHydrated[];
@@ -31,6 +38,111 @@ interface ICartItemProps {
   checkout: () => void;
   checkoutLoading: boolean;
 }
+
+const LOW_STOCK = 5;
+type ButtonSize = VariantProps<typeof buttonVariants>["size"];
+
+// exact numbers are only shown when it is running low: that is the useful moment for the customer
+const stockInfo = (item: ICartItemHydrated) => {
+  if (item.stock <= 0) {
+    return {
+      text: "Agotado",
+      className: "border-destructive/40 text-destructive",
+    };
+  }
+  if (item.quantity > item.stock) {
+    return {
+      text: `Solo quedan ${item.stock}: ajuste la cantidad`,
+      className:
+        "border-amber-700/40 text-amber-700 dark:text-amber-300 dark:border-amber-300/40",
+    };
+  }
+  if (item.stock <= LOW_STOCK) {
+    return {
+      text: `Quedan solo ${item.stock}`,
+      className:
+        "border-amber-700/40 text-amber-700 dark:text-amber-300 dark:border-amber-300/40",
+    };
+  }
+  return {
+    text: "Disponible",
+    className:
+      "border-green-700/40 text-green-700 dark:border-green-400/40 dark:text-green-400",
+  };
+};
+
+const QuantityStepper = ({
+  item,
+  setQuantity,
+}: {
+  item: ICartItemHydrated;
+  setQuantity: (cartItemId: string, quantity: number) => void;
+}) => {
+  return (
+    <div className="inline-flex items-center rounded-2xl border">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label={
+          item.quantity <= 1 ? "Quitar del carrito" : "Disminuir cantidad"
+        }
+        onClick={() => setQuantity(item.id, item.quantity - 1)}
+      >
+        {item.quantity <= 1 ? (
+          <Trash2Icon className="size-4" aria-hidden />
+        ) : (
+          <MinusIcon className="size-4" aria-hidden />
+        )}
+      </Button>
+      <span
+        className="min-w-8 text-center text-sm font-medium tabular-nums"
+        aria-live="polite"
+      >
+        {item.quantity}
+      </span>
+      <Button
+        variant="ghost"
+        onClick={() => {
+          setQuantity(item.id, Math.min(item.stock, item.quantity + 1));
+        }}
+      >
+        <PlusIcon className="size-4" aria-hidden />
+      </Button>
+    </div>
+  );
+};
+
+const MoveToWishList = ({
+  item,
+  removeItem,
+  textSize = "sm",
+}: {
+  item: ICartItemHydrated;
+  removeItem: (cartItemId: string) => void;
+  textSize: ButtonSize;
+}) => {
+  const toggle = useToggleWishlist();
+  return (
+    <Button
+      variant="secondary"
+      size={textSize}
+      disabled={toggle.isPending}
+      onClick={() => {
+        toggle.mutate(
+          { productId: item.productId, save: true },
+          {
+            onSuccess: () => {
+              removeItem(item.id);
+              toast.add({ type: "success", title: "Movido a favoritos" });
+            },
+          },
+        );
+      }}
+    >
+      Mover a favoritos
+    </Button>
+  );
+};
 
 const CartItems = ({
   items,
@@ -50,137 +162,190 @@ const CartItems = ({
     return <div>Cargando...</div>;
   }
 
+  const currency = items[0]?.currency ?? "bob";
+  const itemCount = items.reduce((sum, item) => {
+    return sum + item.quantity;
+  }, 0);
+
+  const savings = cartSavingsCents(items);
+  const hasIssues = cartHasIssues(items);
+
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
-      <ul className="space-y-4">
-        {items.map((item) => {
-          return (
-            <Card
-              key={item.id}
-              className="flex flex-row gap-0 space-y-0 py-1 pl-1"
-            >
-              <div className="w-auto shrink-0">
-                <figure className="p-2">
-                  {item.image ? (
-                    <Image
-                      src={imageKitOptimizedUrl(
-                        item.image,
-                        IK_PRESETS.cartThumb,
-                      )}
-                      width={IK_PRESETS.cartThumb.w}
-                      height={IK_PRESETS.cartThumb.h}
-                      alt={item.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-24 rounded-md bg-white object-contain"
-                    />
-                  ) : (
-                    <div className="bg-accent h-24 w-24 rounded-md" />
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+      <div className="min-w-0 space-y-3">
+        <Card className="gap-0 py-0">
+          <div className="flex items-baseline justify-between border-b px-4 py-3 sm:px-5">
+            <h2 className="text-lg font-semibold">Productos ({itemCount})</h2>
+            <span className="text-muted-foreground text-base">Precio</span>
+          </div>
+          <ul className="divide-y">
+            {items.map((item) => {
+              const stock = stockInfo(item);
+              const lineTotal = item.priceCents * item.quantity;
+              const listTotal = item.listPriceCents * item.quantity;
+              const saved = listTotal - lineTotal;
+              const issue = cartItemIssue(item);
+              return (
+                <li
+                  key={item.id}
+                  className={cn(
+                    "flex gap-4 p-4 sm:gap-5 sm:p-5",
+                    issue && "bg-destructive/5",
                   )}
-                </figure>
-              </div>
-              <div className="flex w-full flex-1 flex-row items-start justify-between gap-4">
-                <div className="flex h-auto w-full flex-col justify-between gap-0 space-y-2! px-2 pt-2 pb-2 pl-4">
-                  <div className="mb-0">
-                    <h2>
+                >
+                  <Link
+                    href={routes.productDetails(item.slug)}
+                    className="shrink-0"
+                    aria-label={item.name}
+                  >
+                    {item.image ? (
+                      <Image
+                        src={imageKitOptimizedUrl(
+                          item.image,
+                          IK_PRESETS.cartThumb,
+                        )}
+                        width={IK_PRESETS.cartThumb.w}
+                        height={IK_PRESETS.cartThumb.h}
+                        alt={item.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-24 rounded-md bg-white object-contain sm:size-32"
+                      />
+                    ) : (
+                      <div className="bg-muted size-24 rounded-md sm:size-32" />
+                    )}
+                  </Link>
+
+                  <div className="flex min-w-0 flex-1 gap-3">
+                    {/* LEFT: its height never depends on the price column */}
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      {item.brand && (
+                        <p className="text-muted-foreground text-xs">
+                          {item.brand}
+                        </p>
+                      )}
                       <Link
                         href={routes.productDetails(item.slug)}
-                        className={cn(
-                          buttonVariants({ size: "sm", variant: "link" }),
-                          "pl-0 text-lg",
-                        )}
+                        className="line-clamp-2 text-base font-medium hover:underline sm:text-lg"
                       >
                         {item.name}
                       </Link>
-                    </h2>
-                    <p className="text-muted-foreground text-sm">
-                      {formatPrice(item.priceCents, item.currency)} c/u
-                    </p>
-                    {item.priceCentsAtAdd !== item.priceCents ? (
-                      <p className="text-xs text-amber-600">
-                        El precio cambió desde que lo agregó (antes{" "}
-                        {formatPrice(item.priceCentsAtAdd, item.currency)})
+                      <p className="text-muted-foreground text-sm tabular-nums">
+                        {formatPrice(item.priceCents, item.currency)} c/u
                       </p>
-                    ) : null}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <span className="text-foreground text-sm font-semibold">
-                      Cantidad
-                    </span>
-                    <div className="mr-4 flex items-center justify-start gap-2">
-                      <Button
-                        variant="outline"
-                        size="icon-lg"
-                        className=""
-                        onClick={() => setQuantity(item.id, item.quantity - 1)}
-                        aria-label={
-                          item.quantity <= 1
-                            ? "Quitar del carrito"
-                            : "Disminuir cantidad"
-                        }
-                      >
-                        <MinusIcon className="size-4" aria-hidden />
-                      </Button>
                       <Badge
-                        variant="destructive"
-                        className="text-foreground rounded-md p-3 text-base font-medium tabular-nums"
-                        aria-live="polite"
-                      >
-                        {item.quantity}
-                      </Badge>
-                      <Button
                         variant="outline"
-                        size="icon-lg"
-                        className=""
-                        onClick={() => {
-                          setQuantity(
-                            item.id,
-                            Math.min(item.stock, item.quantity + 1),
-                          );
-                        }}
-                        disabled={
-                          item.quantity >= 99 || item.quantity >= item.stock
-                        }
-                        aria-label="Aumentar cantidad"
+                        className={cn(
+                          "mt-1 w-fit text-[11px]",
+                          stock.className,
+                        )}
                       >
-                        <PlusIcon className="size-4" aria-hidden />
-                      </Button>
+                        {stock.text}
+                      </Badge>
+                      {issue === "soldOut" && (
+                        <p className="text-destructive text-xs">
+                          {data?.session
+                            ? "Mueva el producto a favoritos o elimínelo de su carrito antes de continuar"
+                            : "Elimínelo de su carrito antes de continuar"}
+                        </p>
+                      )}
+                      {issue === "overStock" && (
+                        <div className="flex flex-wrap items-center gap-x-2">
+                          <p className="text-xs text-amber-700 dark:text-amber-300">
+                            Reduzca la cantidad antes de continuar.
+                          </p>
+                          <Button
+                            variant="outline"
+                            size="xs"
+                            onClick={() => setQuantity(item.id, item.stock)}
+                          >
+                            Ajustar a {item.stock}
+                          </Button>
+                        </div>
+                      )}
+                      {item.priceCentsAtAdd !== item.priceCents && (
+                        <p className="text-xs text-amber-600">
+                          El precio cambió desde que lo agregó (antes{" "}
+                          {formatPrice(item.priceCentsAtAdd, item.currency)})
+                        </p>
+                      )}
+                      <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-2">
+                        <QuantityStepper
+                          item={item}
+                          setQuantity={setQuantity}
+                        />
+                        <Button
+                          variant="destructive"
+                          size="xs"
+                          onClick={() => removeItem(item.id)}
+                        >
+                          Eliminar
+                        </Button>
+                        {data?.session && (
+                          <MoveToWishList
+                            item={item}
+                            removeItem={removeItem}
+                            textSize="xs"
+                          />
+                        )}
+                      </div>
                     </div>
-                    <Button
-                      className="group text-destructive/40 hover:text-destructive"
-                      variant="secondary"
-                      aria-label="Remove from cart"
-                      title="Remove from cart"
-                      onClick={() => removeItem(item.id)}
-                    >
-                      <Trash2Icon className="size-4" aria-hidden />
-                    </Button>
-                  </div>
-                </div>
 
-                <div className="text-foreground pt-2 pr-4 text-right text-xl font-semibold">
-                  {formatPrice(item.priceCents * item.quantity, item.currency)}
-                </div>
-              </div>
-            </Card>
-          );
-        })}
-      </ul>
-      <Card className="max-w-120 p-6">
-        <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground">Subtotal</span>
-          <span className="text-foreground text-xl font-semibold">
-            {formatPrice(subTotal, items[0]?.currency ?? "bob")}
-          </span>
-        </div>
-        <hr className="" />
+                    {/* RIGHT */}
+                    <div className="shrink-0 text-right">
+                      <p className="text-lg font-semibold tabular-nums sm:text-xl">
+                        {formatPrice(lineTotal, item.currency)}
+                      </p>
+                      {saved > 0 && (
+                        <>
+                          <p className="text-muted-foreground text-xs tabular-nums line-through">
+                            {formatPrice(listTotal, item.currency)}
+                          </p>
+                          <p className="text-xs font-medium text-green-700 dark:text-green-400">
+                            Ahorra {formatPrice(saved, item.currency)}
+                          </p>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+
+        <Link
+          href={routes.catalog}
+          className={cn(
+            buttonVariants({ variant: "link", size: "sm" }),
+            "gap-1.5",
+          )}
+        >
+          <ArrowLeftIcon className="size-3.5" aria-hidden />
+          <span>Seguir comprando</span>
+        </Link>
+      </div>
+
+      <Card className="gap-4 p-6 lg:sticky lg:top-20">
+        <SummaryTotals
+          itemCount={itemCount}
+          subtotalCents={subTotal}
+          currency={currency}
+          savingsCents={savings}
+        />
+        <p className="text-muted-foreground text-xs">
+          El envío no se cobra en línea: en La Paz y El Alto se paga al
+          mensajero y por flota en la terminal. Recoger en tienda no tiene
+          costo.
+        </p>
+        <hr />
 
         {!data?.session ? (
           <LoginButton variant="secondary" text="Inicie sesión para comprar" />
         ) : (
           <Button
             onClick={checkout}
-            disabled={checkoutLoading}
+            disabled={checkoutLoading || hasIssues}
             aria-busy={checkoutLoading}
             variant="default"
             size="lg"
@@ -198,16 +363,26 @@ const CartItems = ({
             )}
           </Button>
         )}
+        {hasIssues && (
+          <p
+            role="alert"
+            className="text-xs text-amber-700 dark:text-amber-300"
+          >
+            Algunos productos superan el inventario disponible o se agotaron.
+            Ajuste las cantidades o elimine los productos marcados para
+            continuar.
+          </p>
+        )}
 
-        <p className="text-muted-foreground mt-4 flex items-start justify-center gap-2 text-xs">
+        <p className="text-muted-foreground flex items-start justify-center gap-2 text-xs">
           <HeadphonesIcon
-            className="text-primary mt-0.5 size-3.5"
+            className="text-primary mt-0.5 size-3.5 shrink-0"
             aria-hidden
           />
           <span>
             Después del pago, abra su pedido para usar el{" "}
             <strong className="text-foreground">chat de soporte</strong>. Las
-            invitaciones de videollamada aparecen en esa conversación.
+            invitaciones de videollamada aparecen en esa conversación.{" "}
           </span>
         </p>
       </Card>

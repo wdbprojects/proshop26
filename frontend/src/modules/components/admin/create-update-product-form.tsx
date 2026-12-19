@@ -595,7 +595,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                         {...field}
                         id="brand-product-admin"
                         aria-invalid={fieldState.invalid}
-                        placeholder="Brand"
+                        placeholder="Marca del producto"
                         autoComplete="off"
                       />
                       {fieldState.invalid && (
@@ -668,8 +668,8 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
               />
 
               {/* PRICE & CURRENCY */}
-              <FieldGroup className="mt-0 mb-0 flex flex-row gap-0 space-y-4">
-                <Field className="flex-2">
+              <FieldGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Field className="">
                   <Controller
                     name="priceDollars"
                     control={control}
@@ -721,7 +721,7 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                     }}
                   />
                 </Field>
-                <Field className="flex-1">
+                {/* <Field className="flex-1">
                   <Controller
                     name="currency"
                     control={control}
@@ -746,8 +746,8 @@ const CreateUpdateProductForm = ({ product }: { product?: ProductType }) => {
                       );
                     }}
                   />
-                </Field>
-                <Field className="flex-1">
+                </Field> */}
+                <Field className="">
                   <Controller
                     name="stock"
                     control={control}

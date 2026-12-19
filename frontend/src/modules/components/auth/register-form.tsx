@@ -175,7 +175,7 @@ const RegisterForm = ({ className, ...props }: ComponentProps<"div">) => {
                       </FieldLabel>
                       <Input
                         id="email"
-                        type="text"
+                        type="email"
                         placeholder="correo@ejemplo.com"
                         autoComplete="off"
                         aria-invalid={fieldState.invalid}

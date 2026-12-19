@@ -454,3 +454,10 @@ export interface IOrderEvent {
   actorName: string | null;
   createdAt: string;
 }
+
+export interface IAdminBusDestination extends IBusDestination {
+  active: boolean;
+}
+export type AdminBusDestinationsResponse = {
+  destinations: IAdminBusDestination[];
+};
