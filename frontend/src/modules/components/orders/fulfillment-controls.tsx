@@ -210,8 +210,12 @@ const FulfillmentControls = ({
         onConfirm={() => {
           if (!pending) return;
           update.mutate(
-            { status: pending.status },
-            { onSuccess: () => setPending(null) },
+            { status: pending.status, expectedStatus: current },
+            {
+              onSuccess: () => setPending(null),
+              // on a conflict the screen refreshes underneath, so the dialog closes and shows the real state
+              onError: () => setPending(null),
+            },
           );
         }}
       />

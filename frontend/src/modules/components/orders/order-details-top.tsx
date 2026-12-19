@@ -135,35 +135,30 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
           </p>
         </div>
       </Card>
+      {/* STAFF: what to do with this order, right under the header */}
+      {isStaff && singleOrder.status === "paid" && (
+        <>
+          <FulfillmentControls order={singleOrder} documents={documents} />
+          {singleOrder.fulfillmentStatus !== "cancelled" && (
+            <>
+              <StaffDispatchPanel
+                key={singleOrder.updatedAt}
+                order={singleOrder}
+                documents={documents}
+              />
+              <StaffShareActions order={singleOrder} items={order.items} />
+              <DispatchSheet order={singleOrder} items={order.items} />
+            </>
+          )}
+        </>
+      )}
+
       {/* DELIVERY, DISPATCH, TIMELINE */}
       <DeliveryCard order={singleOrder} />
       {!isStaff && (
         <DispatchInfoCard order={singleOrder} documents={documents} />
       )}
       <OrderTimeline order={singleOrder} events={events} />
-
-      {isStaff &&
-        singleOrder.status === "paid" &&
-        singleOrder.fulfillmentStatus !== "cancelled" && (
-          <>
-            <StaffShareActions order={singleOrder} items={order.items} />
-            <DispatchSheet order={singleOrder} items={order.items} />
-          </>
-        )}
-
-      {isStaff &&
-        singleOrder.status === "paid" &&
-        singleOrder.fulfillmentStatus !== "cancelled" && (
-          <StaffDispatchPanel
-            key={singleOrder.updatedAt}
-            order={singleOrder}
-            documents={documents}
-          />
-        )}
-
-      {isStaff && singleOrder.status === "paid" && (
-        <FulfillmentControls order={singleOrder} documents={documents} />
-      )}
     </div>
   );
 };

@@ -343,7 +343,7 @@ export const updateFulfillmentHandler = async (
 ) => {
   try {
     const { id } = orderIdParamSchema.parse(req.params);
-    const { status } = updateFulfillmentSchema.parse(req.body);
+    const { status, expectedStatus } = updateFulfillmentSchema.parse(req.body);
     const actor = req.session!.user;
 
     const result = await db.transaction(async (tx) => {
@@ -358,6 +358,12 @@ export const updateFulfillmentHandler = async (
       }
       if (current.status !== "paid") {
         throw new ApiError(409, "Solo se pueden despachar pedidos pagados");
+      }
+      if (current.fulfillmentStatus !== expectedStatus) {
+        throw new ApiError(
+          409,
+          `El pedido ya cambió a «${FULFILLMENT_LABELS[current.fulfillmentStatus]}». Revise el estado antes de continuar.`,
+        );
       }
       if (!canTransition(current.fulfillmentStatus, status)) {
         throw new ApiError(

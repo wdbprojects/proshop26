@@ -12,6 +12,13 @@ export const updateFulfillmentSchema = z.object({
     "delivered",
     "cancelled",
   ]),
+  expectedStatus: z.enum([
+    "unfulfilled",
+    "processing",
+    "shipped",
+    "delivered",
+    "cancelled",
+  ]),
 });
 
 export const manageOrdersQuerySchema = z.object({

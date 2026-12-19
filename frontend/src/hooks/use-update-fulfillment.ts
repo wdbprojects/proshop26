@@ -9,10 +9,16 @@ export const useUpdateFulfillment = (orderId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ status }: { status: FulfillmentStatus }) => {
+    mutationFn: ({
+      status,
+      expectedStatus,
+    }: {
+      status: FulfillmentStatus;
+      expectedStatus: FulfillmentStatus;
+    }) => {
       return apiFetch(`/api/orders/${orderId}/fulfillment`, {
         method: "PATCH",
-        body: { status },
+        body: { status, expectedStatus },
       });
     },
     onSuccess: () => {

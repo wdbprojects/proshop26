@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { IK_PRESETS, imageKitOptimizedUrl } from "@/lib/image-kit-url";
 import { cn, formatPrice } from "@/lib/utils";
@@ -28,6 +28,7 @@ import { cartSavingsCents } from "@/lib/cart-savings";
 import { Badge } from "@/components/ui/badge";
 import { VariantProps } from "class-variance-authority";
 import { cartHasIssues, cartItemIssue } from "@/lib/cart-issues";
+import ConfirmDialog from "@/components/shared/confirm-dialog";
 
 interface ICartItemProps {
   items: ICartItemHydrated[];
@@ -74,9 +75,11 @@ const stockInfo = (item: ICartItemHydrated) => {
 const QuantityStepper = ({
   item,
   setQuantity,
+  onRemove,
 }: {
   item: ICartItemHydrated;
   setQuantity: (cartItemId: string, quantity: number) => void;
+  onRemove: () => void;
 }) => {
   const atMax = item.quantity >= 99 || item.quantity >= item.stock;
 
@@ -89,7 +92,13 @@ const QuantityStepper = ({
         aria-label={
           item.quantity <= 1 ? "Quitar del carrito" : "Disminuir cantidad"
         }
-        onClick={() => setQuantity(item.id, item.quantity - 1)}
+        onClick={() => {
+          if (item.quantity <= 1) {
+            onRemove();
+          } else {
+            setQuantity(item.id, item.quantity - 1);
+          }
+        }}
       >
         {item.quantity <= 1 ? (
           <Trash2Icon className="size-4" aria-hidden />
@@ -191,6 +200,7 @@ const CartItems = ({
   checkout,
   checkoutLoading,
 }: ICartItemProps) => {
+  const [removing, setRemoving] = useState<ICartItemHydrated | null>(null);
   const { data, isPending, refetch } = authClient.useSession();
 
   useEffect(() => {
@@ -312,11 +322,12 @@ const CartItems = ({
                         <QuantityStepper
                           item={item}
                           setQuantity={setQuantity}
+                          onRemove={() => setRemoving(item)}
                         />
                         <Button
                           variant="destructive"
                           size="xs"
-                          onClick={() => removeItem(item.id)}
+                          onClick={() => setRemoving(item)}
                         >
                           Eliminar
                         </Button>
@@ -421,6 +432,24 @@ const CartItems = ({
           </span>
         </p>
       </Card>
+      <ConfirmDialog
+        open={removing !== null}
+        onOpenChange={(open) => {
+          if (!open) setRemoving(null);
+        }}
+        title="¿Está seguro de eliminar este producto de su carrito?"
+        description={
+          removing ? `«${removing.name}» se quitará de su carrito` : ""
+        }
+        confirmLabel="Eliminar"
+        destructive
+        pending={false} // removal is optimistic, so there's nothing to wait for
+        onConfirm={() => {
+          if (!removing) return;
+          removeItem(removing.id);
+          setRemoving(null);
+        }}
+      />
     </div>
   );
 };
