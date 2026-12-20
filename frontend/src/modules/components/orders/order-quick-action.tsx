@@ -28,7 +28,10 @@ const OrderQuickAction = ({ order }: { order: IManagedOrder }) => {
         pending={update.isPending}
         onConfirm={() => {
           return update.mutate(
-            { status: "processing" },
+            {
+              status: "processing",
+              expectedStatus: "unfulfilled",
+            },
             { onSuccess: () => setOpen(false) },
           );
         }}
