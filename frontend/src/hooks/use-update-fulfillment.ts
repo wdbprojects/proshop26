@@ -30,6 +30,9 @@ export const useUpdateFulfillment = (orderId: string) => {
       });
     },
     onError: (err: Error) => {
+      // a conflict means this screen is out of date: re-read the order right away
+      queryClient.invalidateQueries({ queryKey: ["order", orderId] });
+      queryClient.invalidateQueries({ queryKey: ["orders"] });
       toast.add({
         type: "error",
         title: "Error",

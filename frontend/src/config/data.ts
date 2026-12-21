@@ -34,53 +34,20 @@ export type DashboardNavGroup = {
 };
 
 const All_ROLES: UserRole[] = ["customer", "support", "admin"];
+const STAFF_ROLES: UserRole[] = ["support", "admin"];
 
 export const dashboardNav: DashboardNavGroup[] = [
   {
-    id: "account",
-    title: "Cuenta",
+    id: "store",
+    title: "Tienda",
     items: [
-      {
-        id: "overview",
-        title: "Resumen",
-        url: routes.dashboard,
-        icon: Gauge,
-        roles: All_ROLES,
-      },
       {
         id: "orders",
         title: "Pedidos",
         url: routes.orders,
         icon: PackageIcon,
-        roles: All_ROLES,
+        roles: STAFF_ROLES,
       },
-      {
-        id: "profile",
-        title: "Perfil",
-        url: routes.profile,
-        icon: UserIcon,
-        roles: All_ROLES,
-      },
-      {
-        id: "addresses",
-        title: "Direcciones",
-        url: routes.addresses,
-        icon: MapPinIcon,
-        roles: All_ROLES,
-      },
-      {
-        id: "wishlist",
-        title: "Favoritos",
-        url: routes.wishlist,
-        icon: HeartIcon,
-        roles: All_ROLES,
-      },
-    ],
-  },
-  {
-    id: "management",
-    title: "Administración",
-    items: [
       {
         id: "products",
         title: "Productos",
@@ -108,6 +75,47 @@ export const dashboardNav: DashboardNavGroup[] = [
         url: routes.adminBusDestinations,
         icon: BusIcon,
         roles: ["admin"],
+      },
+    ],
+  },
+  {
+    id: "account",
+    title: "Cuenta",
+    items: [
+      {
+        id: "overview",
+        title: "Resumen",
+        url: routes.dashboard,
+        icon: Gauge,
+        roles: All_ROLES,
+      },
+      {
+        id: "my-orders",
+        title: "Pedidos",
+        url: routes.orders,
+        icon: PackageIcon,
+        roles: ["customer"],
+      },
+      {
+        id: "profile",
+        title: "Perfil",
+        url: routes.profile,
+        icon: UserIcon,
+        roles: All_ROLES,
+      },
+      {
+        id: "addresses",
+        title: "Direcciones",
+        url: routes.addresses,
+        icon: MapPinIcon,
+        roles: All_ROLES,
+      },
+      {
+        id: "wishlist",
+        title: "Favoritos",
+        url: routes.wishlist,
+        icon: HeartIcon,
+        roles: All_ROLES,
       },
     ],
   },

@@ -44,24 +44,24 @@ const AddressCard = ({
           {address.isDefault && <Badge>Predeterminada</Badge>}
         </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="space-y-2">
         <AddressSummary address={address} />
-      </CardContent>
-      <CardFooter className="mt-auto flex flex-wrap gap-2">
-        <Button size="sm" variant="outline" onClick={onEdit}>
-          <PencilIcon className="size-3.5" />
-          <span>Editar</span>
-        </Button>
         {!address.isDefault && (
           <Button
-            size="sm"
-            variant="ghost"
+            size="xs"
+            variant="outline"
             disabled={busy}
             onClick={() => setDefault.mutate(address.id)}
           >
             Establecer como predeterminada
           </Button>
         )}
+      </CardContent>
+      <CardFooter className="mt-auto flex flex-wrap gap-2">
+        <Button size="sm" variant="outline" onClick={onEdit}>
+          <PencilIcon className="size-3.5" />
+          <span>Editar</span>
+        </Button>
         <AlertDialog>
           <AlertDialogTrigger
             render={<Button size="sm" variant="destructive" disabled={busy} />}

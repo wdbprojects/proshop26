@@ -37,8 +37,14 @@ const AddressForm = ({
       ? toFormValues(address)
       : { ...emptyAddress, isDefault: isFirst },
   });
-  const { control, handleSubmit } = form;
+  const {
+    control,
+    handleSubmit,
+    formState: { isDirty },
+  } = form;
   const pending = create.isPending || update.isPending;
+  // when editing, there is nothing to save until something changes
+  const unchanged = Boolean(address) && !isDirty;
 
   const onSubmit = (values: AddressFormValues) => {
     if (address) {
@@ -57,7 +63,7 @@ const AddressForm = ({
         <TextField
           control={control}
           name="label"
-          label="Etiqueta (optional)"
+          label="Etiqueta (opcional)"
           placeholder="Casa, Trabajo, Casa papás"
         />
         <AddressFields form={form} />
@@ -90,7 +96,7 @@ const AddressForm = ({
         <Button type="button" variant="secondary" onClick={onDone}>
           Cancelar
         </Button>
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending || unchanged}>
           {pending && <Spinner />}
           <span>{address ? "Guardar cambios" : "Guardar dirección"}</span>
         </Button>

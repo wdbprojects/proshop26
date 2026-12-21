@@ -49,16 +49,6 @@ const NavMain = () => {
   return (
     <>
       {groups.map((group) => {
-        const activeUrl = groups
-          .flatMap((group) => {
-            return group.items;
-          })
-          .filter((item) => {
-            return isActive(item.url, pathname);
-          })
-          .sort((a, b) => {
-            return b.url.length - a.url.length;
-          })[0]?.url;
         return (
           <SidebarGroup key={group.id}>
             <SidebarGroupLabel>{group.title}</SidebarGroupLabel>

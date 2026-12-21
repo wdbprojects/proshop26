@@ -34,6 +34,8 @@ export const useManagedOrders = (filters: ManagedOrdersFiltes) => {
     },
     // keep the old rows on screeen while a filter change loads
     placeholderData: keepPreviousData,
+    // other staff may change orders, so the table re-reads on its own (paused while the tab is hidden)
+    refetchInterval: 30_000,
   });
 };
 
@@ -46,6 +48,6 @@ export const useOrdersSummary = (enabled: boolean) => {
       });
     },
     enabled: enabled,
-    refetchInterval: 60 * 1000,
+    refetchInterval: 30_000,
   });
 };
