@@ -6,7 +6,7 @@ import { MessageCircleIcon } from "lucide-react";
 
 const WhatsAppInquiry = ({ name, slug }: { name: string; slug: string }) => {
   // no number configured, no button
-  if (!WHATSAPP_NUMBER) return null;
+  // if (!WHATSAPP_NUMBER) return null;
 
   const message = `Hola, me interesa «${name}». ¿Está disponible?\n${SITE_URL}${routes.productDetails(slug)}`;
 
@@ -17,8 +17,8 @@ const WhatsAppInquiry = ({ name, slug }: { name: string; slug: string }) => {
       rel="noopener noreferrer"
       className={buttonVariants({
         variant: "outline",
-        size: "lg",
-        className: "mt-2 w-full",
+        size: "default",
+        className: "mt-2 mb-2 w-full border border-green-500!",
       })}
     >
       <MessageCircleIcon className="size-4" aria-hidden />
