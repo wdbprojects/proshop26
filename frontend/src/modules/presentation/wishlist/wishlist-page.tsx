@@ -50,7 +50,7 @@ const WishlistPage = () => {
             <HeartIcon className="text-muted-foreground size-10" />
             <p className="font-medium">Aún no tiene favoritos</p>
             <p className="text-muted-foreground max-w-sm text-sm">
-              Toque el corazón de cualquier producto para guardaro aquí.
+              Toque el corazón de cualquier producto para guardarlo aquí.
             </p>
             <Link
               href={routes.catalog}

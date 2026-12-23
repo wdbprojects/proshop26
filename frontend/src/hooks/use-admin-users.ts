@@ -23,7 +23,7 @@ export const useAdminUsers = (filters: AdminUsersFilters) => {
     queryFn: () => {
       const params = new URLSearchParams({
         page: String(filters.page),
-        limit: "20",
+        limit: "18",
       });
       if (filters.q) params.set("q", filters.q);
       if (filters.role) params.set("role", filters.role);

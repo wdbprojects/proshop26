@@ -18,15 +18,6 @@ const PAYMENT_STYLE: Record<string, string> = {
 };
 
 const OrderItem = ({ order, summary }: { order: IOrder; summary: string }) => {
-  const paymentStatus =
-    paymentLabel(order.status) === "paid"
-      ? "default"
-      : order.status === "pending"
-        ? "secondary"
-        : order.status === "failed"
-          ? "destructive"
-          : "outline";
-
   return (
     <li>
       <Card className="group hover:border-primary/45 border border-transparent p-0 transition hover:shadow-md">

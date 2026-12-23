@@ -425,3 +425,21 @@ export const getProductBySlug = async (
     next(event);
   }
 };
+
+/* GET /api/products/sitemap - only what the frontend's sitemap needs */
+export const listSitemapProducts = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const rows = await db
+      .select({ slug: products.slug, updatedAt: products.updatedAt })
+      .from(products)
+      .where(eq(products.active, true))
+      .orderBy(asc(products.slug));
+    res.json({ products: rows });
+  } catch (err) {
+    next(err);
+  }
+};

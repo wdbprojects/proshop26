@@ -18,6 +18,7 @@ import ProductGallery from "./product-gallery";
 import PriceBlock from "@/modules/components/products/price-block";
 import DeliveryNote from "@/modules/components/products/delivery-note";
 import WishlistButton from "../wishlist/wishlist-button";
+import WhatsAppInquiry from "./whatsapp-inquiry";
 
 const ProductDetailsContent = ({ product }: { product: ProductType }) => {
   /* const watermarkedFullUrl = primaryImage?.url
@@ -109,6 +110,8 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
           </div>
           <Separator className="my-3" />
           <AddToCart productId={product.id} stock={product.stock} />
+          <WhatsAppInquiry name={product.name} slug={product.slug} />
+
           <WishlistButton
             productId={product.id}
             variant="full"

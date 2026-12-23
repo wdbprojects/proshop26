@@ -80,7 +80,7 @@ const HomeHero = () => {
               "flex-1 font-semibold",
             )}
           >
-            <span>Ver todos los productos</span>
+            <span>Ver catálogo</span>
             <ArrowRightIcon className="size-4" aria-hidden />
           </Link>
           <a

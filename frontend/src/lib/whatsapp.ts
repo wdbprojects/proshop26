@@ -18,9 +18,7 @@ export const openWhatsApp = (
   phone: string | null | undefined,
   text: string,
 ) => {
-  const number = whatsappNumber(phone);
-  const url = `https://wa.me/${number ?? ""}?text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.open(whatsappLink(phone, text), "_blank", "noopener,noreferrer");
 };
 
 const shortId = (order: OrderLike) => {
@@ -117,4 +115,12 @@ export const customerMessage = (
 
 export const coordinationMessage = (order: OrderLike, km: number) => {
   return `Hola ${firstName(order)}, le escribimos de ${BRAND_NAME}. El punto de entrega que marcó para su pedido ${shortId(order)} está a unos ${Math.round(km)} km de nuestra zona habitual (La Paz y El Alto). Para coordinar la entrega, ¿podemos confirmar con Ud. la ubicación y el costo del envío?`;
+};
+
+export const whatsappLink = (
+  phone: string | null | undefined,
+  text: string,
+) => {
+  const number = whatsappNumber(phone);
+  return `https://wa.me/${number ?? ""}?text=${encodeURIComponent(text)}`;
 };

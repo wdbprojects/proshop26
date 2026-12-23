@@ -22,7 +22,7 @@ export const useManagedOrders = (filters: ManagedOrdersFiltes) => {
     queryFn: () => {
       const params = new URLSearchParams({
         page: String(filters.page),
-        limit: "20",
+        limit: "18",
       });
       if (filters.q) params.set("q", filters.q);
       if (filters.payment) params.set("payment", filters.payment);
