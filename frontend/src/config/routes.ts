@@ -25,10 +25,10 @@ export const routes = {
   resetPassword: "/auth/reset-password",
   verifyEmail: "/auth/verify-email",
   /* ECOMMERCE */
-  catalog: "/catalog",
-  products: "/products",
+  catalog: "/catalogo",
+  // products: "/products",
   productDetails: (slug: string) => {
-    return `/products/${slug}`;
+    return `/catalogo/${slug}`;
   },
   cart: "/cart",
   checkout: "/checkout",

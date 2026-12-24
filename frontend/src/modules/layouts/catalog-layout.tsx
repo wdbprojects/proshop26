@@ -1,18 +1,36 @@
+"use client";
+
+import { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { LayoutPropsMain } from "@/config/types";
-import { cookies } from "next/headers";
 import SiteHeader from "@/modules/components/layout/site-header";
 import CatalogSidebar from "@/modules/sidebars/catalog-sidebar";
+import FooterMain from "@/modules/components/layout/footer-main";
 
-const CatalogLayout = async ({ children }: LayoutPropsMain) => {
-  const cookieStore = await cookies();
-  const saved = cookieStore.get("sidebar_state")?.value;
-  const defaultOpen = saved === undefined ? true : saved === "true";
+const CatalogLayout = ({
+  children,
+  defaultOpen,
+}: {
+  children: ReactNode;
+  defaultOpen: boolean;
+}) => {
+  const pathname = usePathname();
+  const isCatalog = pathname === "/catalogo";
+
+  if (!isCatalog) {
+    return (
+      <div className="flex min-h-svh flex-col pt-14">
+        <SiteHeader />
+        <main className="container mx-auto flex-1">{children}</main>
+        <FooterMain />
+      </div>
+    );
+  }
 
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       <SiteHeader sidebar="catalog" />
-      <div className="container mx-auto flex w-full items-start gap-4 px-3 pt-18">
+      <div className="container mx-auto flex w-full items-start gap-4 px-2 pt-4">
         <CatalogSidebar />
         <main className="min-w-0 flex-1">{children}</main>
       </div>

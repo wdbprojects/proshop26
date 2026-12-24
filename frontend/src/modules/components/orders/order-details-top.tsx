@@ -19,6 +19,7 @@ import StaffDispatchPanel from "@/modules/components/orders/staff-dispatch-panel
 import { paymentLabel } from "@/lib/order-status";
 import StaffShareActions from "@/modules/components/orders/staff-share-actions";
 import DispatchSheet from "@/modules/components/orders/dispatch-sheet";
+import { recipientName } from "@/lib/order-people";
 
 const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
   const { order, isLoading, error } = useOrderDetails(orderId);
@@ -35,6 +36,11 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
   const documents = order.documents ?? [];
 
   const events = order.events ?? [];
+  const recipient = recipientName(singleOrder);
+  const recipientDetail =
+    singleOrder.shipMethod === "bus" && singleOrder.shipReceiverCi
+      ? `CI ${singleOrder.shipReceiverCi}`
+      : singleOrder.shipPhone;
 
   return (
     <div>
@@ -83,6 +89,27 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
                     dateStyle: "medium",
                   })}
                 </p>
+              )}
+
+              {isStaff && order.customer && (
+                <div className="mt-3 space-y-0.5 text-sm">
+                  <p>
+                    <span className="text-foreground/50">Cliente: </span>
+                    <span className="font-medium">{order.customer.name}</span>
+                    <span className="text-foreground/60">
+                      {" "}
+                      · {order.customer.email}
+                    </span>
+                  </p>
+                  <p>
+                    <span className="text-foreground/50">Recibe: </span>
+                    <span className="font-medium">{recipient}</span>
+                    <span className="text-foreground/60">
+                      {" "}
+                      · {recipientDetail}
+                    </span>
+                  </p>
+                </div>
               )}
 
               <p className="text-foreground/45 mt-1 text-sm">

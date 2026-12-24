@@ -12,7 +12,7 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   return [
     { url: `${SITE_URL}${routes.home}`, changeFrequency: "daily", priority: 1 },
     {
-      url: `${SITE_URL}${routes.products}`,
+      url: `${SITE_URL}${routes.catalog}`,
       changeFrequency: "daily",
       priority: 0.8,
     },

@@ -55,6 +55,7 @@ import {
   logOrderEvent,
 } from "../lib/order-extras";
 import { detectImage, uploadPrivateFile } from "../lib/private-files";
+import { user as accountTable } from "../drizzle/schema";
 
 const ENV = getEnv();
 
@@ -203,6 +204,16 @@ export const getSingleOrder = async (
       listOrderEvents(singleOrder.id, isStaff(user.role as UserRole)),
     ]);
 
+    const customer = isStaff(user.role as UserRole)
+      ? ((
+          await db
+            .select({ name: accountTable.name, email: accountTable.email })
+            .from(accountTable)
+            .where(eq(accountTable.id, singleOrder.userId))
+            .limit(1)
+        )[0] ?? null)
+      : null;
+
     res.status(200).json({
       singleOrder: singleOrder,
       canRate:
@@ -220,6 +231,7 @@ export const getSingleOrder = async (
       }),
       documents: documents,
       events: events,
+      customer: customer,
     });
   } catch (error) {
     next(error);
@@ -512,6 +524,7 @@ export const listManagedOrdersHandler = async (
           currency: orders.currency,
           createdAt: orders.createdAt,
           shipFullName: orders.shipFullName,
+          shipReceiverName: orders.shipReceiverName,
           shipCity: orders.shipCity,
           customerName: user.name,
           customerEmail: user.email,

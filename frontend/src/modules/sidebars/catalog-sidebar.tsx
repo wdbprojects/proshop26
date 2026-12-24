@@ -7,7 +7,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { Sidebar, useSidebar } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar";
 import CatalogSidebarContent from "@/modules/components/sidebar/catalog-sidebar-content";
 
 const CatalogSidebar = () => {

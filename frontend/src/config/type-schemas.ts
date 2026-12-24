@@ -171,6 +171,7 @@ export type OrderDetailsResponse = {
   canRate: boolean;
   documents: IOrderDocument[];
   events: IOrderEvent[];
+  customer: { name: string; email: string } | null;
 };
 
 export type ImageKitAuthResponse = {
@@ -328,6 +329,7 @@ export interface IManagedOrder {
   shipCity: string | null;
   customerName: string;
   customerEmail: string;
+  shipReceiverName: string | null;
   shipMethod: DeliveryMethod;
   shipLocality: string | null;
   shipDistanceKm: number | null;

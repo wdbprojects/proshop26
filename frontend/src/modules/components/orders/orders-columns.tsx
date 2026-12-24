@@ -11,6 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import OrderQuickAction from "@/modules/components/orders/order-quick-action";
 import DeliveryCell from "@/modules/components/orders/delivery-cell";
 import { paymentLabel } from "@/lib/order-status";
+import { recipientName, sameName } from "@/lib/order-people";
 
 const paymentVariant = (status: PaymentStatus) => {
   return status === "paid"
@@ -41,9 +42,7 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
     cell: ({ row }) => {
       return (
         <div>
-          <div className="font-medium">
-            {row.original.shipFullName ?? row.original.customerName}
-          </div>
+          <div className="font-medium">{row.original.customerName}</div>
           <div className="text-muted-foreground text-xs">
             {row.original.customerEmail}
           </div>
@@ -54,7 +53,20 @@ export const orderColumns: ColumnDef<IManagedOrder>[] = [
   {
     id: "delivery",
     header: "Entrega",
-    cell: ({ row }) => <DeliveryCell order={row.original} />,
+    cell: ({ row }) => {
+      const order = row.original;
+      const recipient = recipientName(order);
+      return (
+        <div>
+          <DeliveryCell order={order} />
+          {recipient && !sameName(recipient, order.customerName) && (
+            <div className="text-muted-foreground mt-0.5 text-xs">
+              Recibe: {recipient}
+            </div>
+          )}
+        </div>
+      );
+    },
   },
   {
     accessorKey: "totalCents",
