@@ -56,7 +56,7 @@ export const verifyEmailTemplate = (name: string, url: string) => {
 
 export const resetPasswordTemplate = (name: string, url: string) => {
   return {
-    subject: "Restablezca su contraseña de ${BRAND}",
+    subject: `Restablezca su contraseña de ${BRAND}`,
     html: layout({
       title: "Restablezca su contraseña",
       intro: `Hola ${escapeHtml(name)}, `,

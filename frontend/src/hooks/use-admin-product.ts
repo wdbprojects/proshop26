@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useSession } from "@/hooks/use-session";
 import { apiFetch } from "@/lib/api";
 import {
@@ -24,7 +29,10 @@ type AdminProductsResponse = {
 
 /* Same URL-synced page pattern as use-products-catalog.ts: ?page = drives the query, router.replace keeps it bookmarkable/shareable, and the query key includes page+limit so each page is cached independently (invalidating ["admin", "products"] still matches every page, since TanStack Query invalidates by key prefix) */
 
-export const useAdminProduct = ({ limit = 10 }: { limit?: number } = {}) => {
+export const useAdminProduct = ({
+  limit = 10,
+  search = "",
+}: { limit?: number; search?: string } = {}) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<ProductFormData | null>(null); // check which product we are editing
 
@@ -47,20 +55,26 @@ export const useAdminProduct = ({ limit = 10 }: { limit?: number } = {}) => {
   const isAdmin = session?.user.role === "admin";
 
   /* GET PRODUCTS QUERY (paginated) */
-  const { data: productsData, isLoading: dataProductsLoading } =
-    useQuery<AdminProductsResponse>({
-      queryKey: ["admin", "products", page, limit],
-      queryFn: () => {
-        const params = new URLSearchParams();
-        params.set("page", String(page));
-        params.set("limit", String(limit));
-        return apiFetch<AdminProductsResponse>(
-          `/api/admin/products?${params.toString()}`,
-          { method: "GET" },
-        );
-      },
-      enabled: isAdmin,
-    });
+  const {
+    data: productsData,
+    isLoading: dataProductsLoading,
+    isFetching: productsFetching,
+  } = useQuery<AdminProductsResponse>({
+    queryKey: ["admin", "products", page, limit, search],
+    queryFn: () => {
+      const params = new URLSearchParams();
+      params.set("page", String(page));
+      params.set("limit", String(limit));
+      if (search) params.set("search", search);
+      return apiFetch<AdminProductsResponse>(
+        `/api/admin/products?${params.toString()}`,
+        { method: "GET" },
+      );
+    },
+    enabled: isAdmin,
+    // keep the old rows on screen while the new search loads
+    placeholderData: keepPreviousData,
+  });
   const totalPages = productsData?.pagination?.totalPages ?? 1;
 
   const invalidatesProductQueries = () => {
@@ -170,5 +184,7 @@ export const useAdminProduct = ({ limit = 10 }: { limit?: number } = {}) => {
     categories: categories,
     loadingCategories: loadingCategories,
     deleteUploadMutation: deleteUploadMutation,
+    total: productsData?.pagination?.total ?? 0,
+    productsFetching: productsFetching,
   };
 };

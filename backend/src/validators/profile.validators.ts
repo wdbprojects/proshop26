@@ -10,12 +10,12 @@ export const changePasswordSchema = z
     currentPassword: z.string().min(1, "La contraseña actual es obligatoria"),
     newPassword: passwordSchema,
   })
-  .refine((data) => {
-    return (
-      data.newPassword !== data.currentPassword,
-      {
-        message: "La nueva contraseña debe ser distinta de la actual",
-        path: ["newPassword"],
-      }
-    );
-  });
+  .refine(
+    (data) => {
+      return data.newPassword !== data.currentPassword;
+    },
+    {
+      message: "La nueva contraseña debe ser distinta de la actual",
+      path: ["newPassword"],
+    },
+  );

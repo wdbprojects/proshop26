@@ -5,7 +5,7 @@ export const passwordSchema = z
   .string()
   .min(8, "La contraseña debe tener al menos 8 caracteres")
   .max(128, "La contraseña no puede superar los 128 caracteres")
-  .regex(/[A-Za-z]/, "La contraseña debe incluir al menos una letra")
+  .regex(/\p{L}/u, "La contraseña debe incluir al menos una letra")
   .regex(/\d/, "La contraseña debe incluir al menos un número");
 
 export const signUpSchema = z.object({
@@ -22,7 +22,14 @@ export const tokenSchema = z.object({
   token: z.string().min(1, "Falta el token"),
 });
 
-export const resetPasswordSchema = z.object({
-  token: z.string().min(1, "Falta el token"),
-  password: passwordSchema,
-});
+export const resetPasswordSchema = tokenSchema
+  .extend({
+    password: passwordSchema,
+    confirmPassword: z.string(),
+  })
+  .refine(
+    (data) => {
+      return data.password === data.confirmPassword;
+    },
+    { message: "Las contraseñas no coinciden", path: ["confirmPassword"] },
+  );

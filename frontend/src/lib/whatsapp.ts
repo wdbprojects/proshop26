@@ -38,7 +38,7 @@ export const courierMessage = (order: OrderLike, itemCount: number) => {
   const lines = [
     `Pedido #${shortId(order)} - ${BRAND_NAME}`,
     "Entrega a domicilio",
-    `Cliente: ${order.shipFullName}`,
+    `Recibe: ${order.shipFullName}`,
     `Teléfono: ${order.shipPhone}`,
   ];
   const address = [order.shipStreet, order.shipZone, order.shipLocality]

@@ -24,7 +24,7 @@ export const apiFetch = async <T = unknown>(
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
     const text = await response.text();
-    let data: { error?: unknown } | null = null;
+    let data: { error?: unknown; message?: unknown } | null = null;
     if (text) {
       try {
         data = JSON.parse(text);
@@ -37,7 +37,9 @@ export const apiFetch = async <T = unknown>(
       const msg =
         typeof data?.error === "string"
           ? data.error
-          : "No se pudo completar la solicitud. Intente de nuevo. ";
+          : typeof data?.message === "string"
+            ? data.message
+            : "No se pudo completar la solicitud. Intente de nuevo. ";
       throw new Error(msg);
     }
     return data as T;

@@ -19,26 +19,30 @@ import PriceBlock from "@/modules/components/products/price-block";
 import DeliveryNote from "@/modules/components/products/delivery-note";
 import WishlistButton from "../wishlist/wishlist-button";
 import WhatsAppInquiry from "./whatsapp-inquiry";
+import RichText from "@/components/shared/rich-text";
+import { stockInfo } from "@/lib/stock-info";
 
 const ProductDetailsContent = ({ product }: { product: ProductType }) => {
   /* const watermarkedFullUrl = primaryImage?.url
     ? imageKitWatermarkedUrl(primaryImage?.url, IK_PRESETS.productHero)
     : null; */
 
+  const stock = stockInfo(product.stock);
+
   return (
-    <div className="p-4 px-1 pb-4 sm:p-2 lg:p-4">
+    <div className="px-1 pb-4 sm:p-2 lg:p-4">
       {/* BREADCRUMB */}
       <nav className="text-muted-foreground text-sm">
         <ProductBreadcrumb productName={product.name} />
       </nav>
-      <div className="mt-6 grid grid-cols-12 justify-between gap-6 p-2 sm:p-4">
+      <div className="mt-6 grid grid-cols-12 justify-between gap-2">
         {/* LEFT - GALLERY */}
-        <div className="col-span-12 w-full p-0 sm:order-1 sm:col-span-12 lg:order-2 lg:col-span-5">
+        <div className="bg-card col-span-12 w-full self-start rounded-lg border p-3 sm:order-1 sm:col-span-12 lg:order-2 lg:col-span-5">
           <ProductGallery images={product.images ?? []} name={product.name} />
         </div>
 
         {/* CENTER - PRODUCT INFO */}
-        <div className="bg-muted/60 col-span-12 flex h-full flex-col rounded-lg px-4 py-3 text-left sm:order-3 lg:order-2 lg:col-span-4">
+        <div className="bg-card col-span-12 w-full rounded-lg border px-4 py-2 pb-2 sm:order-2 sm:col-span-5 lg:order-3 lg:col-span-4">
           <div>
             {product.category?.name && (
               <Badge variant="secondary">{product.category.name}</Badge>
@@ -67,13 +71,6 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
           />
           <Separator className="my-3" />
 
-          {product.longDescription && (
-            <>
-              <LongDescription longDescription={product.longDescription} />
-              <Separator className="my-3" />
-            </>
-          )}
-
           <ul className="w-full text-sm">
             {product.brand && (
               <li className="mb-1 grid grid-cols-[110px_1fr]">
@@ -82,9 +79,24 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
               </li>
             )}
           </ul>
+
+          <Separator className="my-3" />
+
+          {product.longDescription && (
+            // <>
+            //   <LongDescription longDescription={product.longDescription} />
+            // </>
+            <div className="space-y-2 pb-2">
+              <h3 className="font-bold">Descripción:</h3>
+              <RichText
+                html={product?.longDescription}
+                className="text-muted-foreground text-xs"
+              />
+            </div>
+          )}
         </div>
         {/* RIGHT - CALL TO ACTION */}
-        <div className="col-span-12 w-full rounded-lg border px-4 py-0 pb-2 sm:order-2 sm:col-span-5 lg:order-3 lg:col-span-3">
+        <div className="bg-card col-span-12 w-full rounded-lg border px-4 py-0 pb-2 sm:order-2 sm:col-span-5 lg:order-3 lg:col-span-3">
           <PriceBlock
             listCents={product.priceCents}
             currency={product.currency}
@@ -93,20 +105,14 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
             className="mt-3"
           />
           <Separator className="mt-2" />
+
           <div className="mt-2 w-full">
-            {product.stock > 0 && product.stock <= 3 ? (
-              <Badge className="bg-purple-50">
-                Quedan solo {product.stock}
-              </Badge>
-            ) : product.stock < 1 ? (
-              <Badge className="bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300">
-                Agotado por el momento
-              </Badge>
-            ) : (
-              <Badge className="bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300">
-                Disponible
-              </Badge>
-            )}
+            <Badge
+              variant="outline"
+              className={cn("text-[11px]", stock.className)}
+            >
+              {stock.text}
+            </Badge>
           </div>
           <Separator className="my-3" />
           <AddToCart productId={product.id} stock={product.stock} />
@@ -123,7 +129,7 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
               return (
                 <li
                   key={item}
-                  className="text-foreground/80 flex items-center gap-2 text-sm"
+                  className="text-foreground/90 flex items-center gap-2 text-xs"
                 >
                   <CheckIcon className="text-primary size-4 shrink-0" />
                   <span>{item}</span>
@@ -131,7 +137,7 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
               );
             })}
           </ul>
-          <Separator className="my-4" />
+          <Separator className="mt-4 mb-3" />
           <Link
             href={routes.catalog}
             className={cn(

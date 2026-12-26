@@ -29,6 +29,7 @@ import { Badge } from "@/components/ui/badge";
 import { VariantProps } from "class-variance-authority";
 import { cartHasIssues, cartItemIssue } from "@/lib/cart-issues";
 import ConfirmDialog from "@/components/shared/confirm-dialog";
+import { stockInfo } from "@/lib/stock-info";
 
 interface ICartItemProps {
   items: ICartItemHydrated[];
@@ -39,38 +40,6 @@ interface ICartItemProps {
   checkout: () => void;
   checkoutLoading: boolean;
 }
-
-const LOW_STOCK = 5;
-type ButtonSize = VariantProps<typeof buttonVariants>["size"];
-
-// exact numbers are only shown when it is running low: that is the useful moment for the customer
-const stockInfo = (item: ICartItemHydrated) => {
-  if (item.stock <= 0) {
-    return {
-      text: "Agotado",
-      className: "border-destructive/40 text-destructive",
-    };
-  }
-  if (item.quantity > item.stock) {
-    return {
-      text: `Solo quedan ${item.stock}: ajuste la cantidad`,
-      className:
-        "border-amber-700/40 text-amber-700 dark:text-amber-300 dark:border-amber-300/40",
-    };
-  }
-  if (item.stock <= LOW_STOCK) {
-    return {
-      text: `Quedan solo ${item.stock}`,
-      className:
-        "border-amber-700/40 text-amber-700 dark:text-amber-300 dark:border-amber-300/40",
-    };
-  }
-  return {
-    text: "Disponible",
-    className:
-      "border-green-700/40 text-green-700 dark:border-green-400/40 dark:text-green-400",
-  };
-};
 
 const QuantityStepper = ({
   item,
@@ -229,7 +198,7 @@ const CartItems = ({
           </div>
           <ul className="divide-y">
             {items.map((item) => {
-              const stock = stockInfo(item);
+              const stock = stockInfo(item.stock, item.quantity);
               const lineTotal = item.priceCents * item.quantity;
               const listTotal = item.listPriceCents * item.quantity;
               const saved = listTotal - lineTotal;

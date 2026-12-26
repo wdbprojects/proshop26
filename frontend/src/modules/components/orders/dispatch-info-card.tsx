@@ -89,6 +89,8 @@ const DispatchInfoCard = ({
                       <Image
                         src={doc.url}
                         alt={DOCUMENT_LABELS[doc.kind]}
+                        width={500}
+                        height={500}
                         loading="lazy"
                         className="object-covere size-28 rounded-md border"
                       />

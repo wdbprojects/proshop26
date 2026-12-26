@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import { BRAND_NAME } from "@/config/brand";
 import { DELIVERY_METHOD_LABELS } from "@/lib/order-status";
 import { addressLine } from "@/lib/address-line";
+import { recipientName, sameName } from "@/lib/order-people";
 
 const Line = ({
   label,
@@ -28,9 +29,11 @@ const Line = ({
 const DispatchSheet = ({
   order,
   items,
+  customerName,
 }: {
   order: Omit<IOrder, "previewItems">;
   items: IOrderItem[];
+  customerName?: string | null;
 }) => {
   const [mounted, setMounted] = useState(false);
   const { data: options } = useDeliveryOptions();
@@ -88,7 +91,17 @@ const DispatchSheet = ({
           <p className="text-sm font-bold uppercase">
             {DELIVERY_METHOD_LABELS[method]}
           </p>
-          <Line label="Cliente" value={order.shipFullName} />
+
+          <Line label="Recibe" value={recipientName(order)} />
+          <Line
+            label="Pedido por"
+            value={
+              customerName && !sameName(customerName, recipientName(order))
+                ? customerName
+                : null
+            }
+          />
+
           <Line label="Teléfono" value={order.shipPhone} />
 
           {method === "local" && (

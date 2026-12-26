@@ -58,12 +58,12 @@ const ProductsCatalog = ({
 }) => {
   return (
     <section className="flex h-full flex-col">
-      <div className="mb-6 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-12 mb-2 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-14">
         <div>
           <h1 className="text-foreground text-2xl font-bold uppercase md:text-3xl">
             {q ? "Resultados de búsqueda" : "Todos los productos"}
           </h1>
-          <p className="text-muted-foreground mt-1 flex items-center gap-2 text-sm">
+          <p className="text-muted-foreground mt-0 flex items-center gap-2 text-sm">
             {q && (
               <>
                 <span>for &quot;{q}&quot;</span>

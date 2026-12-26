@@ -19,15 +19,10 @@ const richText = z
 const imageKitUrl = z
   .string()
   .url()
-  .refine(
-    (url) => (
-      url.startsWith(ENV.IMAGEKIT_URL_ENDPOINT),
-      {
-        message:
-          "La imagen debe estar alojada en el servicio de imágenes de la tienda",
-      }
-    ),
-  );
+  .refine((url) => url.startsWith(ENV.IMAGEKIT_URL_ENDPOINT), {
+    message:
+      "La imagen debe estar alojada en el servicio de imágenes de la tienda",
+  });
 
 /* Matches what getProductBySlug/getAllProducts actually route on - catching a malformed slug here beats catching it as a 404 later */
 const slugSchema = z

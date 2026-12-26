@@ -1,7 +1,17 @@
 import { NextFunction, Request, Response } from "express";
 import ImageKit from "@imagekit/nodejs";
 import { orderItems, productImages, products } from "../drizzle/schema";
-import { and, asc, count, desc, eq, ilike, inArray, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  ilike,
+  inArray,
+  sql,
+  or,
+} from "drizzle-orm";
 import { db } from "../drizzle/db";
 import {
   buildProductUpdateSet,
@@ -9,6 +19,7 @@ import {
   isForeignKeyViolation,
   isUniqueViolation,
   getPgErrorCode,
+  escapeLike,
 } from "../lib/utils";
 import { getEnv } from "../config/env";
 import { ApiError } from "../lib/api-error";
@@ -106,7 +117,14 @@ export const listAdminProducts = async (
           : undefined;
 
     const conditions = [];
-    if (search) conditions.push(ilike(products.name, `%${search}%`));
+    // if (search) conditions.push(ilike(products.name, `%${search}%`));
+    if (search) {
+      const pattern = `%${escapeLike(search)}%`;
+      (conditions.push(or(ilike(products.name, pattern))),
+        ilike(products.brand, pattern),
+        ilike(products.slug, pattern));
+    }
+
     if (categoryId) conditions.push(eq(products.categoryId, categoryId));
     if (activeFilter !== undefined)
       conditions.push(eq(products.active, activeFilter));

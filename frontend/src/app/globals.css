@@ -244,17 +244,18 @@ input::-ms-clear {
   margin: 12mm;
 }
 @media print {
-  body * {
-    visibility: hidden !important;
+  /* the sheet is mounted straight into <body>, so. hiding every other child leaves only the sheet */
+  body > *:not(.print-sheet) {
+    display: none !important;
   }
-  .print-sheet,
-  .print-sheet * {
-    visibility: visible !important;
+  html,
+  body {
+    height: auto !important;
+    background: #ffffff !important;
   }
   .print-sheet {
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: block !important;
+    position: static;
     width: 100%;
   }
 }

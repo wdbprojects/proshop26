@@ -7,6 +7,7 @@ import Image from "next/image";
 import { IK_PRESETS, imageKitOptimizedUrl } from "@/lib/image-kit-url";
 import { cn } from "cn";
 import ImageLightbox from "./image-lightbox";
+import { Separator } from "@/components/ui/separator";
 
 const ProductGallery = ({
   images,
@@ -34,7 +35,7 @@ const ProductGallery = ({
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Ampliar imagen"
-        className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-md border bg-white"
+        className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-md bg-white"
       >
         <Image
           src={imageKitOptimizedUrl(current.url, IK_PRESETS.productHero) ?? ""}
@@ -50,6 +51,8 @@ const ProductGallery = ({
         </span>
       </button>
 
+      <Separator />
+
       {images.length > 1 && (
         <div className="flex gap-2 overflow-x-auto pb-1">
           {images.map((image, index) => {
@@ -62,9 +65,9 @@ const ProductGallery = ({
                 onClick={() => setActive(index)}
                 onMouseEnter={() => setActive(index)}
                 className={cn(
-                  "relative size-16 shrink-0 overflow-hidden rounded-md border-2 bg-white transition",
+                  "relative size-16 shrink-0 overflow-hidden rounded-md border border-gray-300! bg-white transition",
                   index === active
-                    ? "border-primary"
+                    ? "border-primary! border-2"
                     : "hover:border-primary/50 border-transparent",
                 )}
               >

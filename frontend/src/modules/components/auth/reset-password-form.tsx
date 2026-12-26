@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { routes } from "@/config/routes";
 import { apiFetch } from "@/lib/api";
@@ -23,8 +22,15 @@ const ResetPasswordForm = () => {
   const router = useRouter();
   const token = useSearchParams().get("token");
 
-  const { control, handleSubmit } = useForm<ResetPasswordSchemaType>({
+  const {
+    control,
+    handleSubmit,
+    trigger,
+    getValues,
+    formState: { isValid },
+  } = useForm<ResetPasswordSchemaType>({
     resolver: zodResolver(resetPasswordSchema),
+    mode: "onChange",
     defaultValues: { password: "", confirmPassword: "" },
   });
 
@@ -32,7 +38,11 @@ const ResetPasswordForm = () => {
     mutationFn: (values: ResetPasswordSchemaType) => {
       return apiFetch("/api/auth/reset-password", {
         method: "POST",
-        body: { token: token, password: values.password },
+        body: {
+          token: token,
+          password: values.password,
+          confirmPassword: values.confirmPassword,
+        },
       });
     },
     onSuccess: () => {
@@ -91,6 +101,12 @@ const ResetPasswordForm = () => {
                     autoComplete="new-password"
                     aria-invalid={fieldState.invalid}
                     {...field}
+                    onChange={(event) => {
+                      field.onChange(event);
+                      if (getValues("confirmPassword")) {
+                        void trigger("confirmPassword");
+                      }
+                    }}
                   />
                   <FieldError
                     errors={[fieldState.error]}
@@ -106,12 +122,12 @@ const ResetPasswordForm = () => {
             render={({ field, fieldState }) => {
               return (
                 <Field className="gap-2">
-                  <FieldLabel htmlFor="rp-password">
+                  <FieldLabel htmlFor="rp-confirm">
                     Confirmar contraseña
                   </FieldLabel>
                   <PasswordInput
                     id="rp-confirm"
-                    autoComplete="confirm-password"
+                    autoComplete="new-password"
                     aria-invalid={fieldState.invalid}
                     {...field}
                   />
@@ -126,7 +142,7 @@ const ResetPasswordForm = () => {
           <Button
             type="submit"
             className="w-full"
-            disabled={mutation.isPending}
+            disabled={mutation.isPending || !isValid}
           >
             {mutation.isPending ? <Spinner /> : null}
             <span>Actualizar contraseña</span>

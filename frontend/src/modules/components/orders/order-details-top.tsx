@@ -174,7 +174,11 @@ const OrderDetailsTop = ({ orderId }: { orderId: string }) => {
                 documents={documents}
               />
               <StaffShareActions order={singleOrder} items={order.items} />
-              <DispatchSheet order={singleOrder} items={order.items} />
+              <DispatchSheet
+                order={singleOrder}
+                items={order.items}
+                customerName={order.customer?.name}
+              />
             </>
           )}
         </>

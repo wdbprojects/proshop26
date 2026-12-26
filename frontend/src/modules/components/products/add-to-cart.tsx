@@ -77,7 +77,7 @@ const AddToCart = ({ productId, stock }: AddToCartProps) => {
         </Button>
         <Button
           size="default"
-          variant="secondary"
+          variant="outline"
           onClick={handleBuyNow}
           disabled={outOfStock || addToCart.isPending}
         >

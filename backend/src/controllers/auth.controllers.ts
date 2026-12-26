@@ -266,7 +266,7 @@ export const resetPasswordController = async (req: Request, res: Response) => {
   } catch (err) {
     const { message } = getErrorDetails(err);
     return res.status(400).json({
-      succcess: false,
+      success: false,
       message: zodMessage(err) ?? message ?? "Enlace no válido o vencido.",
     });
   }
@@ -293,21 +293,17 @@ export const googleSignInController = async (req: Request, res: Response) => {
 
     const data = (await response.json()) as { url?: string };
     if (!response.ok || !data.url) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "El inicio de sesión con Google no está disponible.",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "El inicio de sesión con Google no está disponible.",
+      });
     }
     return res.status(200).json({ success: true, url: data.url });
   } catch (err) {
     console.error(err);
-    return res
-      .status(400)
-      .json({
-        success: false,
-        message: "El inicio de sesión con Google no está disponible.",
-      });
+    return res.status(400).json({
+      success: false,
+      message: "El inicio de sesión con Google no está disponible.",
+    });
   }
 };

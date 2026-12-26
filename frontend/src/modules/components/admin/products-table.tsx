@@ -31,10 +31,18 @@ interface DataTableProps<TData, TValue> {
   pagination?: ServerPagination;
 }
 
+interface DataTableProps<TData, TValue> {
+  columns: ColumnDef<TData, TValue>[];
+  data: TData[];
+  pagination?: ServerPagination;
+  emptyMessage?: string;
+}
+
 export const DataTable = <TData, TValue>({
   columns,
   data,
   pagination,
+  emptyMessage = "No hay resultados.",
 }: DataTableProps<TData, TValue>) => {
   const isManual = Boolean(pagination);
 
@@ -107,7 +115,7 @@ export const DataTable = <TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  Sin resultados.
+                  {emptyMessage}
                 </TableCell>
               </TableRow>
             )}

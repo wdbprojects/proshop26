@@ -4,7 +4,7 @@ export const passwordRule = z
   .string()
   .min(8, { message: "La contraseña debe tener al menos 8 caracteres" })
   .max(128, { message: "La contraseña no puede superar los 128 caracteres" })
-  .regex(/[A-Za-z]/, { message: "Incluya al menos una letra" })
+  .regex(/\p{L}/u, { message: "Incluya al menos una letra" })
   .regex(/\d/, { message: "Incluya al menos un número" });
 
 export const registerSchema = z
@@ -30,14 +30,15 @@ export type ForgotPasswordSchemaType = z.infer<typeof forgotPasswordSchema>;
 export const resetPasswordSchema = z
   .object({
     password: passwordRule,
-    confirmPassword: z.string(),
+    confirmPassword: z.string().min(1, { message: "Confirme su contraseña" }),
   })
-  .refine((data) => {
-    return (
-      data.password === data.confirmPassword,
-      { message: "Las contraseñas no coinciden", path: ["confirmPassword"] }
-    );
-  });
+  .refine(
+    (data) => {
+      return data.password === data.confirmPassword;
+    },
+    { message: "Las contraseñas no coinciden", path: ["confirmPassword"] },
+  );
+
 export type ResetPasswordSchemaType = z.infer<typeof resetPasswordSchema>;
 
 export const loginSchema = z.object({
@@ -63,22 +64,22 @@ export const changePasswordSchema = z
     newPassword: passwordRule,
     confirmPassword: z.string(),
   })
-  .refine((data) => {
-    return (
-      data.newPassword !== data.confirmPassword,
-      {
-        message: "Las contraseñas no coinciden",
-        path: ["confirmPassword"],
-      }
-    );
-  })
-  .refine((data) => {
-    return (
-      data.newPassword !== data.currentPassword,
-      {
-        message: "La nueva contraseña debe ser distinta a la actual",
-        path: ["newPassword"],
-      }
-    );
-  });
+  .refine(
+    (data) => {
+      return data.newPassword !== data.confirmPassword;
+    },
+    {
+      message: "Las contraseñas no coinciden",
+      path: ["confirmPassword"],
+    },
+  )
+  .refine(
+    (data) => {
+      return data.newPassword !== data.currentPassword;
+    },
+    {
+      message: "La nueva contraseña debe ser distinta a la actual",
+      path: ["newPassword"],
+    },
+  );
 export type ChangePasswordSchemaType = z.infer<typeof changePasswordSchema>;
