@@ -6,7 +6,7 @@ import { useAddToCart } from "@/hooks/use-add-to-cart";
 
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { Ban, Plus } from "lucide-react";
+import { Ban, Plus, ShoppingCart } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "next/navigation";
 import { routes } from "@/config/routes";
@@ -51,9 +51,9 @@ const AddToCart = ({ productId, stock }: AddToCartProps) => {
         />
       </div>
       <Separator className="my-4" />
-      <div className="mt-4 mb-4 flex flex-col gap-3">
+      <div className="mt-4 mb-4 flex flex-col gap-2">
         <Button
-          size="default"
+          size="lg"
           variant="default"
           onClick={handleAddToCart}
           disabled={outOfStock || addToCart.isPending}
@@ -69,15 +69,15 @@ const AddToCart = ({ productId, stock }: AddToCartProps) => {
               <span>Agregando...</span>
             </div>
           ) : (
-            <div className="flex items-center justify-center gap-2">
+            <div className="flex items-center justify-center gap-2 font-semibold">
               <Plus />
               <span>Agregar al carrito</span>
             </div>
           )}
         </Button>
         <Button
-          size="default"
-          variant="outline"
+          size="lg"
+          variant="accent"
           onClick={handleBuyNow}
           disabled={outOfStock || addToCart.isPending}
         >
@@ -87,7 +87,10 @@ const AddToCart = ({ productId, stock }: AddToCartProps) => {
               <span>Redireccionando...</span>
             </div>
           ) : (
-            <span>Comprar ahora</span>
+            <div className="flex items-center justify-center gap-2">
+              <ShoppingCart />
+              <span>Comprar ahora</span>
+            </div>
           )}
         </Button>
       </div>

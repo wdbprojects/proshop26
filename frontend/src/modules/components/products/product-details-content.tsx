@@ -2,7 +2,6 @@
 
 import { routes } from "@/config/routes";
 import { Separator } from "@/components/ui/separator";
-import LongDescription from "@/modules/components/products/description";
 import ProductBreadcrumb from "@/modules/components/products/product-breadcrumb";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -30,19 +29,19 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
   const stock = stockInfo(product.stock);
 
   return (
-    <div className="px-1 pb-4 sm:p-2 lg:p-4">
+    <div className="p-2 px-1 pb-4 sm:p-2 lg:p-4">
       {/* BREADCRUMB */}
-      <nav className="text-muted-foreground text-sm">
+      <nav className="text-muted-foreground px-2 text-sm">
         <ProductBreadcrumb productName={product.name} />
       </nav>
-      <div className="mt-6 grid grid-cols-12 justify-between gap-2">
+      <div className="mt-2 grid grid-cols-12 justify-between gap-2 px-2">
         {/* LEFT - GALLERY */}
-        <div className="bg-card col-span-12 w-full self-start rounded-lg border p-3 sm:order-1 sm:col-span-12 lg:order-2 lg:col-span-5">
+        <div className="bg-card col-span-12 h-full w-full self-start rounded-lg border p-3 md:order-1 md:col-span-7 lg:col-span-5">
           <ProductGallery images={product.images ?? []} name={product.name} />
         </div>
 
         {/* CENTER - PRODUCT INFO */}
-        <div className="bg-card col-span-12 w-full rounded-lg border px-4 py-2 pb-2 sm:order-2 sm:col-span-5 lg:order-3 lg:col-span-4">
+        <div className="bg-card col-span-12 w-full rounded-lg border px-4 py-2 pb-2 md:order-3 lg:order-2 lg:col-span-4">
           <div>
             {product.category?.name && (
               <Badge variant="secondary">{product.category.name}</Badge>
@@ -96,7 +95,7 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
           )}
         </div>
         {/* RIGHT - CALL TO ACTION */}
-        <div className="bg-card col-span-12 w-full rounded-lg border px-4 py-0 pb-2 sm:order-2 sm:col-span-5 lg:order-3 lg:col-span-3">
+        <div className="bg-card col-span-12 w-full rounded-lg border px-4 py-0 pb-2 md:order-2 md:col-span-5 lg:order-3 lg:col-span-3">
           <PriceBlock
             listCents={product.priceCents}
             currency={product.currency}
@@ -116,8 +115,8 @@ const ProductDetailsContent = ({ product }: { product: ProductType }) => {
           </div>
           <Separator className="my-3" />
           <AddToCart productId={product.id} stock={product.stock} />
-          <WhatsAppInquiry name={product.name} slug={product.slug} />
 
+          <WhatsAppInquiry name={product.name} slug={product.slug} />
           <WishlistButton
             productId={product.id}
             variant="full"
