@@ -6,6 +6,7 @@ import { getNavForRole, roleLabel } from "@/config/data";
 import { routes } from "@/config/routes";
 import { UserRole } from "@/config/type-schemas";
 import { useUser } from "@/hooks/use-session";
+import { CircleGauge } from "lucide-react";
 import Link from "next/link";
 
 const DashboardPage = () => {
@@ -23,12 +24,12 @@ const DashboardPage = () => {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold">
-          Bienvenido/a de nuevo{user?.name ? `, ${user.name}` : ""}
+        <h1 className="flex items-center gap-2 text-2xl font-bold">
+          <CircleGauge className="text-primary size-6" />
+          <span>Bienvenido/a de nuevo{user?.name ? `, ${user.name}` : ""}</span>
         </h1>
         <p className="text-muted-foreground flex items-center gap-2 text-sm">
-          <span>Sesión iniciada como</span>
-          {"  "}
+          <span>Sesión iniciada como:</span>
           <Badge variant="secondary" className="">
             {roleLabel(role)}
           </Badge>

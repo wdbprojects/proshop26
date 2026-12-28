@@ -6,6 +6,7 @@ import { useProfile } from "@/hooks/use-profile";
 import ConnectedAccounts from "@/modules/components/profile/connected-accounts";
 import PasswordForm from "@/modules/components/profile/password-form";
 import ProfileForm from "@/modules/components/profile/profile-form";
+import { User } from "lucide-react";
 
 const ProfilePage = () => {
   const { data, isLoading, isError } = useProfile();
@@ -24,8 +25,11 @@ const ProfilePage = () => {
   }
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <h1 className="text-2xl font-bold">Mi perfil</h1>
+    <div className="max-w-2xl space-y-4">
+      <h1 className="flex items-center gap-2 text-2xl font-bold">
+        <User className="text-primary size-7" />
+        <span>Mi perfil</span>
+      </h1>
       <ProfileForm profile={data.profile} />
       <PasswordForm hasPassword={data.providers.includes("credential")} />
       <ConnectedAccounts profile={data.profile} providers={data.providers} />

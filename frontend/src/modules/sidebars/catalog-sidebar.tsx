@@ -26,7 +26,8 @@ const CatalogSidebar = () => {
             <SheetDescription>Filtra y ordena los productos</SheetDescription>
           </SheetHeader>
           <div className="flex h-full flex-col">
-            <CatalogSidebarContent />
+            {/* <CatalogSidebarContent /> */}
+            SIDEBAR TEST
           </div>
         </SheetContent>
       </Sheet>

@@ -22,7 +22,12 @@ export const useWishlistIds = () => {
     enabled: isAuthenticated,
   });
   const ids = query.data?.ids ?? [];
-  return { has: (productId: string) => ids.includes(productId) };
+  return {
+    has: (productId: string) => {
+      return ids.includes(productId);
+    },
+    count: ids.length,
+  };
 };
 
 export const useWishlistProducts = () => {

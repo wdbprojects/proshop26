@@ -38,8 +38,8 @@ const CustomerOrders = () => {
   }
 
   return (
-    <div className="p-4 text-left">
-      <h1 className="text-foreground mb-1 flex items-center gap-2 text-3xl font-bold">
+    <div className="text-left">
+      <h1 className="text-foreground mb-1 flex items-center gap-2 text-2xl font-bold">
         <PackageIcon className="text-primary size-8" />
         {staff ? "Pedidos" : "Sus pedidos"}
       </h1>

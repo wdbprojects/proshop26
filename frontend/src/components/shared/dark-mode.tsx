@@ -20,7 +20,7 @@ const DarkMode = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
-        "flex flex-col items-start justify-center gap-2 space-x-2",
+        "flex flex-col items-start justify-center gap-2",
         className,
       )}
     >

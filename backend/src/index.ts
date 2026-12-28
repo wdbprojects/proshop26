@@ -58,7 +58,7 @@ app.use(
 );
 // app.options("*", cors());
 
-// app.use(originGuard);
+app.use(originGuard);
 
 app.use(express.json());
 app.use(cookieParser());

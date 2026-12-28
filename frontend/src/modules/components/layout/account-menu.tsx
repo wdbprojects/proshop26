@@ -29,7 +29,9 @@ const AccountMenu = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" size="sm" className="gap-2 px-2" />}
+        render={
+          <Button variant="ghost" size="default" className="gap-2 px-2" />
+        }
       >
         <Avatar size="sm">
           <AvatarImage src={user.image ?? ""} alt={user.name} />

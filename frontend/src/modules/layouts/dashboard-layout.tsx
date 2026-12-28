@@ -12,12 +12,12 @@ const DashboardLayout = async ({ children }: LayoutPropsMain) => {
 
   return (
     <RoleGuard>
-      <SidebarProvider defaultOpen={defaultOpen}>
-        <SiteHeader sidebar="dashboard" />
-        <div className="flex w-full overflow-y-auto">
+      <SidebarProvider defaultOpen={defaultOpen} className="flex-col">
+        <SiteHeader sidebar="dashboard" promo={false} />
+        <div className="container mx-auto flex w-full flex-1">
           <DashboardSidebar />
-          <main className="w-full pt-14">
-            <div className="p-4">{children}</div>
+          <main className="min-w-0 flex-1">
+            <div className="px-4 py-2">{children}</div>
           </main>
         </div>
       </SidebarProvider>

@@ -6,7 +6,7 @@ import { IAddress } from "@/config/type-schemas";
 import { Skeleton } from "@/components/ui/skeleton";
 import ErrorCard from "@/components/shared/error-card";
 import { Button } from "@/components/ui/button";
-import { MapPinIcon, PlusIcon } from "lucide-react";
+import { MapPinHouse, MapPinIcon, PlusIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import AddressCard from "@/modules/components/address/address-card";
 import AddressDialog from "@/modules/components/address/address-dialog";
@@ -39,7 +39,10 @@ const AddressesPage = () => {
     <div className="max-w-3xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Mis direcciones</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-bold">
+            <MapPinHouse className="text-primary size-6" />
+            <span>Mis direcciones</span>
+          </h1>
           <p className="text-muted-foreground text-sm">
             {list.length} de {data.maxAddresses} guardadas.
           </p>

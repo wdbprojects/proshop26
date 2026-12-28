@@ -21,7 +21,7 @@ router.get("/manage/summary", requireStaff, manageSummaryHandler);
 router.get("/", getAllOrders);
 router.get("/:id", getSingleOrder);
 router.post("/:id/stream-channel", createStreamChannel);
-router.post("/:id/video-invite", createVideoInvite);
+router.post("/:id/video-invite", requireStaff, createVideoInvite);
 router.patch("/:id/fulfillment", requireStaff, updateFulfillmentHandler);
 
 router.patch("/:id/dispatch", requireStaff, updateDispatchHandler);

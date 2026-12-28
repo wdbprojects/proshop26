@@ -145,7 +145,7 @@ const getToken = async () => {
   if (cachedToken && Date.now() < cachedToken.expiresAt - EXPIRY_MARGIN_MS) {
     return cachedToken.value;
   }
-  return fetchToken;
+  return fetchToken();
 };
 
 const bnbPost = async <T>(
