@@ -3,7 +3,8 @@
 import { routes } from "@/config/routes";
 import { useHomeCatalog } from "@/hooks/use-home-catalog";
 import CategoryTiles from "@/modules/components/home/category-tiles";
-import HomeHero from "@/modules/components/home/home-hero";
+import HeroSlider from "@/modules/components/home/hero-slider";
+// import HomeHero from "@/modules/components/home/home-hero";
 import ProductRow from "@/modules/components/home/product-row";
 import TrustStrip from "@/modules/components/home/trust-strip";
 
@@ -22,7 +23,8 @@ const HomePage = () => {
   return (
     <div className="space-y-12 p-4">
       {/* HERO */}
-      <HomeHero />
+      {/* <HomeHero /> */}
+      <HeroSlider />
       {/* TRUST STRIP */}
       <TrustStrip />
       {/* CATEGORY TILES */}

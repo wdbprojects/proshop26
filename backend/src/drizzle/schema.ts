@@ -14,3 +14,4 @@ export * from "./schemas/wishlist.schema";
 export * from "./schemas/delivery.schema";
 export * from "./schemas/shipping.columns";
 export * from "./schemas/order-extras.schema";
+export * from "./schemas/hero-slides.schema";

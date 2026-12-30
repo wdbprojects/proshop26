@@ -17,6 +17,7 @@ export const routes = {
   adminUsers: "/dashboard/admin/users",
   wishlist: "/dashboard/wishlist",
   adminBusDestinations: "/dashboard/admin/bus-destinations",
+  heroSlides: "/dashboard/anuncios",
 
   /* AUTH */
   login: "/auth/login",

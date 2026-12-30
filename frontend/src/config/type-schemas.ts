@@ -463,3 +463,48 @@ export interface IAdminBusDestination extends IBusDestination {
 export type AdminBusDestinationsResponse = {
   destinations: IAdminBusDestination[];
 };
+
+// HERO SLIDES
+export interface IHeroSlideAdmin {
+  id: string;
+  productId: string | null;
+  categoryId: string | null;
+  eyebrow: string | null;
+  title: string;
+  subtitle: string | null;
+  ctaLabel: string;
+  imageUrl: string | null;
+  imageKitFileId: string | null;
+  sortOrder: number;
+  active: boolean;
+  startsAt: string | null;
+  endsAt: string | null;
+  product: {
+    name: string;
+    slug: string;
+    active: boolean;
+    stock: number;
+    images: { url: string }[];
+  } | null;
+  category: { name: string; slug: string; active: boolean } | null;
+}
+export type ManagedHeroSlidesResponse = {
+  slides: IHeroSlideAdmin[];
+  maxActive: number;
+};
+
+export interface IHeroSlide {
+  id: string;
+  eyebrow: string | null;
+  title: string;
+  subtitle: string | null;
+  ctaLabel: string;
+  image: string | null;
+  target: { type: "product" | "category"; slug: string };
+  product: {
+    name: string;
+    priceCents: number;
+    currency: string;
+    onlineDiscountPercent: number | null;
+  } | null;
+}

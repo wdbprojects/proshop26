@@ -106,7 +106,26 @@ export const columns: ColumnDef<ProductType>[] = [
       return (
         <div className="flex w-full items-center justify-center">
           <Badge
-            variant={active === true ? "default" : "destructive"}
+            variant={active === true ? "accent" : "destructive"}
+            className="rounded-lg p-3 text-xs"
+          >
+            {active === true ? "Si" : "No"}
+          </Badge>
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "isFeatured",
+    header: () => {
+      return <div className="text-center">Destacado</div>;
+    },
+    cell: ({ row }) => {
+      const active: boolean = row.getValue("isFeatured");
+      return (
+        <div className="flex w-full items-center justify-center">
+          <Badge
+            variant={active === true ? "accent" : "destructive"}
             className="rounded-lg p-3 text-xs"
           >
             {active === true ? "Si" : "No"}
